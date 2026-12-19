@@ -1,0 +1,26 @@
+# Core utilities & config
+python-dotenv>=1.0.1
+pydantic>=2.7.0
+httpx>=0.27.0
+requests>=2.31.0
+tqdm>=4.66.0
+
+# Executive LLM SDKs (Gemini + OpenAI-compatible fallback like Groq/OpenAI)
+google-genai>=1.0.0
+openai>=1.40.0
+
+# System A: RAG (Hybrid ChromaDB + BM25) — Day 2
+chromadb>=0.5.5
+rank-bm25>=0.2.2
+sentence-transformers>=3.0.0
+
+# System B: MeMo (Local Ollama HTTP client) — Day 4
+# Uses httpx/requests to call Ollama REST API directly (no mem0 library!)
+
+# Evaluation & Metrics — Day 5
+numpy>=1.26.0
+pandas>=2.2.0
+
+# Side-by-Side Comparison Arena UI — Day 6
+streamlit>=1.38.0
+plotly>=5.22.0

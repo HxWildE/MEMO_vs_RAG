@@ -1,0 +1,21 @@
+{
+  "company": "HeliosGrid Systems",
+  "raw_doc_count": 38,
+  "updated_doc_count": 10,
+  "categories": {
+    "teams": 6,
+    "projects": 9,
+    "architecture": 8,
+    "incidents": 8,
+    "policies": 7
+  },
+  "total_internal_links": 176,
+  "total_words_approx": 5464,
+  "benchmark_counts": {
+    "single_hop": 15,
+    "multi_hop": 15,
+    "unanswerable": 10,
+    "updated_fact": 10
+  },
+  "benchmark_total": 50
+}

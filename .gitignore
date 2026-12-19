@@ -1,0 +1,57 @@
+# Secrets & environment
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local vector databases & indexes
+chroma_db/
+*.chroma
+bm25_index.pkl
+rag_pipeline/index/
+
+# Model weights & exported artifacts (never commit large binaries)
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+models/
+outputs/
+unsloth_compiled_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw temporary logs & intermediate checkpoints
+logs/
+*.log
+*.tmp
+data/checkpoints/
+evaluation/checkpoints/
+memo_pipeline/checkpoints/
+
+# Generated synthetic training reflections (large; regenerate via script)
+data/reflections_qa.jsonl
+data/reflections_checkpoint.jsonl
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
