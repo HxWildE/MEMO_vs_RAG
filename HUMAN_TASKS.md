@@ -54,8 +54,19 @@ git push -u origin main
 
 ---
 
-## Day 2 — Strong RAG Baseline *(coming after Day 1 approval)*
-- Install dependencies (`pip install -r requirements.txt`) and run RAG ingestion/query checks. Exact commands will be added here on Day 2.
+## Day 2 — System A: Strong RAG Baseline
+Nothing manual required unless you want to run RAG yourself:
+
+```powershell
+# 1. Install RAG dependencies (if not already installed)
+python -m pip install chromadb rank-bm25 sentence-transformers
+
+# 2. Build both vector + BM25 indexes (baseline + updated freshness snapshot)
+python -m rag_pipeline.ingest --collection both
+
+# 3. Ask a question (add --show-chunks to inspect hybrid scores)
+python -m rag_pipeline.query_rag "Who is the lead and office of the team owning the project that remediated INC-2025-041?" --top-k 6 --show-chunks
+```
 
 ## Day 3 — Colab Training & Local Ollama Load *(coming on Day 3)*
 - Upload `data/reflections_qa.jsonl` to Google Colab (free T4 GPU).

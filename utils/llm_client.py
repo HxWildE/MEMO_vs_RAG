@@ -13,9 +13,10 @@ from dataclasses import asdict, dataclass
 from typing import Any, Callable, Optional
 
 try:
+    from pathlib import Path
     from dotenv import load_dotenv
 
-    load_dotenv()
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 except ImportError:
     pass
 
@@ -82,7 +83,7 @@ def _extract_status_code(exc: Exception) -> Optional[int]:
 
 def _is_quota_or_rate_limit(exc: Exception) -> bool:
     code = _extract_status_code(exc)
-    if code in {429, 503}:
+    if code in {429, 503, 504}:
         return True
     msg = str(exc).lower()
     keywords = (
@@ -93,7 +94,10 @@ def _is_quota_or_rate_limit(exc: Exception) -> bool:
         "too many requests",
         "overloaded",
         "service unavailable",
+        "deadline_exceeded",
+        "deadline expired",
         "503",
+        "504",
         "429",
     )
     return any(k in msg for k in keywords)
@@ -195,7 +199,11 @@ class UnifiedLLMClient:
         from google import genai
         from google.genai import types
 
-        client = genai.Client(api_key=slot.api_key)
+        http_options = types.HttpOptions(
+            timeout=max(10000, int(self.timeout_seconds * 1000)),
+            retry_options=types.HttpRetryOptions(attempts=1),
+        )
+        client = genai.Client(api_key=slot.api_key, http_options=http_options)
         config_kwargs: dict[str, Any] = {"temperature": temperature}
         if system_prompt:
             config_kwargs["system_instruction"] = system_prompt
