@@ -126,3 +126,4 @@ python -m unittest discover -s tests -v
 3. [02_Core_AI_ML_Concepts.md](docs/02_Core_AI_ML_Concepts.md) — Embeddings, BM25/RRF, chunking, QLoRA, GGUF, Reversal Curse, Multi-Hop, LLM-as-a-Judge
 4. [03_Metrics_and_Cautions.md](docs/03_Metrics_and_Cautions.md) — Split latency, caveats, fairness audit & real failure modes hit
 5. [04_Interview_QA_Bank.md](docs/04_Interview_QA_Bank.md) — 24 viva/interview questions grounded in actual code & metrics
+6. [05_Complete_Pipeline_Deep_Dive.md](docs/05_Complete_Pipeline_Deep_Dive.md) — Full scratch-to-finish walkthrough (Day 1 → Day 7) in plain English
