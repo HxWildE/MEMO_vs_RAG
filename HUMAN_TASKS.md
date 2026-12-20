@@ -143,11 +143,28 @@ Launch the interactive web UI (two tabs: **Live Arena** + **Benchmark Dashboard*
 
 ```powershell
 # Recommended (fast Executive LLM turns in Live Arena):
-$env:PRIMARY_MODEL="gemini-3.5-flash-lite"; streamlit run app/ui.py
+$env:PRIMARY_MODEL="gemini-3.5-flash-lite"; python -m streamlit run app/ui.py
 ```
 
 - **Tab 1 (Live Arena):** Ask any question (or click presets like `MH-04`, `MH-05`, `Unanswerable`, `Freshness`), inspect retrieved chunks + RRF/vector/BM25 scores (left) and the live Executive ↔ Memory transcript (right).
 - **Tab 2 (Benchmark Dashboard):** Zero API calls! Interactive Plotly charts across all 4 dimensions + filterable Question Explorer for all 50 saved Day 5 results.
 
-## Day 7 — Final Polish & Viva Prep *(coming on Day 7)*
-- Read `docs/01` through `docs/04` and push final commit.
+## Day 7 — Final Polish, Demo & Viva Prep
+All code, evaluation results, UI, `README.md`, and learning guides are complete and pushed!
+
+### Recommended 30-Minute Reading Order (to master every concept)
+1. `docs/01_RAG_vs_MeMo_Explained.md` — Big picture & exact benchmark trade-offs
+2. `docs/02_Core_AI_ML_Concepts.md` — Plain-English breakdown of every concept used
+3. `docs/03_Metrics_and_Cautions.md` — Why metrics are split + every real bug/caveat we hit
+4. `docs/04_Interview_QA_Bank.md` — 24 tough viva/interview questions with crisp answers
+
+### Demo / Verification Checklist
+```powershell
+# Run all 28 unit tests
+python -m unittest discover -s tests -v
+
+# Launch Arena UI (Tab 2 works instantly with 0 API calls!)
+$env:PRIMARY_MODEL="gemini-3.5-flash-lite"; python -m streamlit run app/ui.py
+```
+
+*(Security reminder: if the API keys in your local `.env` are billed or were shared in chat, rotate them once you finish demoing the project.)*
