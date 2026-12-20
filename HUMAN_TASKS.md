@@ -138,8 +138,16 @@ $env:PRIMARY_MODEL="gemini-3.5-flash-lite"; python -m evaluation.run_eval --top-
 python -m evaluation.run_eval --dry-run
 ```
 
-## Day 6 — Comparison Arena UI *(coming on Day 6)*
-- Launch Streamlit Arena UI (`streamlit run app/ui.py`) and explore Tab 1 & Tab 2.
+## Day 6 — Side-by-Side Comparison Arena UI (Streamlit)
+Launch the interactive web UI (two tabs: **Live Arena** + **Benchmark Dashboard**):
+
+```powershell
+# Recommended (fast Executive LLM turns in Live Arena):
+$env:PRIMARY_MODEL="gemini-3.5-flash-lite"; streamlit run app/ui.py
+```
+
+- **Tab 1 (Live Arena):** Ask any question (or click presets like `MH-04`, `MH-05`, `Unanswerable`, `Freshness`), inspect retrieved chunks + RRF/vector/BM25 scores (left) and the live Executive ↔ Memory transcript (right).
+- **Tab 2 (Benchmark Dashboard):** Zero API calls! Interactive Plotly charts across all 4 dimensions + filterable Question Explorer for all 50 saved Day 5 results.
 
 ## Day 7 — Final Polish & Viva Prep *(coming on Day 7)*
 - Read `docs/01` through `docs/04` and push final commit.
