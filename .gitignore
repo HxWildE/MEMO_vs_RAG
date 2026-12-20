@@ -32,6 +32,7 @@ rag_pipeline/index/
 *.pth
 *.onnx
 models/
+Modelfile
 outputs/
 unsloth_compiled_cache/
 
