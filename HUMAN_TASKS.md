@@ -127,8 +127,16 @@ python -m memo_pipeline.query_memo "What is Nadia Okafor's annual base salary?" 
 
 *(Tip: Prefix with `$env:PRIMARY_MODEL="gemini-3.5-flash-lite";` for snappy ~2–5s Executive turns if `gemini-4-hydrogen` is overloaded.)*
 
-## Day 5 — Automated Evaluation *(coming on Day 5)*
-- Review benchmark results saved in `evaluation/results/`.
+## Day 5 — Automated 50-Question Evaluation Harness
+Results are saved to `evaluation/results/summary_metrics.json` and `evaluation/results/detailed_results.json`. To inspect or re-run (resumes cleanly from checkpoint):
+
+```powershell
+# Re-run / resume full 50Q benchmark (same model across both systems + Judge)
+$env:PRIMARY_MODEL="gemini-3.5-flash-lite"; python -m evaluation.run_eval --top-k 5 --max-stages 3
+
+# Quick dry-run plan
+python -m evaluation.run_eval --dry-run
+```
 
 ## Day 6 — Comparison Arena UI *(coming on Day 6)*
 - Launch Streamlit Arena UI (`streamlit run app/ui.py`) and explore Tab 1 & Tab 2.
