@@ -68,10 +68,48 @@ python -m rag_pipeline.ingest --collection both
 python -m rag_pipeline.query_rag "Who is the lead and office of the team owning the project that remediated INC-2025-041?" --top-k 6 --show-chunks
 ```
 
-## Day 3 — Colab Training & Local Ollama Load *(coming on Day 3)*
-- Upload `data/reflections_qa.jsonl` to Google Colab (free T4 GPU).
-- Run `memo_pipeline/train_memory_model.ipynb`.
-- Download the exported `.gguf` + `Modelfile` and run `ollama create memo-model -f Modelfile`.
+## Day 3 — MeMo Training in Google Colab & Loading into Local Ollama *(YOUR BIG MANUAL STEP)*
+
+Everything is already generated for you:
+- Training dataset: `data/reflections_qa.jsonl` (~1,200–1,400 synthetic Q&A pairs)
+- Colab notebook: `memo_pipeline/train_memory_model.ipynb`
+
+### Step 1 — Train on a free Google Colab T4 GPU (~5–10 min)
+1. Go to https://colab.research.google.com and click **File → Upload notebook**.
+2. Select `memo_pipeline/train_memory_model.ipynb` from this repo.
+3. Click **Runtime → Change runtime type → T4 GPU → Save**.
+4. Run all cells top to bottom (**Runtime → Run all**).
+5. When Cell 3 asks you to upload a file, select `data/reflections_qa.jsonl` from this repo.
+6. Wait for Cell 7 (sanity test) — verify the model remembers HeliosGrid facts and replies `UNKNOWN:` to the cafeteria question.
+7. Cell 8 exports the quantized `.gguf` (~1.0 GB) and generates `Modelfile`.
+8. Cell 9 downloads both files to your PC.
+   - *Tip:* If the browser download stalls on the ~1 GB `.gguf` file, uncomment the 4 Google Drive lines in Cell 9 and download from Google Drive instead.
+
+### Step 2 — Put both exported files into `models/memo/`
+Create a local folder (already ignored by Git via `.gitignore`!) and move **both** downloaded files into it:
+```powershell
+New-Item -ItemType Directory -Force -Path models\memo
+# Move your downloaded *.gguf and Modelfile into models\memo\
+Get-ChildItem models\memo
+```
+
+### Step 3 — Load into local Ollama
+Make sure Ollama is installed (https://ollama.com/download) and running, then run:
+```powershell
+cd models\memo
+ollama create memo-model -f Modelfile
+ollama list
+```
+
+### Step 4 — Quick sanity test
+```powershell
+ollama run memo-model "What is the PagerDuty escalation key for Team Sentinel?"
+```
+Expected answer: mentions `PD-SENTINEL`.
+
+*(Back to repo root when done: `cd ..\..`)*
+
+> Reply once `ollama run memo-model` works and I'll build **Day 4 — System B (MeMo 3-Stage Interview Loop)**!
 
 ## Day 4 — System B: MeMo Query Loop *(coming on Day 4)*
 - Confirm Ollama is running locally (`ollama list`) and test `memo_pipeline/query_memo.py`.

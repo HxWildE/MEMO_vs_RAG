@@ -1,0 +1,21 @@
+{
+  "output_path": "data\\reflections_qa.jsonl",
+  "raw_docs_used": 38,
+  "linked_pairs_used": 50,
+  "raw_records_before_dedup": 1312,
+  "final_unique_qa_pairs": 1312,
+  "kind_breakdown": {
+    "direct": 532,
+    "reverse": 304,
+    "abstention": 76,
+    "multi_hop": 200,
+    "reverse_multi_hop": 200
+  },
+  "api_calls_this_run": 88,
+  "fallback_calls_this_run": 0,
+  "total_tokens_this_run": 178523,
+  "models_used_this_run": {
+    "gemini-3.5-flash-lite": 88
+  },
+  "elapsed_seconds_this_run": 786.19
+}
