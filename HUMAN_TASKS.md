@@ -111,8 +111,21 @@ Expected answer: mentions `PD-SENTINEL`.
 
 > Reply once `ollama run memo-model` works and I'll build **Day 4 — System B (MeMo 3-Stage Interview Loop)**!
 
-## Day 4 — System B: MeMo Query Loop *(coming on Day 4)*
-- Confirm Ollama is running locally (`ollama list`) and test `memo_pipeline/query_memo.py`.
+## Day 4 — System B: MeMo 3-Stage Interview Loop
+Make sure Ollama is running locally (`ollama list` shows `memo-model`), then try:
+
+```powershell
+# Single-hop query with full interview transcript
+python -m memo_pipeline.query_memo "What is the PagerDuty escalation key for Team Sentinel?" --show-transcript
+
+# 3-hop query (Grounding -> Entity ID -> Answer Seeking)
+python -m memo_pipeline.query_memo "Who is the lead and primary office of the team owning the project that remediated INC-2025-041?" --show-transcript
+
+# Unanswerable query (should abstain via UNKNOWN)
+python -m memo_pipeline.query_memo "What is Nadia Okafor's annual base salary?" --show-transcript
+```
+
+*(Tip: Prefix with `$env:PRIMARY_MODEL="gemini-3.5-flash-lite";` for snappy ~2–5s Executive turns if `gemini-4-hydrogen` is overloaded.)*
 
 ## Day 5 — Automated Evaluation *(coming on Day 5)*
 - Review benchmark results saved in `evaluation/results/`.
