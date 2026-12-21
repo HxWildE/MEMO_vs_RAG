@@ -127,3 +127,4 @@ python -m unittest discover -s tests -v
 4. [03_Metrics_and_Cautions.md](docs/03_Metrics_and_Cautions.md) — Split latency, caveats, fairness audit & real failure modes hit
 5. [04_Interview_QA_Bank.md](docs/04_Interview_QA_Bank.md) — 24 viva/interview questions grounded in actual code & metrics
 6. [05_Complete_Pipeline_Deep_Dive.md](docs/05_Complete_Pipeline_Deep_Dive.md) — Full scratch-to-finish walkthrough (Day 1 → Day 7) in plain English
+7. [06_Paper_Comparison_and_Hardware_Analysis.md](docs/06_Paper_Comparison_and_Hardware_Analysis.md) — Original MeMo paper (`arXiv:2605.15156`) vs. our build, Aspire A715 GPU limits & 3B scaling plan

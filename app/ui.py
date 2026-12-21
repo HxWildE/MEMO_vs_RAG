@@ -161,13 +161,16 @@ def _render_sidebar() -> dict[str, Any]:
 
         exec_model = os.getenv("PRIMARY_MODEL", "gemini-4-hydrogen")
         ollama_host = os.getenv("OLLAMA_HOST", "http://localhost:11434")
-        memo_model = os.getenv("MEMO_MODEL_NAME", "memo-model")
+        memo_model = st.text_input(
+            "Local Ollama MeMo Tag",
+            value=os.getenv("MEMO_MODEL_NAME", "memo-model"),
+            help="Use `memo-model` (1.5B) or `memo-model-3b` (3B v2).",
+        ).strip() or "memo-model"
 
         st.divider()
         st.markdown("### Active Runtime Config")
         st.markdown(f"- **Executive LLM:** `{exec_model}`")
         st.markdown(f"- **Backup Model:** `{os.getenv('BACKUP_MODEL', 'gemini-3.5-flash-lite')}`")
-        st.markdown(f"- **Local Ollama:** `{memo_model}`")
         st.markdown(f"- **Ollama Host:** `{ollama_host}`")
         st.caption("Tip: Set `$env:PRIMARY_MODEL='gemini-3.5-flash-lite'` before launching Streamlit for snappy live turns.")
 
