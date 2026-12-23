@@ -154,10 +154,11 @@ All code, evaluation results, UI, `README.md`, and learning guides are complete 
 
 ### Recommended 30-Minute Reading Order (to master every concept)
 1. `docs/05_Complete_Pipeline_Deep_Dive.md` — Full zero-to-finish story of what we built & why
-2. `docs/01_RAG_vs_MeMo_Explained.md` — Big picture & exact benchmark trade-offs
-3. `docs/02_Core_AI_ML_Concepts.md` — Plain-English breakdown of every concept used
-4. `docs/03_Metrics_and_Cautions.md` — Why metrics are split + every real bug/caveat we hit
-5. `docs/04_Interview_QA_Bank.md` — 24 tough viva/interview questions with crisp answers
+2. `docs/06_Fine_Tuning_From_Scratch_Guide.md` — Deep chaptered guide on QLoRA, VRAM math, GGUF & Ollama
+3. `docs/01_RAG_vs_MeMo_Explained.md` — Big picture & exact benchmark trade-offs
+4. `docs/02_Core_AI_ML_Concepts.md` — Plain-English breakdown of every concept used
+5. `docs/03_Metrics_and_Cautions.md` — Why metrics are split + every real bug/caveat we hit
+6. `docs/04_Interview_QA_Bank.md` — 24 tough viva/interview questions with crisp answers
 
 ### Demo / Verification Checklist
 ```powershell
