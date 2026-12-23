@@ -1,4 +1,4 @@
-# 06 — Fine-Tuning From Scratch: Complete Connected Guide
+# 07 — Fine-Tuning From Scratch: Complete Connected Guide
 
 > **Who is this for?** You — reading like a curious, smart AI engineer who wants to understand **what actually happened on the GPU, why every single line of code existed, what every weird term means, and how to defend all of it in an interview** — zero textbook fluff, all connected step-by-step.
 
