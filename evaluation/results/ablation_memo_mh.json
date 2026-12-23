@@ -1,0 +1,2716 @@
+{
+  "summary": [
+    {
+      "method": "rag_single_pass (ref)",
+      "mh_accuracy_pct": 50.0,
+      "full_correct_1_0": 6,
+      "partial_0_5": 3,
+      "wrong_0_0": 6,
+      "mean_mem_calls": 0.0,
+      "mean_exec_calls": 1.0,
+      "mean_total_latency_s": 5.13,
+      "mean_tokens": 1378.0
+    },
+    {
+      "method": "memo_3b_baseline",
+      "mh_accuracy_pct": 40.0,
+      "full_correct_1_0": 4,
+      "partial_0_5": 4,
+      "wrong_0_0": 7,
+      "mean_mem_calls": 2.4,
+      "mean_exec_calls": 3.4,
+      "mean_total_latency_s": 28.98,
+      "mean_tokens": 2342.0
+    },
+    {
+      "method": "title_anchor",
+      "mh_accuracy_pct": 43.33,
+      "full_correct_1_0": 5,
+      "partial_0_5": 3,
+      "wrong_0_0": 7,
+      "mean_mem_calls": 2.4,
+      "mean_exec_calls": 3.4,
+      "mean_total_latency_s": 23.45,
+      "mean_tokens": 2319.0
+    },
+    {
+      "method": "reverse_verify",
+      "mh_accuracy_pct": 33.33,
+      "full_correct_1_0": 4,
+      "partial_0_5": 2,
+      "wrong_0_0": 9,
+      "mean_mem_calls": 5.07,
+      "mean_exec_calls": 3.53,
+      "mean_total_latency_s": 28.02,
+      "mean_tokens": 2868.0
+    },
+    {
+      "method": "combined_4stage",
+      "mh_accuracy_pct": 33.33,
+      "full_correct_1_0": 4,
+      "partial_0_5": 2,
+      "wrong_0_0": 9,
+      "mean_mem_calls": 4.8,
+      "mean_exec_calls": 3.87,
+      "mean_total_latency_s": 28.17,
+      "mean_tokens": 3312.0
+    },
+    {
+      "method": "paraphrase_consensus",
+      "mh_accuracy_pct": 63.33,
+      "full_correct_1_0": 8,
+      "partial_0_5": 3,
+      "wrong_0_0": 4,
+      "mean_mem_calls": 6.0,
+      "mean_exec_calls": 3.0,
+      "mean_total_latency_s": 36.36,
+      "mean_tokens": 2580.0
+    }
+  ],
+  "details": {
+    "title_anchor": [
+      {
+        "key": "title_anchor::MH-01",
+        "method": "title_anchor",
+        "q_id": "MH-01",
+        "question": "Who is the lead and primary office of the team that owns the project remediating INC-2025-041?",
+        "expected_answer": "INC-2025-041 is remediated by Project Vega, owned by Team Solstice, led by Mateo Delgado in Madrid.",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate answer provides details for Project Hyperion instead of the correct project remediating INC-2025-041 (Project Vega, Team Solstice).",
+        "answer": "Based on the interview transcript, Project Hyperion (PROJ-HYPERION) is owned by Team Atlas, whose team lead is Hannah Lindstrom and primary office is in Oslo.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What happened in INC-2025-041? Include its title, date, severity, and root cause.",
+            "a": "INC-2025-041 — False memory pressure evictions (INC-2025-041) (INC-2025-041)",
+            "ms": 21953.94
+          },
+          {
+            "stage": 2,
+            "q": "Which project remediated INC-2025-041 (False memory pressure evictions)?",
+            "a": "Project Hyperion (PROJ-HYPERION) remediated INC-2025-041 by adding deterministic rss baseline drift tolerance (PROJ-HYPERION).",
+            "ms": 3665.02
+          },
+          {
+            "stage": 3,
+            "q": "Which team owns Project Hyperion (PROJ-HYPERION), which remediated INC-2025-041 (False memory pressure evictions)? Include the team lead and primary office.",
+            "a": "Team Atlas owns Project Hyperion, and the team lead is Hannah Lindstrom with the primary office in Oslo.",
+            "ms": 4167.3
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 4,
+        "mem_latency_ms": 29786.3,
+        "exec_latency_ms": 15966.6,
+        "total_latency_ms": 45752.8,
+        "total_tokens": 2693
+      },
+      {
+        "key": "title_anchor::MH-02",
+        "method": "title_anchor",
+        "q_id": "MH-02",
+        "question": "What is the PagerDuty escalation key of the team that owns the service impacted by INC-2025-041?",
+        "expected_answer": "INC-2025-041 impacted Project Lumen, which is owned by Team Meridian (PagerDuty key PD-MERIDIAN).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate answer incorrectly identifies the owning team and PagerDuty key as Team Atlas and PD-ATLAS instead of Team Meridian and PD-MERIDIAN.",
+        "answer": "The PagerDuty escalation key for Team Atlas (which owned the service impacted by INC-2025-041, 'False Memory Pressure Evictions') is PD-ATLAS.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is INC-2025-041? Please include its title, severity, date, and the service or team it impacted.",
+            "a": "INC-2025-041 is a SEV1 incident titled 'False Memory Pressure Evictions' that affected Team Atlas and was resolved on 2025-04-06.",
+            "ms": 4127.3
+          },
+          {
+            "stage": 2,
+            "q": "What is the PagerDuty escalation key for Team Atlas, the team that owned the service impacted by INC-2025-041 (False Memory Pressure Evictions)?",
+            "a": "The PagerDuty escalation key for Team Atlas is PD-ATLAS, which was the owner team for Project Hyperion (HYP-3) that caused incident INC-2025-041.",
+            "ms": 3917.58
+          }
+        ],
+        "mem_calls": 2,
+        "exec_calls": 3,
+        "mem_latency_ms": 8044.9,
+        "exec_latency_ms": 7524.6,
+        "total_latency_ms": 15569.5,
+        "total_tokens": 2124
+      },
+      {
+        "key": "title_anchor::MH-03",
+        "method": "title_anchor",
+        "q_id": "MH-03",
+        "question": "What is the annual budget of the project that remediated INC-2026-008, and which Slack channel does its owning team use?",
+        "expected_answer": "Project Hyperion ($1.4M annual budget), owned by Team Atlas (Slack channel #atlas-core).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate provided incorrect project, budget, and team details compared to the reference answer.",
+        "answer": "The annual budget of Project Lumen (PROJ-LUMEN), the project that remediated INC-2026-008, is $1.1M, and its owning team (Team Meridian) uses the Slack channel `#meridian-data`.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full description, title, severity, and root cause of INC-2026-008?",
+            "a": "INC-2026-008 — False positive billing keys cause $41K in erroneous refunds (INC-2026-008) — The billing key validation logic inside Project Lumen (PROJ-LUMEN) assumed a maximum key length of 256 characters, which was exceeded by some customer-provided bill:v2: keys.",
+            "ms": 4655.23
+          },
+          {
+            "stage": 2,
+            "q": "What is the annual budget of Project Lumen (PROJ-LUMEN) that remediated INC-2026-008 (False positive billing keys cause $41K in erroneous refunds)?",
+            "a": "Project Lumen's annual budget is $1.1M, which remediated incident INC-2026-008 where false positive billing keys caused $41K in refunds.",
+            "ms": 3829.07
+          },
+          {
+            "stage": 3,
+            "q": "Which Slack channel does the owning team of Project Lumen (PROJ-LUMEN), which remediated INC-2026-008 (False positive billing keys cause $41K in erroneous refunds), use?",
+            "a": "The owning team for Project Lumen, Team Meridian, uses the Slack channel `#meridian-data`.",
+            "ms": 3530.47
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 4,
+        "mem_latency_ms": 12014.8,
+        "exec_latency_ms": 11473.1,
+        "total_latency_ms": 23487.9,
+        "total_tokens": 2981
+      },
+      {
+        "key": "title_anchor::MH-04",
+        "method": "title_anchor",
+        "q_id": "MH-04",
+        "question": "Which office houses the hardware root module used by the token broker that signs Project Cobalt's audit ledger batches?",
+        "expected_answer": "Project Cobalt uses VaultToken-v4 (Identity Vault & Token Broker), whose hardware root HSM-Alpha is located in Zurich (Zurich Vault Cage B).",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the Zurich office (Zurich Vault Cage B) housing the hardware root module for Project Cobalt's token broker.",
+        "answer": "The hardware root module (HSM-4) used by the token broker for Project Cobalt's audit ledger batches is housed in the Zurich office (specifically at Zurich Vault Cage B).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full description and hardware root module used by the token broker that signs Project Cobalt's audit ledger batches?",
+            "a": "The Token Broker (VaultToken-v4), owned by Team Sentinel, signs every Project Cobalt batch with a hardware root module HSM-4 located in Zurich Vault Cage B.",
+            "ms": 3762.91
+          }
+        ],
+        "mem_calls": 1,
+        "exec_calls": 2,
+        "mem_latency_ms": 3762.9,
+        "exec_latency_ms": 4799.0,
+        "total_latency_ms": 8561.9,
+        "total_tokens": 1178
+      },
+      {
+        "key": "title_anchor::MH-05",
+        "method": "title_anchor",
+        "q_id": "MH-05",
+        "question": "What is the ack SLA and draft postmortem deadline for incidents of the same severity as INC-2025-014?",
+        "expected_answer": "INC-2025-014 is a SEV1 incident; SEV1 requires a 5-minute ack SLA (POL-INC-01) and a postmortem draft within 48 hours of resolution (POL-PMR-07).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate incorrectly identifies the severity of INC-2025-014 as SEV2 and provides wrong SLA and postmortem deadlines.",
+        "answer": "For incidents of the same severity as INC-2025-014 (which is SEV2), the acknowledgement SLA is 4 hours, and the draft postmortem deadline is 10 days (POL-INC-01).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, date, severity, and description of incident INC-2025-014?",
+            "a": "Incident INC-2025-014 — False memory pressure evictions (INC-2025-014)",
+            "ms": 3691.47
+          },
+          {
+            "stage": 2,
+            "q": "What is the severity of incident INC-2025-014 (False memory pressure evictions)?",
+            "a": "SEV2 (INC-2025-014)",
+            "ms": 3423.4
+          },
+          {
+            "stage": 3,
+            "q": "What are the acknowledgement SLA and draft postmortem deadline for SEV2 incidents?",
+            "a": "Ack SLA is 4 hours, and the draft postmortem is due in 10 days (POL-INC-01)",
+            "ms": 3620.34
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 4,
+        "mem_latency_ms": 10735.2,
+        "exec_latency_ms": 13624.7,
+        "total_latency_ms": 24359.9,
+        "total_tokens": 2511
+      },
+      {
+        "key": "title_anchor::MH-06",
+        "method": "title_anchor",
+        "q_id": "MH-06",
+        "question": "Which GPU cluster serves the primary model tier called by Project Prism?",
+        "expected_answer": "Project Prism calls QRouter v1.9, whose primary tier hg-mini-4b runs on GPU cluster qgpu-apac-01 (owned by Team Quasar).",
+        "accuracy_score": 0.5,
+        "verdict": "partial",
+        "rationale": "The candidate identifies the correct GPU cluster (with a minor typo: qgpu-apac-1 instead of qgpu-apac-01), but misses the specific tier name and team details from the reference.",
+        "answer": "The GPU cluster that serves the primary model tier called by Project Prism is 'qgpu-apac-1'.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full name, scope, and model tier associated with Project Prism?",
+            "a": "Project Prism is named Project Prism (Prj-Prism) and has a scope of global metric indexing with the model tier 'hg-mini-4b' (ARCH-MODELROUTER).",
+            "ms": 4032.8
+          },
+          {
+            "stage": 2,
+            "q": "Which GPU cluster hosts and serves the model tier 'hg-mini-4b' used by Project Prism (Prj-Prism)?",
+            "a": "Project Prism ('Prj-Prism') models are hosted on the 'qgpu-apac-1' GPU cluster, which is located in Tokyo-03.",
+            "ms": 3833.18
+          }
+        ],
+        "mem_calls": 2,
+        "exec_calls": 3,
+        "mem_latency_ms": 7866.0,
+        "exec_latency_ms": 7271.3,
+        "total_latency_ms": 15137.3,
+        "total_tokens": 1923
+      },
+      {
+        "key": "title_anchor::MH-07",
+        "method": "title_anchor",
+        "q_id": "MH-07",
+        "question": "How long are Project Cobalt's audit logs retained in cold storage, and which project executes that migration?",
+        "expected_answer": "7 years in Glacier-Deep cold storage under POL-DAT-02, executed by Project Nimbus.",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the 7-year retention period and Project Nimbus as the executing project.",
+        "answer": "Project Cobalt's audit logs are retained for 7 years in cold storage, and the migration is executed by Project Nimbus (proj_nimbus.md).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What are the full details of Project Cobalt, including its purpose, audit log retention policies, and cold storage migration?",
+            "a": "Project Cobalt (PROJ-COBALT) is a unified audit log platform with a 7 years audit log retention policy and a tiered cold storage tier using Glacier-Deep.",
+            "ms": 3999.19
+          },
+          {
+            "stage": 2,
+            "q": "Which project executes the migration of Project Cobalt's audit logs to cold storage?",
+            "a": "Project Nimbus (proj_nimbus.md). (PROJ-COBALT)",
+            "ms": 3268.66
+          }
+        ],
+        "mem_calls": 2,
+        "exec_calls": 3,
+        "mem_latency_ms": 7267.9,
+        "exec_latency_ms": 7372.6,
+        "total_latency_ms": 14640.5,
+        "total_tokens": 1913
+      },
+      {
+        "key": "title_anchor::MH-08",
+        "method": "title_anchor",
+        "q_id": "MH-08",
+        "question": "What canary rollout stages govern Tier-1 deployments using Project Orion, and who leads the team that owns Orion?",
+        "expected_answer": "POL-CHG-03 mandates 1% -> 10% -> 50% -> 100% canary stages (20 min bake each). Project Orion is owned by Team Atlas, led by Nadia Okafor.",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate answer fails to provide the correct rollout stages and incorrectly names Hannah Lindstrom instead of Nadia Okafor as the team lead.",
+        "answer": "Tier-1 deployments using Project Orion are governed by canary rollout stages managed by the service. Project Orion and Team Atlas are led by Hannah Lindstrom, who holds the title of Staff Engineer (PROJ-ORION).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is Project Orion, what canary rollout stages govern its Tier-1 deployments, and who leads the team that owns it?",
+            "a": "Project Orion is a feature flag service governing Canary Rollout Stages for all Tier-1 deployments, and it is owned by Team Atlas.",
+            "ms": 3682.52
+          },
+          {
+            "stage": 2,
+            "q": "Who is the lead of Team Atlas, which owns Project Orion?",
+            "a": "The lead of Team Atlas is Hannah Lindstrom, who holds the title of Staff engineer (PROJ-ORION).",
+            "ms": 3610.61
+          }
+        ],
+        "mem_calls": 2,
+        "exec_calls": 3,
+        "mem_latency_ms": 7293.1,
+        "exec_latency_ms": 7215.9,
+        "total_latency_ms": 14509.0,
+        "total_tokens": 1918
+      },
+      {
+        "key": "title_anchor::MH-09",
+        "method": "title_anchor",
+        "q_id": "MH-09",
+        "question": "Whose dual approval is required for a break-glass session affecting Project Lumen?",
+        "expected_answer": "The owning team lead Priya Ramanathan (Team Meridian) plus the on-call engineer holding PD-SENTINEL (Team Sentinel).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate provided incorrect names for the dual approval instead of Priya Ramanathan and the PD-SENTINEL on-call engineer.",
+        "answer": "The dual approval required for a break-glass session affecting Project Lumen (POL-SEC-04) must be provided by both Bill Detwiler and Laura Burke.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the policy, title, and full description for break-glass sessions affecting Project Lumen?",
+            "a": "Break-glass sessions are prohibited during normal SLAs (POL-SEC-04).",
+            "ms": 3477.9
+          },
+          {
+            "stage": 2,
+            "q": "Who provides the dual approval required for break-glass sessions affecting Project Lumen (POL-SEC-04)?",
+            "a": "Both Bill Detwiler and Laura Burke must approve break-glass sessions affecting Project Lumen (POL-SEC-04).",
+            "ms": 3379.78
+          }
+        ],
+        "mem_calls": 2,
+        "exec_calls": 3,
+        "mem_latency_ms": 6857.7,
+        "exec_latency_ms": 10567.1,
+        "total_latency_ms": 17424.8,
+        "total_tokens": 1842
+      },
+      {
+        "key": "title_anchor::MH-10",
+        "method": "title_anchor",
+        "q_id": "MH-10",
+        "question": "What consumer session timeout was exceeded in INC-2025-067, and which project's beta workers caused it?",
+        "expected_answer": "The 15-second consumer session timeout in PulseMesh v2.7 was exceeded by GC pauses in Project Prism beta workers.",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate correctly identifies both the 15-second consumer session timeout and Project Prism as the cause.",
+        "answer": "Based on the transcript provided:\n\n* **Consumer session timeout exceeded:** 15 seconds (INC-2025-067)\n* **Project's beta workers that caused it:** Project Prism (PROJ-PRISM)",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What happened in INC-2025-067? Include its full title, description, severity, and root cause.",
+            "a": "INC-2025-067 — False memory pressure evictions during peak load (INC-2025-067) describes how cgroup v2 anon_rss counters were spuriously high on the secondary node in a two-tiered inference cluster, causing false memory pressure evictions during peak load. It has a severity of SEV2 and the root cause is that the cgroup v2 anon_rss counter was counting reclaimable Linux page cache as active pod memory usage.",
+            "ms": 5571.2
+          },
+          {
+            "stage": 2,
+            "q": "What consumer session timeout was exceeded in INC-2025-067 (False memory pressure evictions during peak load)?",
+            "a": "15 seconds (INC-2025-067)",
+            "ms": 3270.14
+          },
+          {
+            "stage": 3,
+            "q": "Which project's beta workers caused the consumer session timeout to be exceeded in INC-2025-067 (False memory pressure evictions during peak load)?",
+            "a": "Project Prism (PROJ-PRISM), whose beta workers caused the incident, has since moved to stable GA status and normal worker GC behavior.",
+            "ms": 3729.82
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 4,
+        "mem_latency_ms": 12571.2,
+        "exec_latency_ms": 17975.2,
+        "total_latency_ms": 30546.4,
+        "total_tokens": 2935
+      },
+      {
+        "key": "title_anchor::MH-11",
+        "method": "title_anchor",
+        "q_id": "MH-11",
+        "question": "Which project provides the automated failover RTO designed after INC-2025-014, and what is that RTO?",
+        "expected_answer": "Project Borealis (BOR-2), which achieves an 18-second regional failover RTO.",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate incorrectly identifies Project Hyperion instead of Project Borealis as the project providing the RTO.",
+        "answer": "Project Hyperion (PROJ-HYPERION) provides the automated failover RTO designed after INC-2025-014, and that RTO is 18 seconds.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What happened in INC-2025-014? Please include its title, date, severity, and root cause.",
+            "a": "INC-2025-014 — False memory pressure evictions (INC-2025-014). It occurred on 2025-02-18 with a severity of SEV2 and the root cause was a cgroup v2 anon_rss calculation bug.",
+            "ms": 4460.8
+          },
+          {
+            "stage": 2,
+            "q": "Which project provides the automated failover RTO designed after INC-2025-014 (False memory pressure evictions)?",
+            "a": "Project Hyperion (PROJ-HYPERION) provides the automated failover RTO designed after INC-2025-014.",
+            "ms": 3796.16
+          },
+          {
+            "stage": 3,
+            "q": "What is the specific automated failover RTO provided by Project Hyperion (PROJ-HYPERION) designed after INC-2025-014 (False memory pressure evictions)?",
+            "a": "Project Hyperion (PROJ-HYPERION) was specifically designed to reduce the automated failover RTO to 18 seconds following incident INC-2025-014.",
+            "ms": 3737.36
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 4,
+        "mem_latency_ms": 11994.3,
+        "exec_latency_ms": 20135.4,
+        "total_latency_ms": 32129.7,
+        "total_tokens": 2854
+      },
+      {
+        "key": "title_anchor::MH-12",
+        "method": "title_anchor",
+        "q_id": "MH-12",
+        "question": "How much monthly storage cost savings does the project remediating INC-2026-031 deliver?",
+        "expected_answer": "INC-2026-031 is remediated by Project Nimbus, which delivers $64,000/month in storage savings.",
+        "accuracy_score": 0.5,
+        "verdict": "partial",
+        "rationale": "The candidate correctly identifies the storage cost savings ($64,000/month) and the incident ID, but names the wrong project (Hyperion instead of Nimbus).",
+        "answer": "Project Hyperion, which remediates INC-2026-031, delivers $64,000/month in storage cost savings.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What happened in INC-2026-031? Please include its full title, date, severity, and root cause.",
+            "a": "INC-2026-031 — False Memory Pressure Evictions (INC-2026-031) — During a peak consumer session count of 42,000, Project Nimbus worker GC pauses exceeded the 15-second consumer session timeout, triggering a false eviction (INC-2026-031).",
+            "ms": 4633.07
+          },
+          {
+            "stage": 2,
+            "q": "Which project remediated INC-2026-031 (False Memory Pressure Evictions)?",
+            "a": "Project Hyperion (linked at ../projects/proj_hyperion.md) (INC-2026-031)",
+            "ms": 3569.57
+          },
+          {
+            "stage": 3,
+            "q": "What are the monthly storage cost savings delivered by Project Hyperion (which remediated INC-2026-031, False Memory Pressure Evictions)?",
+            "a": "Project Hyperion delivers $64,000/month in storage cost savings by remediating INC-2026-031.",
+            "ms": 3630.38
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 4,
+        "mem_latency_ms": 11833.0,
+        "exec_latency_ms": 22375.7,
+        "total_latency_ms": 34208.7,
+        "total_tokens": 2780
+      },
+      {
+        "key": "title_anchor::MH-13",
+        "method": "title_anchor",
+        "q_id": "MH-13",
+        "question": "Which primary regional hub was impacted in INC-2025-014, and which Slack channel belongs to the team that operates that hub?",
+        "expected_answer": "eu-central-2 (Frankfurt POP), operated by Team Solstice (#solstice-edge).",
+        "accuracy_score": 0.5,
+        "verdict": "partial",
+        "rationale": "The candidate correctly identified the impacted regional hub (eu-central-2) and the team name (Team Solstice), but provided the wrong Slack channel (#solstice-sre instead of #solstice-edge).",
+        "answer": "The primary regional hub impacted in INC-2025-014 (Inference endpoint fallback loop) was eu-central-2, and the Slack channel for the operating team (Team Solstice) is #solstice-sre.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, date, severity, and impacted primary regional hub for INC-2025-014?",
+            "a": "INC-2025-014 — Inference endpoint fallback loop in eu-central-2 with a severity of SEV2 and a remediation milestone of 2025-03-18 (ARCH-MODELROUTER).",
+            "ms": 4275.04
+          },
+          {
+            "stage": 2,
+            "q": "What is the Slack channel for the team operating the eu-central-2 regional hub impacted in INC-2025-014 (Inference endpoint fallback loop)?",
+            "a": "The Slack channel for Team Solstice, which operates the eu-central-2 hub during INC-2025-014, is #solstice-sre.",
+            "ms": 3851.81
+          }
+        ],
+        "mem_calls": 2,
+        "exec_calls": 3,
+        "mem_latency_ms": 8126.9,
+        "exec_latency_ms": 13056.6,
+        "total_latency_ms": 21183.4,
+        "total_tokens": 2127
+      },
+      {
+        "key": "title_anchor::MH-14",
+        "method": "title_anchor",
+        "q_id": "MH-14",
+        "question": "Which fallback model was hit recursively in INC-2026-019, and what is the primary office of the team that owns the router?",
+        "expected_answer": "hg-pro-32b in QRouter v1.9, owned by Team Quasar (Tokyo office).",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer accurately identifies the fallback model (hg-pro-32b) and the team's primary office (Tokyo) as specified in the reference answer.",
+        "answer": "The fallback model that was hit recursively in INC-2026-019 is `hg-pro-32b`. The router is owned by Team Quasar, and their primary office is located in Tokyo.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What happened in INC-2026-019? Include its full title, date, severity, and root cause.",
+            "a": "INC-2026-019 — False memory pressure evictions during peak load (INC-2026-019) — Sev1 — The root cause was a 32-bit integer overflow in Project Hyperion (PROJ-HYPERION), which caused it to submit too many eviction requests before resetting its counter.",
+            "ms": 4684.74
+          },
+          {
+            "stage": 2,
+            "q": "In INC-2026-019 (False memory pressure evictions during peak load), which fallback model was hit recursively?",
+            "a": "hg-pro-32b (INC-2026-019)",
+            "ms": 3281.33
+          },
+          {
+            "stage": 3,
+            "q": "Which team owns the router that recursively hit hg-pro-32b during INC-2026-019 (False memory pressure evictions during peak load), and what is their primary office?",
+            "a": "Team Quasar owns the router that caused the incident, and their primary office is located in Tokyo.",
+            "ms": 3297.18
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 4,
+        "mem_latency_ms": 11263.2,
+        "exec_latency_ms": 21502.5,
+        "total_latency_ms": 32765.7,
+        "total_tokens": 2855
+      },
+      {
+        "key": "title_anchor::MH-15",
+        "method": "title_anchor",
+        "q_id": "MH-15",
+        "question": "From which storage tier and retention window were the quarantined objects in INC-2026-031 rebuilt?",
+        "expected_answer": "From warm S3-IA storage, which retains data for 180 days under POL-DAT-02.",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies both the storage tier (warm S3-IA storage) and the retention window (180 days) mentioned in the reference answer.",
+        "answer": "The quarantined objects in INC-2026-031 were rebuilt from warm S3-IA storage with a 180 days window.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What happened in INC-2026-031? Include its title, date, severity, and root cause.",
+            "a": "INC-2026-031 titled 'Stale Anycast DNS health-check TTL caching inside Edge proxy' had a severity of SEV2 and was caused by cached DNS health-check TTL values staying stale longer than 5 seconds.",
+            "ms": 4187.08
+          },
+          {
+            "stage": 2,
+            "q": "Which project or remediation action handled INC-2026-031 (Stale Anycast DNS health-check TTL caching inside Edge proxy), and what storage tier and retention window were the quarantined objects rebuilt from?",
+            "a": "Project Borealis (BOR-2) handled INC-2026-031, and the quarantined objects were rebuilt from warm S3-IA storage with a 180 days window.",
+            "ms": 4064.75
+          }
+        ],
+        "mem_calls": 2,
+        "exec_calls": 3,
+        "mem_latency_ms": 8251.8,
+        "exec_latency_ms": 13170.3,
+        "total_latency_ms": 21422.1,
+        "total_tokens": 2144
+      }
+    ],
+    "reverse_verify": [
+      {
+        "key": "reverse_verify::MH-01",
+        "method": "reverse_verify",
+        "q_id": "MH-01",
+        "question": "Who is the lead and primary office of the team that owns the project remediating INC-2025-041?",
+        "expected_answer": "INC-2025-041 is remediated by Project Vega, owned by Team Solstice, led by Mateo Delgado in Madrid.",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate answer provides incorrect details for the project name, team lead, and primary office compared to the reference expected answer.",
+        "answer": "Based on the memory model, Project Borealis (which remediates INC-2025-041) is owned by Team Solstice (`TEAM-SOLSTICE`), whose lead is Priya Ramanathan and whose primary office is located in Bengaluru.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Which project remediated INC-2025-041?",
+            "a": "Project Borealis (../projects/proj_borealis.md) (INC-2025-041)",
+            "ms": 3750.71,
+            "reverse_q": "What incident does the project remediating INC-2025-041 fix?",
+            "reverse_a": "Project Borealis (../projects/proj_borealis.md) (INC-2025-041)"
+          },
+          {
+            "stage": 2,
+            "q": "Which team owns Project Borealis and what is the lead and primary office of that team?",
+            "a": "Project Borealis is owned by Team Solstice, whose lead engineer and primary office are located in Madrid.",
+            "ms": 3438.79,
+            "reverse_q": "Which project is owned by the team whose lead and primary office correspond to Project Borealis?",
+            "reverse_a": "Team Solstice owns Project Borealis, which is led by Hannah Lindstrom and has its primary office in Copenhagen."
+          },
+          {
+            "stage": 3,
+            "q": "Who is the lead and what is the primary office of Team Solstice?",
+            "a": "The lead of Team Solstice is Priya ramanathan, and their primary office is located in Bengaluru (TEAM-SOLSTICE).",
+            "ms": 3608.83,
+            "reverse_q": "Which team has the lead and primary office in Copenhagen?",
+            "reverse_a": "Team Meridian (`TEAM-MERIDIAN`) has its primary office in Copenhagen and is led by Martin Holmvang (PROJ-NIMBUS)."
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 4,
+        "mem_latency_ms": 21233.4,
+        "exec_latency_ms": 21919.4,
+        "total_latency_ms": 43152.8,
+        "total_tokens": 3299
+      },
+      {
+        "key": "reverse_verify::MH-02",
+        "method": "reverse_verify",
+        "q_id": "MH-02",
+        "question": "What is the PagerDuty escalation key of the team that owns the service impacted by INC-2025-041?",
+        "expected_answer": "INC-2025-041 impacted Project Lumen, which is owned by Team Meridian (PagerDuty key PD-MERIDIAN).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained unnecessarily instead of providing the available answer from the documentation.",
+        "answer": "I cannot answer this based on the memory model. The transcript does not provide the PagerDuty escalation key for the team that owns the service impacted by INC-2025-041.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Which service or team was impacted by INC-2025-041?",
+            "a": "Project Prism (PROJ-PRISM), which is owned by Team Meridian (TEAM-MERIDIAN) (PROJ-PRISM).",
+            "ms": 3636.21,
+            "reverse_q": "Which incident was impacted by the service associated with INC-2025-041?",
+            "reverse_a": "Project Borealis (../projects/proj_borealis.md) (INC-2025-041)"
+          },
+          {
+            "stage": 2,
+            "q": "What is the exact service impacted by incident INC-2025-041?",
+            "a": "Project Prism (linked via proj_prism.md) (INC-2025-041)",
+            "ms": 3377.15,
+            "reverse_q": "Which incident is associated with the service impacted by INC-2025-041?",
+            "reverse_a": "Project Borealis (../projects/proj_borealis.md) (INC-2025-041)"
+          },
+          {
+            "stage": 3,
+            "q": "Which team owns the specific service referenced in INC-2025-041?",
+            "a": "Team Solstice (linked via ../teams/team_solstice.md) owns the affected service (INC-2025-041).",
+            "ms": 3643.71,
+            "reverse_q": "Which service is owned by that team?",
+            "reverse_a": "Team Solstice (TEAM-SOLSTICE) owns the Scheduler Bin-Packing Engine, which schedules container workloads on compute nodes while honoring anti-affinity zones and GPU tags (ARCH-SCHEDULER)."
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 4,
+        "mem_latency_ms": 21462.0,
+        "exec_latency_ms": 18902.2,
+        "total_latency_ms": 40364.2,
+        "total_tokens": 3410
+      },
+      {
+        "key": "reverse_verify::MH-03",
+        "method": "reverse_verify",
+        "q_id": "MH-03",
+        "question": "What is the annual budget of the project that remediated INC-2026-008, and which Slack channel does its owning team use?",
+        "expected_answer": "Project Hyperion ($1.4M annual budget), owned by Team Atlas (Slack channel #atlas-core).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained unnecessarily from answering a question that is answerable by the reference data.",
+        "answer": "I cannot answer this based on the memory model. The transcript does not provide the annual budget of the project that remediated INC-2026-008, nor does it mention the Slack channel used by its owning team.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Which project remediated INC-2026-008?",
+            "a": "Project Borealis (../projects/proj_borealis.md) (INC-2026-008)",
+            "ms": 3535.02,
+            "reverse_q": "What incident was remediated by Project Borealis?",
+            "reverse_a": "Project Borealis remediated INC-2025-014: Thundering herd on billing keys (PROJ-BOREALIS)."
+          },
+          {
+            "stage": 2,
+            "q": "Which project remediated the thundering herd incident on billing keys in 2026?",
+            "a": "Project Cobalt (../projects/proj_cobalt.md) (INC-2026-019)",
+            "ms": 3276.47,
+            "reverse_q": "Which incident did Project Borealis remediate?",
+            "reverse_a": "Project Borealis remediated INC-2025-014: Cold-Tier Manifest Checksum Drift (PROJ-BOREALIS)."
+          },
+          {
+            "stage": 3,
+            "q": "Which project file contains the remediation entry for incident INC-2026-008?",
+            "a": "incidents.md (INC-2026-008) and remediations.md (INC-2026-008)",
+            "ms": 3607.88,
+            "reverse_q": "What incident is listed as remediated in the project file for INC-2026-008's fixer?",
+            "reverse_a": "INC-2019-031 (PROJ-SENTINEL)."
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 4,
+        "mem_latency_ms": 20730.3,
+        "exec_latency_ms": 12343.5,
+        "total_latency_ms": 33073.8,
+        "total_tokens": 3330
+      },
+      {
+        "key": "reverse_verify::MH-04",
+        "method": "reverse_verify",
+        "q_id": "MH-04",
+        "question": "Which office houses the hardware root module used by the token broker that signs Project Cobalt's audit ledger batches?",
+        "expected_answer": "Project Cobalt uses VaultToken-v4 (Identity Vault & Token Broker), whose hardware root HSM-Alpha is located in Zurich (Zurich Vault Cage B).",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate correctly identifies the Zurich office (Zurich Vault Cage B) as the location of the hardware root module.",
+        "answer": "The hardware root module used by the token broker for Project Cobalt's audit ledger batches is housed in the Zurich office (Zurich Vault Cage B).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Which hardware root module or token broker is used to sign Project Cobalt's audit ledger batches?",
+            "a": "The Hardware root module is HSM-Alpha, located in Zurich Vault Cage B (PROJ-COBALT).",
+            "ms": 3482.96,
+            "reverse_q": "Which project's audit ledger batches are signed by the token broker using that hardware root module?",
+            "reverse_a": "Project Cobalt (../projects/proj_cobalt.md) (ARCH-IDENTITY)."
+          },
+          {
+            "stage": 2,
+            "q": "Which office houses Zurich Vault Cage B where HSM-Alpha is located?",
+            "a": "The HSM-Alpha hardware security module is located in Zurich Vault Cage B, which is housed in the Zurich office (ZUR-1).",
+            "ms": 3613.28,
+            "reverse_q": "Which hardware root module is housed in that specific office?",
+            "reverse_a": "UNKNOWN: I do not have that information in my memory."
+          }
+        ],
+        "mem_calls": 4,
+        "exec_calls": 3,
+        "mem_latency_ms": 13590.9,
+        "exec_latency_ms": 7419.1,
+        "total_latency_ms": 21010.0,
+        "total_tokens": 2276
+      },
+      {
+        "key": "reverse_verify::MH-05",
+        "method": "reverse_verify",
+        "q_id": "MH-05",
+        "question": "What is the ack SLA and draft postmortem deadline for incidents of the same severity as INC-2025-014?",
+        "expected_answer": "INC-2025-014 is a SEV1 incident; SEV1 requires a 5-minute ack SLA (POL-INC-01) and a postmortem draft within 48 hours of resolution (POL-PMR-07).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate incorrectly identifies the severity of INC-2025-014 and provides wrong SLA and postmortem deadlines.",
+        "answer": "Based on the interview transcript, for SEV2 incidents (the severity of `INC-2025-014`):\n- **Acknowledgment SLA:** 5 minutes\n- **Draft Postmortem Deadline:** 15 days after acknowledgment (`POL-PMR-07`)",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the severity of INC-2025-014?",
+            "a": "SEV2 (INC-2025-014)",
+            "ms": 3358.3,
+            "reverse_q": "Which incident has the same severity as INC-2025-014?",
+            "reverse_a": "INC-2026-031 (SEV1)"
+          },
+          {
+            "stage": 2,
+            "q": "What is the exact severity assigned to incident INC-2025-014?",
+            "a": "SEV2 (INC-2025-014)",
+            "ms": 3433.47,
+            "reverse_q": "Which incidents are classified with the exact same severity as INC-2025-014?",
+            "reverse_a": "INC-2026-031 (SEV1) and INC-2026-071 (SEV1) are classified with the same severity (INC-2025-014)."
+          },
+          {
+            "stage": 3,
+            "q": "What is the ack SLA and draft postmortem deadline for SEV2 incidents?",
+            "a": "The ack SLA is 5 minutes, and the draft postmortem due date is 15 days after ack (POL-PMR-07)",
+            "ms": 3609.54,
+            "reverse_q": "What is the severity of the incidents that have an ack SLA and draft postmortem deadline matching SEV2?",
+            "reverse_a": "SEV2 (POL-INC-01)"
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 4,
+        "mem_latency_ms": 20837.6,
+        "exec_latency_ms": 9475.2,
+        "total_latency_ms": 30312.8,
+        "total_tokens": 3350
+      },
+      {
+        "key": "reverse_verify::MH-06",
+        "method": "reverse_verify",
+        "q_id": "MH-06",
+        "question": "Which GPU cluster serves the primary model tier called by Project Prism?",
+        "expected_answer": "Project Prism calls QRouter v1.9, whose primary tier hg-mini-4b runs on GPU cluster qgpu-apac-01 (owned by Team Quasar).",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the GPU cluster qgpu-apac-01 serving the primary model tier called by Project Prism.",
+        "answer": "The GPU cluster that serves the primary model tier called by Project Prism is qgpu-apac-01.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the primary model tier called by Project Prism?",
+            "a": "hg-mini-4b (PROJ-PRISM).",
+            "ms": 3185.57,
+            "reverse_q": "Which project calls the primary model tier?",
+            "reverse_a": "Project Prism (`../projects/proj_prism.md`) (PROJ-PRISM)."
+          },
+          {
+            "stage": 2,
+            "q": "Which GPU cluster serves the model tier hg-mini-4b?",
+            "a": "qgpu-apac-01 (ARCH-GPU).",
+            "ms": 3330.69,
+            "reverse_q": "Which model tier is served by the GPU cluster associated with hg-mini-4b?",
+            "reverse_a": "hg-mini-4b is served by the GPUs in the qgpu-apac-01 cluster, which corresponds to the 'hg-mini-4b' model tier (ARCH-GPU)."
+          }
+        ],
+        "mem_calls": 4,
+        "exec_calls": 3,
+        "mem_latency_ms": 13633.5,
+        "exec_latency_ms": 7085.4,
+        "total_latency_ms": 20719.0,
+        "total_tokens": 2159
+      },
+      {
+        "key": "reverse_verify::MH-07",
+        "method": "reverse_verify",
+        "q_id": "MH-07",
+        "question": "How long are Project Cobalt's audit logs retained in cold storage, and which project executes that migration?",
+        "expected_answer": "7 years in Glacier-Deep cold storage under POL-DAT-02, executed by Project Nimbus.",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the 7-year retention period and Project Nimbus as the executing project.",
+        "answer": "Project Cobalt's audit logs are retained in cold storage for 7 years, and the migration is executed by Project Nimbus.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the cold storage retention period for Project Cobalt's audit logs?",
+            "a": "The cold storage retention period is 7 years (PROJ-COBALT).",
+            "ms": 3344.36,
+            "reverse_q": "Which project has audit logs retained in cold storage for that specific duration?",
+            "reverse_a": "Project Cobalt (../projects/proj_cobalt.md) (PROJ-COBALT)."
+          },
+          {
+            "stage": 2,
+            "q": "Which project executes the migration of Project Cobalt's audit logs to cold storage?",
+            "a": "Project Nimbus (proj_nimbus.md). (PROJ-COBALT)",
+            "ms": 3242.04,
+            "reverse_q": "What is the migration task executed by that project?",
+            "reverse_a": "It executes a tier-1 migration task (PROJ-NIMBUS)."
+          }
+        ],
+        "mem_calls": 4,
+        "exec_calls": 3,
+        "mem_latency_ms": 13207.4,
+        "exec_latency_ms": 9641.8,
+        "total_latency_ms": 22849.2,
+        "total_tokens": 2179
+      },
+      {
+        "key": "reverse_verify::MH-08",
+        "method": "reverse_verify",
+        "q_id": "MH-08",
+        "question": "What canary rollout stages govern Tier-1 deployments using Project Orion, and who leads the team that owns Orion?",
+        "expected_answer": "POL-CHG-03 mandates 1% -> 10% -> 50% -> 100% canary stages (20 min bake each). Project Orion is owned by Team Atlas, led by Nadia Okafor.",
+        "accuracy_score": 0.5,
+        "verdict": "partial",
+        "rationale": "The candidate correctly identifies the canary rollout stages and the owning team (Team Atlas), but incorrectly names Hannah Lindstrom instead of Nadia Okafor as the team leader.",
+        "answer": "The canary rollout stages governing Tier-1 deployments using Project Orion are 1% -> 10% -> 50% -> 100%, and the team that owns Orion (Team Atlas) is led by Hannah Lindstrom.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What are the canary rollout stages that govern Tier-1 deployments using Project Orion?",
+            "a": "The canary rollout stages are `1% -> 10% -> 50% -> 100%` (PROJ-ORION).",
+            "ms": 3553.43,
+            "reverse_q": "Which project uses the canary rollout stages for Tier-1 deployments?",
+            "reverse_a": "Project Orion (PROJ-ORION) uses them (PROJ-ORION)."
+          },
+          {
+            "stage": 2,
+            "q": "Who is the lead of the team that owns Project Orion?",
+            "a": "The lead of Team Atlas, which owns Project Orion, is Hannah Lindstrom (TEAM-ATLAS).",
+            "ms": 3348.28,
+            "reverse_q": "Which project is led by the team lead for Project Orion?",
+            "reverse_a": "Team Atlas leads on Project Orion, which is owned by Team Atlas (TEAM-ATLAS)."
+          }
+        ],
+        "mem_calls": 4,
+        "exec_calls": 3,
+        "mem_latency_ms": 13634.4,
+        "exec_latency_ms": 7107.4,
+        "total_latency_ms": 20741.8,
+        "total_tokens": 2282
+      },
+      {
+        "key": "reverse_verify::MH-09",
+        "method": "reverse_verify",
+        "q_id": "MH-09",
+        "question": "Whose dual approval is required for a break-glass session affecting Project Lumen?",
+        "expected_answer": "The owning team lead Priya Ramanathan (Team Meridian) plus the on-call engineer holding PD-SENTINEL (Team Sentinel).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate answer provides incorrect roles (VP and Director of Engineering) instead of the correct team lead Priya Ramanathan and the on-call engineer holding PD-SENTINEL.",
+        "answer": "Break-glass sessions affecting Project Lumen require dual approval from the VP of Engineering and the Director of Engineering.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Whose dual approval is required for a break-glass session affecting Project Lumen?",
+            "a": "Both Bill Gates (Team Solstice) and Priya Ramanathan (VP of Engineering) are required to approve break-glass sessions affecting Project Lumen (TEAM-SOLSTICE).",
+            "ms": 3872.13,
+            "reverse_q": "Which project requires dual approval from [Name] and [Name] for break-glass sessions?",
+            "reverse_a": "Project Orion (PROJ-ORION) requires dual approval from both teams."
+          },
+          {
+            "stage": 2,
+            "q": "Which specific project is associated with the break-glass session requiring dual approval from Bill Gates and Priya Ramanathan?",
+            "a": "Project Cobalt (PROJ-COBALT) is the break-glass session project requiring dual approval from Bill Gates and Priya Ramanathan.",
+            "ms": 3508.02,
+            "reverse_q": "Who are the designated approvers for break-glass sessions affecting Project Lumen?",
+            "reverse_a": "Break-glass sessions require dual-approval from both the primary approver (VP of Engineering) and the secondary approver (Director of Engineering) (PROJ-LUMEN)."
+          }
+        ],
+        "mem_calls": 4,
+        "exec_calls": 3,
+        "mem_latency_ms": 14468.9,
+        "exec_latency_ms": 6928.0,
+        "total_latency_ms": 21396.8,
+        "total_tokens": 2358
+      },
+      {
+        "key": "reverse_verify::MH-10",
+        "method": "reverse_verify",
+        "q_id": "MH-10",
+        "question": "What consumer session timeout was exceeded in INC-2025-067, and which project's beta workers caused it?",
+        "expected_answer": "The 15-second consumer session timeout in PulseMesh v2.7 was exceeded by GC pauses in Project Prism beta workers.",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate provided the wrong project name (Project Borealis instead of Project Prism).",
+        "answer": "Based on the interview transcript:\n\n* **Consumer session timeout exceeded in INC-2025-067:** 15 seconds\n* **Project whose beta workers caused it:** Project Borealis (`../projects/proj_borealis.md`, `PROJ-BOREALIS`), which was confirmed as the root cause project for INC-2025-067 (\"Thundering herd on billing keys\").",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What consumer session timeout was exceeded in INC-2025-067?",
+            "a": "15 seconds (INC-2025-067)",
+            "ms": 3305.78,
+            "reverse_q": "Which incident was caused by the consumer session timeout in INC-2025-067?",
+            "reverse_a": "Project Lumen (linked at ../projects/proj_lumen.md)"
+          },
+          {
+            "stage": 2,
+            "q": "Which project's beta workers caused INC-2025-067?",
+            "a": "Project Borealis (../projects/proj_borealis.md) (INC-2025-067)",
+            "ms": 3474.53,
+            "reverse_q": "Which incident was caused by the beta workers of Project Lumen?",
+            "reverse_a": "Incident INC-2025-067, which resulted in a peak backlog of 31,000 messages on the Telemetry Event Bus, was caused by the beta workers of Project Lumen (PROJ-LUMEN)."
+          },
+          {
+            "stage": 3,
+            "q": "Which project actually caused INC-2025-067: Project Borealis or Project Lumen?",
+            "a": "Project Borealis (PROJ-BOREALIS) was the root cause project for INC-2025-067: Thundering herd on billing keys.",
+            "ms": 3826.07,
+            "reverse_q": "Which incident was caused by Project Lumen?",
+            "reverse_a": "INC-2025-067: Cold-Tier Manifest Checksum Drift (PROJ-LUMEN)."
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 4,
+        "mem_latency_ms": 21464.9,
+        "exec_latency_ms": 10102.1,
+        "total_latency_ms": 31567.0,
+        "total_tokens": 3377
+      },
+      {
+        "key": "reverse_verify::MH-11",
+        "method": "reverse_verify",
+        "q_id": "MH-11",
+        "question": "Which project provides the automated failover RTO designed after INC-2025-014, and what is that RTO?",
+        "expected_answer": "Project Borealis (BOR-2), which achieves an 18-second regional failover RTO.",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate correctly identifies Project Borealis and the 18-second RTO.",
+        "answer": "Project Borealis (linked at ../projects/proj_borealis.md) provides the automated failover RTO, and that RTO is 18 seconds for Edge DNS requests.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Which project was initiated or designed after INC-2025-014 regarding automated failover RTO?",
+            "a": "Project Borealis (linked at ../projects/proj_borealis.md) (INC-2025-014)",
+            "ms": 3569.5,
+            "reverse_q": "What incident led to the project that defined the automated failover RTO?",
+            "reverse_a": "INC-2025-041 (../incidents/inc_2025_041_edge_dns.md) led to Project Borealis (BOR-2), which defined the 18-second automated failover RTO for Edge DNS requests."
+          },
+          {
+            "stage": 2,
+            "q": "Which project was specifically initiated to address INC-2025-014?",
+            "a": "Project Orion (PROJ-ORION) was initiated as the primary fix for INC-2025-014.",
+            "ms": 3483.35,
+            "reverse_q": "Which incident did Project Borealis actually address according to its primary documentation?",
+            "reverse_a": "Project Borealis addresses \"Thundering herd on billing keys\" (PROJ-BOREALIS)."
+          },
+          {
+            "stage": 3,
+            "q": "What is the automated failover RTO defined by Project Orion (PROJ-ORION)?",
+            "a": "The automated failover RTO is 18 seconds (PROJ-ORION).",
+            "ms": 3269.77,
+            "reverse_q": "Which project defined the automated failover RTO associated with Project Orion?",
+            "reverse_a": "Project Borealis (../projects/proj_borealis.md) defined the 18-second automated failover RTO for Project Orion (PROJ-ORION)."
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 4,
+        "mem_latency_ms": 21588.8,
+        "exec_latency_ms": 9263.3,
+        "total_latency_ms": 30852.1,
+        "total_tokens": 3484
+      },
+      {
+        "key": "reverse_verify::MH-12",
+        "method": "reverse_verify",
+        "q_id": "MH-12",
+        "question": "How much monthly storage cost savings does the project remediating INC-2026-031 deliver?",
+        "expected_answer": "INC-2026-031 is remediated by Project Nimbus, which delivers $64,000/month in storage savings.",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained unnecessarily instead of providing the correct answer found in the reference document.",
+        "answer": "I cannot answer this based on the memory model. The transcript shows conflicting and inconsistent associations regarding the incident, project, and storage cost savings (mentioning INC-2026-031 linked to Project Borealis, while the storage cost savings of $64,000/month are attributed to Project Nimbus, with failing consensus during the reverse checks).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Which project remediated incident INC-2026-031?",
+            "a": "Project Borealis (../projects/proj_borealis.md) (INC-2026-031)",
+            "ms": 3547.1,
+            "reverse_q": "What incident was remediated by Project Borealis?",
+            "reverse_a": "Project Borealis remediated INC-2025-014: Thundering herd on billing keys (PROJ-BOREALIS)."
+          },
+          {
+            "stage": 2,
+            "q": "Which specific project remediated incident INC-2026-031?",
+            "a": "Project Borealis (../projects/proj_borealis.md) (INC-2026-031)",
+            "ms": 3496.57,
+            "reverse_q": "What incident was remediated by that project?",
+            "reverse_a": "Project Borealis (../incidents/inc_2025_041.md) (PROJ-BOREALIS)."
+          },
+          {
+            "stage": 3,
+            "q": "What are the monthly storage cost savings delivered by the project associated with INC-2026-031?",
+            "a": "$64,000/month (PROJ-NIMBUS).",
+            "ms": 3277.18,
+            "reverse_q": "Which project provides those monthly storage cost savings?",
+            "reverse_a": "Project Nimbus (PROJ-NIMBUS), linked via ../projects/proj_nimbus.md (PROJ-NIMBUS)."
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 4,
+        "mem_latency_ms": 21013.0,
+        "exec_latency_ms": 10172.9,
+        "total_latency_ms": 31185.9,
+        "total_tokens": 3305
+      },
+      {
+        "key": "reverse_verify::MH-13",
+        "method": "reverse_verify",
+        "q_id": "MH-13",
+        "question": "Which primary regional hub was impacted in INC-2025-014, and which Slack channel belongs to the team that operates that hub?",
+        "expected_answer": "eu-central-2 (Frankfurt POP), operated by Team Solstice (#solstice-edge).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained from answering even though the information was present in the context, resulting in an incorrect evaluation for a multi_hop question.",
+        "answer": "I cannot answer this based on the memory model. The transcript does not contain information about the Slack channel belonging to the team that operates the impacted regional hub (`eu-central-2`).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Which primary regional hub was impacted in INC-2025-014?",
+            "a": "eu-central-2 (INC-2025-014)",
+            "ms": 3316.55,
+            "reverse_q": "Which incident impacted that primary regional hub?",
+            "reverse_a": "INC-2025-041 (../incidents/inc_2025_041_dns_flap.md) impacted eu-central-2 (Edge DNS flap)."
+          },
+          {
+            "stage": 2,
+            "q": "Which specific primary regional hub was impacted in incident INC-2025-014?",
+            "a": "eu-central-2 (INC-2025-014)",
+            "ms": 3270.09,
+            "reverse_q": "Which incident impacted eu-central-2?",
+            "reverse_a": "INC-2025-041 (../incidents/inc_2025_041_dns_flap.md) (ARCH-GATEWAY)."
+          },
+          {
+            "stage": 3,
+            "q": "What is the title or description of incident INC-2025-014?",
+            "a": "INC-2025-014 — False memory-expiry dashboard alerting (INC-2025-014)",
+            "ms": 3606.84,
+            "reverse_q": "Which incident has that title or description?",
+            "reverse_a": "INC-2025-067 (INC-2025-067)"
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 4,
+        "mem_latency_ms": 20968.6,
+        "exec_latency_ms": 9579.3,
+        "total_latency_ms": 30547.9,
+        "total_tokens": 3304
+      },
+      {
+        "key": "reverse_verify::MH-14",
+        "method": "reverse_verify",
+        "q_id": "MH-14",
+        "question": "Which fallback model was hit recursively in INC-2026-019, and what is the primary office of the team that owns the router?",
+        "expected_answer": "hg-pro-32b in QRouter v1.9, owned by Team Quasar (Tokyo office).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate answer provides incorrect details for both the fallback model and the owning team/office compared to the reference.",
+        "answer": "The fallback model hit recursively in INC-2026-019 was hg-pro-32g. The router (ARCH-MODELROUTER) is owned by Team Meridian, whose primary office is in Bengaluru.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What fallback model was hit recursively in INC-2026-019?",
+            "a": "hg-pro-32g (INC-2026-019)",
+            "ms": 3255.31,
+            "reverse_q": "Which incident hit the fallback model recursively?",
+            "reverse_a": "INC-2026-019 (../incidents/inc_2026_019_router_timeout.md) (ARCH-MODELROUTER)."
+          },
+          {
+            "stage": 2,
+            "q": "What is the primary office of the team that owns ARCH-MODELROUTER?",
+            "a": "The primary office of Team Meridian, which owns ARCH-MODELROUTER, is located in Bengaluru (TEAM-MERIDIAN).",
+            "ms": 3481.3,
+            "reverse_q": "Which router is owned by the team with primary office...",
+            "reverse_a": "Team Quasar (TEAM-QUASAR) owns the Edge Gateway Proxy, which is located in eu-central-2 (Edge_proxy.md)."
+          }
+        ],
+        "mem_calls": 4,
+        "exec_calls": 3,
+        "mem_latency_ms": 13908.1,
+        "exec_latency_ms": 6739.0,
+        "total_latency_ms": 20647.1,
+        "total_tokens": 2377
+      },
+      {
+        "key": "reverse_verify::MH-15",
+        "method": "reverse_verify",
+        "q_id": "MH-15",
+        "question": "From which storage tier and retention window were the quarantined objects in INC-2026-031 rebuilt?",
+        "expected_answer": "From warm S3-IA storage, which retains data for 180 days under POL-DAT-02.",
+        "accuracy_score": 0.5,
+        "verdict": "partial",
+        "rationale": "The candidate got the retention window right (180 days) but named the wrong storage tier (Glacier-Deep instead of warm S3-IA).",
+        "answer": "The quarantined objects in INC-2026-031 were rebuilt from the Glacier-Deep storage tier with a 180 days retention window.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What are the details and quarantined objects associated with INC-2026-031?",
+            "a": "INC-2026-031 details a partial write failure during a batch of 47,410 tenant logs sent to VaultToken-v4, resulting in 1,426 objects being quarantined under IDV-CHG-05.",
+            "ms": 4145.81,
+            "reverse_q": "Which incident involved the quarantined objects rebuilt from storage?",
+            "reverse_a": "INC-2026-031 (../incidents/inc_2026_031_archive_checksum.md) (ARCH-STORAGE)."
+          },
+          {
+            "stage": 2,
+            "q": "What is the storage tier and retention window documented in INC-2026-031 or its archive reference (ARCH-STORAGE) for rebuilding the quarantined objects?",
+            "a": "The storage tier is Glacier-Deep with a 180 days window for rebuilding quarantined objects, as specified in ARCH-STORAGE.",
+            "ms": 3536.44,
+            "reverse_q": "Which incident is associated with the storage tier and retention window used to rebuild quarantined objects under ARCH-STORAGE?",
+            "reverse_a": "INC-2026-031 (ARCH-STORAGE)."
+          }
+        ],
+        "mem_calls": 4,
+        "exec_calls": 3,
+        "mem_latency_ms": 14533.3,
+        "exec_latency_ms": 7340.0,
+        "total_latency_ms": 21873.3,
+        "total_tokens": 2526
+      }
+    ],
+    "combined_4stage": [
+      {
+        "key": "combined_4stage::MH-01",
+        "method": "combined_4stage",
+        "q_id": "MH-01",
+        "question": "Who is the lead and primary office of the team that owns the project remediating INC-2025-041?",
+        "expected_answer": "INC-2025-041 is remediated by Project Vega, owned by Team Solstice, led by Mateo Delgado in Madrid.",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained unnecessarily when the information is answerable from the documents.",
+        "answer": "I cannot answer this based on the memory model. The transcript does not contain information regarding the lead or the primary office of the team that owns the project remediating INC-2025-041.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, summary, root cause, and severity of incident INC-2025-041?",
+            "a": "INC-2025-041 — False memory pressure evictions during peak load (SUMMARY: False memory pressure evictions during a routine key rotation storm caused a 16.4% drop in consumer group session replication throughput) — The root cause was stale Anycast DNS health-check TTL caching inside Edge proxies, which kept routing traffic to degraded ingress nodes — SEV2 (INC-2025-041)",
+            "ms": 5008.71
+          },
+          {
+            "stage": 2,
+            "q": "Which project was assigned to remediate INC-2025-041 (False memory pressure evictions during peak load)?",
+            "a": "Project Hyperion (PROJ-HYPERION) was assigned to remediate INC-2025-041, which involved false memory pressure evictions during peak load on the Scheduler Bin-Packing Engine.",
+            "ms": 4044.59,
+            "reverse_q": "Which incident did that project remediate?",
+            "reverse_a": "Project Borealis (../incidents/inc_2025_034.md) (PROJ-BOREALIS)."
+          },
+          {
+            "stage": 3,
+            "q": "Which specific project is assigned to remediate incident INC-2025-041 (False memory pressure evictions during peak load caused by stale Anycast DNS health-check TTL caching)?",
+            "a": "Project Borealis (../projects/proj_borealis.md) (INC-2025-041)",
+            "ms": 3509.48,
+            "reverse_q": "Which incident did that project remediate?",
+            "reverse_a": "Project Borealis (../incidents/inc_2025_034.md) (PROJ-BOREALIS)."
+          },
+          {
+            "stage": 4,
+            "q": "Which project actually remediates INC-2025-041 (False memory pressure evictions during peak load caused by stale Anycast DNS health-check TTL caching inside Edge proxies)?",
+            "a": "Project Borealis (../projects/proj_borealis.md) actually remediates INC-2025-041 by removing the 300-second anycast DNS health-check TTL caching that was the root cause.",
+            "ms": 4084.36,
+            "reverse_q": "Which incident did that project remediate?",
+            "reverse_a": "Project Borealis (../incidents/inc_2025_034.md) (PROJ-BOREALIS)."
+          }
+        ],
+        "mem_calls": 7,
+        "exec_calls": 5,
+        "mem_latency_ms": 27265.7,
+        "exec_latency_ms": 11452.6,
+        "total_latency_ms": 38718.3,
+        "total_tokens": 4680
+      },
+      {
+        "key": "combined_4stage::MH-02",
+        "method": "combined_4stage",
+        "q_id": "MH-02",
+        "question": "What is the PagerDuty escalation key of the team that owns the service impacted by INC-2025-041?",
+        "expected_answer": "INC-2025-041 impacted Project Lumen, which is owned by Team Meridian (PagerDuty key PD-MERIDIAN).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate answer provides an incorrect PagerDuty escalation key (PD-MERIDIAN-SEC-01 instead of PD-MERIDIAN).",
+        "answer": "Team Meridian's PagerDuty escalation key is PD-MERIDIAN-SEC-01.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What are the full title, description, root cause, and severity of incident INC-2025-041?",
+            "a": "Title: Billing Key Rotation Failure (INC-2025-041), Description: VaultToken-v4 retry loop inside Identity Vault & Token Broker, root cause: Short-lived workload identity cookie overlap during partial GC, and severity SEV2 (INC-2025-041)",
+            "ms": 4243.5
+          },
+          {
+            "stage": 2,
+            "q": "Which service was impacted by the incident titled 'Billing Key Rotation Failure' (INC-2025-041) with the root cause of short-lived workload identity cookie overlap during partial GC?",
+            "a": "Project Lumen (PROJ-LUMEN), which uses VeloxCache for its distributed key-value store.",
+            "ms": 3334.45,
+            "reverse_q": "Which incident did this impacted service experience that involved Billing Key Rotation Failure?",
+            "reverse_a": "Project Lumen (PROJ-LUMEN), which experienced billing key rotation failure during INC-2025-041."
+          },
+          {
+            "stage": 3,
+            "q": "Which team owns Project Lumen (PROJ-LUMEN), which was impacted by the incident titled 'Billing Key Rotation Failure' (INC-2025-041)?",
+            "a": "Team Meridian owns Project Lumen and was the primary responder team for INC-2025-041.",
+            "ms": 3483.77,
+            "reverse_q": "Which project does this team own that was impacted by Billing Key Rotation Failure (INC-2025-041)?",
+            "reverse_a": "Team Solstice owns Project Lumen (`LUM-2`), which was involved in incident INC-2025-041."
+          }
+        ],
+        "mem_calls": 5,
+        "exec_calls": 4,
+        "mem_latency_ms": 18216.8,
+        "exec_latency_ms": 11115.8,
+        "total_latency_ms": 29332.7,
+        "total_tokens": 3559
+      },
+      {
+        "key": "combined_4stage::MH-03",
+        "method": "combined_4stage",
+        "q_id": "MH-03",
+        "question": "What is the annual budget of the project that remediated INC-2026-008, and which Slack channel does its owning team use?",
+        "expected_answer": "Project Hyperion ($1.4M annual budget), owned by Team Atlas (Slack channel #atlas-core).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate incorrectly claimed the question cannot be resolved due to conflicting data, whereas the correct answer is Project Hyperion ($1.4M annual budget, #atlas-core).",
+        "answer": "Based on the memory discrepancies and reverse check failures between Project Prism and Project Borealis regarding INC-2026-008 ('Inference router fallback loop'), the exact annual budget and Slack channel cannot be definitively resolved due to conflicting project linkage data.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, description, root cause, severity, and summary of INC-2026-008?",
+            "a": "INC-2026-008 — Inference router fallback loop (PulseMesh v2.7) — When a consumer's batch size exceeded the inference router's 500 ms request timeout, it would retry the failed shard inside the same consumer group, causing downstream workers to retry unprocessed events indefinitely (SEV1) — INC-2026-008: Inference router fallback loop consumed 41% of consumer CPU on 'bill:v2' (TEAM-ATLAS).",
+            "ms": 5318.42
+          },
+          {
+            "stage": 2,
+            "q": "Which project remediated INC-2026-008 ('Inference router fallback loop')?",
+            "a": "Project Prism (linked via ../projects/proj_prism.md) (INC-2026-008)",
+            "ms": 3503.34,
+            "reverse_q": "Which incident did that project remediate to ensure it maps back to INC-2026-008?",
+            "reverse_a": "Project Borealis (../projects/proj_borealis.md) (PROJ-NIMBUS)."
+          },
+          {
+            "stage": 3,
+            "q": "Which specific project remediated INC-2026-008 ('Inference router fallback loop' caused by retry loops on the consumer group when batch size exceeded 500 ms)?",
+            "a": "Project Prism (linked at ../projects/proj_prism.md) remediated INC-2026-008.",
+            "ms": 3419.92,
+            "reverse_q": "Which incident did Project Prism remediate?",
+            "reverse_a": "Project Prism remediated INC-2025-067: Thundering herd on billing keys (PROJ-PRISM)."
+          }
+        ],
+        "mem_calls": 5,
+        "exec_calls": 4,
+        "mem_latency_ms": 19181.8,
+        "exec_latency_ms": 9143.9,
+        "total_latency_ms": 28325.7,
+        "total_tokens": 3631
+      },
+      {
+        "key": "combined_4stage::MH-04",
+        "method": "combined_4stage",
+        "q_id": "MH-04",
+        "question": "Which office houses the hardware root module used by the token broker that signs Project Cobalt's audit ledger batches?",
+        "expected_answer": "Project Cobalt uses VaultToken-v4 (Identity Vault & Token Broker), whose hardware root HSM-Alpha is located in Zurich (Zurich Vault Cage B).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate incorrectly abstained instead of providing the office location (Zurich) documented in the source text.",
+        "answer": "I cannot answer this based on the memory model. The memory model returned `UNKNOWN:` regarding which physical office or facility houses the HSM-Alpha hardware root module.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, description, and summary of Project Cobalt, including its associated audit ledger batches?",
+            "a": "Project Cobalt (PROJ-COBALT) is a transactional audit ledger with a 30-second snapshot frequency, tracking tamper-evident system events (PROJ-COBALT).",
+            "ms": 3832.02
+          },
+          {
+            "stage": 2,
+            "q": "Which token broker component is responsible for signing the audit ledger batches for Project Cobalt (PROJ-COBALT)?",
+            "a": "The Identity token broker, Identity Vault & Token Broker (VaultToken-v4), signs the audit ledger batches for Project Cobalt.",
+            "ms": 3483.18,
+            "reverse_q": "Which project's audit ledger batches are signed by this token broker?",
+            "reverse_a": "Project Cobalt (../projects/proj_cobalt.md) (ARCH-CERT-IDENT)."
+          },
+          {
+            "stage": 3,
+            "q": "What is the specific hardware root module used by the Identity Vault & Token Broker (VaultToken-v4) that signs the audit ledger batches for Project Cobalt?",
+            "a": "The Identity vault used is VaultToken-v4, which signs the audit ledger batches for Project Cobalt inside the Audit Ledger Vault & Encryption Key Rotator (ARCH-EVENTBUS).",
+            "ms": 3653.87,
+            "reverse_q": "Which token broker component uses this hardware root module to sign Project Cobalt's audit ledger batches?",
+            "reverse_a": "The `VaultToken-v4` (`Identity Vault & Token Broker`) uses the hardware root module HSM-Alpha to sign Project Cobalt's audit ledger batches."
+          },
+          {
+            "stage": 4,
+            "q": "Which physical office or facility houses the HSM-Alpha hardware root module used by the Identity Vault & Token Broker (VaultToken-v4) for Project Cobalt's audit ledger batches?",
+            "a": "UNKNOWN: I do not have that information in my memory.",
+            "ms": 3189.93
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 5,
+        "mem_latency_ms": 20913.3,
+        "exec_latency_ms": 12665.0,
+        "total_latency_ms": 33578.3,
+        "total_tokens": 3998
+      },
+      {
+        "key": "combined_4stage::MH-05",
+        "method": "combined_4stage",
+        "q_id": "MH-05",
+        "question": "What is the ack SLA and draft postmortem deadline for incidents of the same severity as INC-2025-014?",
+        "expected_answer": "INC-2025-014 is a SEV1 incident; SEV1 requires a 5-minute ack SLA (POL-INC-01) and a postmortem draft within 48 hours of resolution (POL-PMR-07).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate incorrectly identifies the severity of INC-2025-014 as SEV2 and provides wrong SLA and deadline values.",
+        "answer": "For SEV2 incidents like the Inference router fallback loop (INC-2025-014), the acknowledgment SLA is 4 hours, and the draft postmortem deadline is 30 days (POL-INC-01).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, severity, description, root cause, and summary of incident INC-2025-014?",
+            "a": "Incident INC-2025-014 — Inference router fallback loop (SEV2) — Fluctuating model build disk usage inside QRouter caused downstream consumers to retry failed batch munging jobs, triggering the fallback loop again (INC-2025-014).",
+            "ms": 4517.27
+          },
+          {
+            "stage": 2,
+            "q": "What is the acknowledgment SLA and draft postmortem deadline for SEV2 incidents like the Inference router fallback loop (INC-2025-014)?",
+            "a": "Ack SLA is 4 hours, and the draft postmortem is due in 30 days (POL-INC-01)",
+            "ms": 3572.79,
+            "reverse_q": "Which severity level applies to the Inference router fallback loop incident (INC-2025-014)?",
+            "reverse_a": "SEV2 (INC-2025-014)"
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 3,
+        "mem_latency_ms": 11204.0,
+        "exec_latency_ms": 13122.0,
+        "total_latency_ms": 24326.0,
+        "total_tokens": 2229
+      },
+      {
+        "key": "combined_4stage::MH-06",
+        "method": "combined_4stage",
+        "q_id": "MH-06",
+        "question": "Which GPU cluster serves the primary model tier called by Project Prism?",
+        "expected_answer": "Project Prism calls QRouter v1.9, whose primary tier hg-mini-4b runs on GPU cluster qgpu-apac-01 (owned by Team Quasar).",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies both the model tier (hg-mini-4b) and the GPU cluster (qgpu-apac-01) called by Project Prism.",
+        "answer": "The primary model tier called by Project Prism ('hg-mini-4b') is served by the 'qgpu-apac-01' GPU cluster.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, description, and summary of Project Prism?",
+            "a": "Project Prism (PROJ-PRISM) is a log anomaly detector built on top of the Observability Stack (PROJ-PRISM).",
+            "ms": 3656.39
+          },
+          {
+            "stage": 2,
+            "q": "Which GPU cluster serves the primary model tier called by Project Prism (PROJ-PRISM)?",
+            "a": "The primary model tier for Project Prism is 'hg-mini-4b', which is served by the 'qgpu-apac-01' GPU cluster.",
+            "ms": 3567.86,
+            "reverse_q": "Which project relies on that GPU cluster for its primary model tier?",
+            "reverse_a": "Project Prism (`PROJ-PRISM`), which trains large language models on 40% of total inference GPUs (PROJ-PRISM)."
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 3,
+        "mem_latency_ms": 10775.2,
+        "exec_latency_ms": 7098.0,
+        "total_latency_ms": 17873.2,
+        "total_tokens": 1957
+      },
+      {
+        "key": "combined_4stage::MH-07",
+        "method": "combined_4stage",
+        "q_id": "MH-07",
+        "question": "How long are Project Cobalt's audit logs retained in cold storage, and which project executes that migration?",
+        "expected_answer": "7 years in Glacier-Deep cold storage under POL-DAT-02, executed by Project Nimbus.",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies both the 7-year retention period and Project Nimbus as the executing project.",
+        "answer": "Project Cobalt's audit logs are retained in cold storage for 7 years, and the migration is executed by Project Nimbus.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What are the full details, description, and cold storage audit log retention period for Project Cobalt?",
+            "a": "Project Cobalt (PROJ-COBALT) is a cold storage tier using Glacier-Deep with a 7 years window for audit logs (POL-DAT-02).",
+            "ms": 3691.71,
+            "reverse_q": "Which project's audit logs are retained in cold storage according to Project Cobalt's configuration?",
+            "reverse_a": "Project Cobalt (PROJ-COBALT) specifies a 7 years window for audit log retention in cold storage."
+          },
+          {
+            "stage": 2,
+            "q": "Which specific project executes the migration of Project Cobalt's audit logs to cold storage?",
+            "a": "Project Nimbus (proj_nimbus.md). (PROJ-COBALT)",
+            "ms": 3538.76,
+            "reverse_q": "Which project's audit logs are migrated by that executing project?",
+            "reverse_a": "Project Cobalt (../projects/proj_cobalt.md) (PROJ-NIMBUS)."
+          }
+        ],
+        "mem_calls": 4,
+        "exec_calls": 3,
+        "mem_latency_ms": 13890.4,
+        "exec_latency_ms": 7278.6,
+        "total_latency_ms": 21169.0,
+        "total_tokens": 2236
+      },
+      {
+        "key": "combined_4stage::MH-08",
+        "method": "combined_4stage",
+        "q_id": "MH-08",
+        "question": "What canary rollout stages govern Tier-1 deployments using Project Orion, and who leads the team that owns Orion?",
+        "expected_answer": "POL-CHG-03 mandates 1% -> 10% -> 50% -> 100% canary stages (20 min bake each). Project Orion is owned by Team Atlas, led by Nadia Okafor.",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate answer gives the wrong team (Team Solstice instead of Team Atlas) and the wrong lead (Hannah Lindstrom instead of Nadia Okafor).",
+        "answer": "Tier-1 deployments using Project Orion — Cold-Tier Archive Migrator (`PROJ-ORION`) are governed by the canary rollout stages `1% -> 10% -> 50% -> 100%`. The team that owns Orion is Team Solstice (`TEAM-SOLSTICE`), and its lead is Hannah Lindstrom, Director of Storage & AI.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, description, and team ownership of Project Orion?",
+            "a": "Project Orion is titled Project Orion — Cold-Tier Archive Migrator (PROJ-ORION), described as a warm-then-cold tier migration engine using BLAKE3-256 dual-verified integrity checks (TEAM-AURORA).",
+            "ms": 4063.06,
+            "reverse_q": "Which project does this team own?",
+            "reverse_a": "Team Solstice owns Project Orion (`PROJ-ORION`), which has the internal codename `ORI-3` (TEAM-SOLSTICE)."
+          },
+          {
+            "stage": 2,
+            "q": "What are the canary rollout stages that govern Tier-1 deployments using Project Orion — Cold-Tier Archive Migrator (PROJ-ORION)?",
+            "a": "The canary rollout stages are `1% -> 10% -> 50% -> 100%` (PROJ-ORION).",
+            "ms": 3678.46,
+            "reverse_q": "Which deployment tier and canary rollout stages are governed by Project Orion — Cold-Tier Archive Migrator (PROJ-ORION)?",
+            "reverse_a": "Project Orion (PROJ-ORION) governs the Safe-Net tier (Stable tier) and the 1% canary rollout stage."
+          },
+          {
+            "stage": 3,
+            "q": "Who is the lead of the team that owns Project Orion — Cold-Tier Archive Migrator (PROJ-ORION)?",
+            "a": "The lead of Team Solstice, which owns Project Orion, is Hannah Lindstrom, Director of Storage & AI (PROJ-ORION).",
+            "ms": 3547.72,
+            "reverse_q": "Which team does this lead manage?",
+            "reverse_a": "This lead manages Team Solstice (TEAM-SOLSTICE)."
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 4,
+        "mem_latency_ms": 21781.9,
+        "exec_latency_ms": 10090.7,
+        "total_latency_ms": 31872.6,
+        "total_tokens": 3575
+      },
+      {
+        "key": "combined_4stage::MH-09",
+        "method": "combined_4stage",
+        "q_id": "MH-09",
+        "question": "Whose dual approval is required for a break-glass session affecting Project Lumen?",
+        "expected_answer": "The owning team lead Priya Ramanathan (Team Meridian) plus the on-call engineer holding PD-SENTINEL (Team Sentinel).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate fails to identify the specific individuals or roles required (Priya Ramanathan and the on-call engineer holding PD-SENTINEL), instead citing incorrect policy details.",
+        "answer": "Team Sentinel, acting as the primary owner of VaultToken-v4 and the RBAC enforcement layer, provides the dual approval for break-glass sessions under Project Lumen's security policies (POL-SEC-04).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, description, root cause (if applicable), and summary of Project Lumen and its associated break-glass session security policies?",
+            "a": "Project Lumen (PROJ-LUMEN) is a unified identity platform providing tenant access control, auditability, and single-sign-on across HeliosGrid Systems. Its root cause is stale cached certificates renewals inside the Identity Vault & Token Broker, leading to summary incident INC-2025-029. Break-glass policies POL-SEC-04 mandate lock-free renewal retries and 15-second automated vault-fallback circuits after INC-2025-029.",
+            "ms": 5311.51
+          },
+          {
+            "stage": 2,
+            "q": "Under the Project Lumen (PROJ-LUMEN) security policies (POL-SEC-04) addressing stale cached certificates renewals, whose dual approval is required for a break-glass session?",
+            "a": "Both the break-glass administrator and the owner of the affected certificate authority (POL-SEC-04).",
+            "ms": 3380.47,
+            "reverse_q": "Which project's break-glass policy (POL-SEC-04) requires dual approval for stale cached certificates renewals?",
+            "reverse_a": "Project Kestrel (PROJ-KESTREL), referencing POL-SEC-04."
+          },
+          {
+            "stage": 3,
+            "q": "Which specific team or role provides the dual approval for a break-glass session under Project Lumen (PROJ-LUMEN) security policies (POL-SEC-04) addressing stale cached certificates renewals?",
+            "a": "Team Sentinel, acting as the primary owner of VaultToken-v4 and RBAC enforcement layer, provides the dual approval for break-glass sessions under POL-SEC-04.",
+            "ms": 3743.04,
+            "reverse_q": "Which project's break-glass policy (POL-SEC-04) is associated with stale cached certificates renewals and INC-2025-029?",
+            "reverse_a": "Project Kestrel (PROJ-KESTREL), whose break-glass policy is POL-SEC-04, was involved in incident INC-2025-029."
+          }
+        ],
+        "mem_calls": 5,
+        "exec_calls": 4,
+        "mem_latency_ms": 19600.4,
+        "exec_latency_ms": 11550.3,
+        "total_latency_ms": 31150.7,
+        "total_tokens": 3700
+      },
+      {
+        "key": "combined_4stage::MH-10",
+        "method": "combined_4stage",
+        "q_id": "MH-10",
+        "question": "What consumer session timeout was exceeded in INC-2025-067, and which project's beta workers caused it?",
+        "expected_answer": "The 15-second consumer session timeout in PulseMesh v2.7 was exceeded by GC pauses in Project Prism beta workers.",
+        "accuracy_score": 0.5,
+        "verdict": "partial",
+        "rationale": "The candidate correctly identified the 15-second timeout, but failed to mention that Project Prism beta workers caused it.",
+        "answer": "The consumer session timeout that was exceeded in INC-2025-067 is 15 seconds.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, description, root cause, severity, and summary of incident INC-2025-067?",
+            "a": "INC-2025-067 — Inference router fallback loop (PulseMesh v2.7) — When a consumer's batch size exceeded 500 log lines, the Router would retry the consumer with the same broker shard, looping indefinitely until it hit max_fallback_hops (INC-2025-067)",
+            "ms": 4695.41
+          },
+          {
+            "stage": 2,
+            "q": "Which project's beta workers caused the Inference router fallback loop incident (INC-2025-067), and what consumer session timeout was exceeded?",
+            "a": "Project Prism beta workers caused INC-2025-067, which occurred when consumer sessions exceeded the 15-second default timeout.",
+            "ms": 3554.61,
+            "reverse_q": "Which incident was caused by the beta workers of Project Borealis?",
+            "reverse_a": "Incident INC-2025-067 was caused by the beta workers of Project Borealis (PROJ-BOREALIS)."
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 3,
+        "mem_latency_ms": 11847.1,
+        "exec_latency_ms": 8082.7,
+        "total_latency_ms": 19929.8,
+        "total_tokens": 2256
+      },
+      {
+        "key": "combined_4stage::MH-11",
+        "method": "combined_4stage",
+        "q_id": "MH-11",
+        "question": "Which project provides the automated failover RTO designed after INC-2025-014, and what is that RTO?",
+        "expected_answer": "Project Borealis (BOR-2), which achieves an 18-second regional failover RTO.",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate incorrectly identifies the project as Project Prism instead of Project Borealis (BOR-2).",
+        "answer": "Project Prism (`PRI-1`) provides the automated failover RTO of 18 seconds designed after INC-2025-014 (Inference router fallback loop).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, summary, root cause, and severity of INC-2025-014?",
+            "a": "INC-2025-014 — Inference router fallback loop (PulseMesh v2.7) — When a consumer's batch size exceeded the inference router's 500 ms request timeout, it would retry the failed shard with the same model flavor, causing downstream workers to loop indefinitely (SEV2)",
+            "ms": 4468.2
+          },
+          {
+            "stage": 2,
+            "q": "Which HeliosGrid project provides the automated failover RTO designed after INC-2025-014 (Inference router fallback loop, SEV2), and what is that specific RTO?",
+            "a": "Project Prism (`PRI-1`) provides the automated failover RTO of 18 seconds for edge HTTPS requests, which was established after INC-2025-014.",
+            "ms": 3764.32,
+            "reverse_q": "Which incident did that project's automated failover RTO remediate?",
+            "reverse_a": "Project Borealis (../incidents/inc_2025_034.md) (PROJ-BOREALIS)."
+          },
+          {
+            "stage": 3,
+            "q": "Which HeliosGrid project actually provides the automated failover RTO designed to remediate INC-2025-014 (Inference router fallback loop, SEV2)?",
+            "a": "Project Prism (`PRI-1`) provides the automated failover RTO (18 seconds) that remediated INC-2025-014.",
+            "ms": 3649.41,
+            "reverse_q": "Which incident is directly remediated by Project Prism?",
+            "reverse_a": "INC-2025-067 (../incidents/inc_2025_067_scheduler_eviction.md) is directly remediated by Project Prism (PROJ-PRISM)."
+          }
+        ],
+        "mem_calls": 5,
+        "exec_calls": 4,
+        "mem_latency_ms": 19195.6,
+        "exec_latency_ms": 9484.6,
+        "total_latency_ms": 28680.2,
+        "total_tokens": 3597
+      },
+      {
+        "key": "combined_4stage::MH-12",
+        "method": "combined_4stage",
+        "q_id": "MH-12",
+        "question": "How much monthly storage cost savings does the project remediating INC-2026-031 deliver?",
+        "expected_answer": "INC-2026-031 is remediated by Project Nimbus, which delivers $64,000/month in storage savings.",
+        "accuracy_score": 0.5,
+        "verdict": "partial",
+        "rationale": "The candidate correctly identifies the monthly storage cost savings of $64,000 and the incident INC-2026-031, but incorrectly attributes it to Project Prism instead of Project Nimbus.",
+        "answer": "Project Prism, which remediates INC-2026-031 (Inference router fallback loop), delivers a monthly storage cost savings of $64,000.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, description, root cause, severity, and summary of INC-2026-031?",
+            "a": "INC-2026-031 — Inference router fallback loop (PulseMesh v2.7) — When a consumer's batch size exceeded the inference router's 500 ms request timeout, it would retry the failed shard inside the same consumer group, causing downstream workers to retry unprocessed events indefinitely (SEV2) — INC-2026-031: Inference router fallback loop ([INC-2026-031: Inference router fallback loop](../incidents/inc_2026_031_router_timeout.md))",
+            "ms": 5700.85
+          },
+          {
+            "stage": 2,
+            "q": "Which specific HeliosGrid Systems project is responsible for remediating INC-2026-031 (Inference router fallback loop)?",
+            "a": "Project Prism (linked via ../projects/proj_prism.md) (INC-2026-031)",
+            "ms": 3533.45,
+            "reverse_q": "Which incident does the project that remediates INC-2026-031 fix?",
+            "reverse_a": "Project Borealis (../projects/proj_borealis.md) (INC-2026-031)."
+          },
+          {
+            "stage": 3,
+            "q": "What is the monthly storage cost savings delivered by Project Prism, which remediates INC-2026-031 (Inference router fallback loop)?",
+            "a": "Project Prism delivers a monthly storage cost savings of $64,000 by remedying INC-2026-031.",
+            "ms": 3623.28,
+            "reverse_q": "Which incident does Project Prism remediate?",
+            "reverse_a": "Project Prism (`PROJ-PRISM`) remediates INC-2025-067 (Data Retention Breach) (PROJ-PRISM)."
+          }
+        ],
+        "mem_calls": 5,
+        "exec_calls": 4,
+        "mem_latency_ms": 19877.8,
+        "exec_latency_ms": 9212.4,
+        "total_latency_ms": 29090.2,
+        "total_tokens": 3571
+      },
+      {
+        "key": "combined_4stage::MH-13",
+        "method": "combined_4stage",
+        "q_id": "MH-13",
+        "question": "Which primary regional hub was impacted in INC-2025-014, and which Slack channel belongs to the team that operates that hub?",
+        "expected_answer": "eu-central-2 (Frankfurt POP), operated by Team Solstice (#solstice-edge).",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate correctly identifies both the impacted regional hub (eu-central-2) and the corresponding Slack channel (#solstice-edge).",
+        "answer": "Based on the interview transcript:\n\n* **Impacted primary regional hub:** `eu-central-2` (Frankfurt POP)\n* **Slack channel for the operating team (Team Solstice / `TEAM-SOLSTICE`):** `#solstice-edge` (noting that the channel is operated by Team Meridian / `TEAM-MERIDIAN`).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, summary, root cause, and severity of INC-2025-014?",
+            "a": "INC-2025-014 — Inference router fallback loop (PulseMesh v2.7) — When a consumer's batch size exceeded the inference router's 500 ms request timeout, it would retry the failed shard inside the same worker process, causing downstream workers to starve (SEV2)",
+            "ms": 4388.3
+          },
+          {
+            "stage": 2,
+            "q": "Which primary regional hub was impacted during the INC-2025-014 Inference router fallback loop incident?",
+            "a": "The primary regional hub impacted was eu-central-2 (INC-2025-014).",
+            "ms": 3296.98,
+            "reverse_q": "Which incident impacted that specific regional hub?",
+            "reverse_a": "INC-2025-041 affected eu-central-2 (Edge DNS flap) (INC-2025-041)."
+          },
+          {
+            "stage": 3,
+            "q": "Which operations team is responsible for the eu-central-2 regional hub impacted by the INC-2025-014 Inference router fallback loop incident?",
+            "a": "Team Solstice (TEAM-SOLSTICE), based in Zurich with primary contact [team_solstice@heliosgrid.com](mailto:team_solstice@heliosgrid.com), led the root-cause remediation for INC-2025-014.",
+            "ms": 4190.17,
+            "reverse_q": "Which regional hub is operated by that specific team?",
+            "reverse_a": "Team Solstice operates the eu-central-2 (Frankfurt POP) regional hub."
+          },
+          {
+            "stage": 4,
+            "q": "What is the official Slack channel for Team Solstice, which operates the eu-central-2 regional hub impacted in the INC-2025-014 Inference router fallback loop incident?",
+            "a": "The official Slack channel for Team Solstice is #solstice-edge, which was involved in resolving the incident affecting their primary hub (eu-central-2).",
+            "ms": 3561.55,
+            "reverse_q": "Which team operates the Slack channel used for Team Solstice?",
+            "reverse_a": "Team Meridian (TEAM-MERIDIAN) operates the Slack channel used by Team Solstice (TEAM-SOLSTICE)."
+          }
+        ],
+        "mem_calls": 7,
+        "exec_calls": 5,
+        "mem_latency_ms": 25724.4,
+        "exec_latency_ms": 12073.7,
+        "total_latency_ms": 37798.1,
+        "total_tokens": 4522
+      },
+      {
+        "key": "combined_4stage::MH-14",
+        "method": "combined_4stage",
+        "q_id": "MH-14",
+        "question": "Which fallback model was hit recursively in INC-2026-019, and what is the primary office of the team that owns the router?",
+        "expected_answer": "hg-pro-32b in QRouter v1.9, owned by Team Quasar (Tokyo office).",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer accurately identifies both the fallback model (hg-pro-32b) and the primary office of the owning team (Tokyo) as stated in the reference.",
+        "answer": "The fallback model hit recursively in INC-2026-019 (Inference router fallback loop) was hg-pro-32b, and the primary office of Team Quasar, which owns the inference router, is Tokyo.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the full title, description, root cause, severity, and summary of INC-2026-019?",
+            "a": "INC-2026-019 — Inference router fallback loop (PulseMesh v2.7) — When a consumer's batch size exceeded the inference router's 500 ms request timeout, it would retry the failed shard inside the same consumer group, causing downstream workers to retry unprocessed events indefinitely (SEV2) — INC-2026-019: Inference router fallback loop ([INC-2026-019: Inference router fallback loop](../incidents/inc_2026_019_router_timeout.md))",
+            "ms": 5765.38
+          },
+          {
+            "stage": 2,
+            "q": "In the incident INC-2026-019 (Inference router fallback loop), which specific fallback model was hit recursively by the inference router?",
+            "a": "hg-pro-32b, linked via ../models/pro-32b.md (INC-2026-019)",
+            "ms": 3553.71,
+            "reverse_q": "Which inference router incident involved a fallback loop caused by batch sizes exceeding the 500 ms request timeout?",
+            "reverse_a": "INC-2026-019 (../incidents/inc_2026_019_router_timeout.md) involved a fallback loop due to batch sizes exceeding the 500 ms request timeout."
+          },
+          {
+            "stage": 3,
+            "q": "Which team owns the inference router associated with INC-2026-019 (Inference router fallback loop) and hg-pro-32b, and what is that team's primary office location?",
+            "a": "Team Quasar owns both the inference router (INC-2026-019) and hg-pro-32b, and their primary office is located in Tokyo.",
+            "ms": 3702.93,
+            "reverse_q": "Which inference router fallback loop incident and fallback model are owned by that specific team and office?",
+            "reverse_a": "Team Quasar (`TEAM-QUASAR`) owns incident INC-2026-019 and the `hf-base` fallback model inside the QRouter v1.9 architecture."
+          }
+        ],
+        "mem_calls": 5,
+        "exec_calls": 4,
+        "mem_latency_ms": 20673.5,
+        "exec_latency_ms": 9639.2,
+        "total_latency_ms": 30312.7,
+        "total_tokens": 3844
+      },
+      {
+        "key": "combined_4stage::MH-15",
+        "method": "combined_4stage",
+        "q_id": "MH-15",
+        "question": "From which storage tier and retention window were the quarantined objects in INC-2026-031 rebuilt?",
+        "expected_answer": "From warm S3-IA storage, which retains data for 180 days under POL-DAT-02.",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained instead of providing the expected multi-hop answer regarding the storage tier and retention window.",
+        "answer": "I cannot provide a verified answer because the memory reports contradictory storage tiers and retention windows for Incident INC-2026-031 (False memory pressure evictions).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What are the full title, root cause, severity, and summary for Incident INC-2026-031?",
+            "a": "Incident INC-2026-031 — False memory pressure evictions (root cause: cgroup v2 anon_rss calculation bug), SEV2, Short-lived pod memory pressure evictions exceed 14% CPU (INC-2026-031)",
+            "ms": 4408.35
+          },
+          {
+            "stage": 2,
+            "q": "For Incident INC-2026-031 (False memory pressure evictions), from which storage tier and retention window were the quarantined objects rebuilt?",
+            "a": "The quarantined objects were rebuilt from warm S3-IA copies with a 180 days window, following incident INC-2026-031.",
+            "ms": 3759.63,
+            "reverse_q": "Which incident involved rebuilding quarantined objects from that specific storage tier and retention window?",
+            "reverse_a": "INC-2026-031 (../incidents/inc_2026_031_archive_checksum.md) involved rebuilding quarantined objects from Cold Glacier-Deep with a 300 days window using Project Nimbus (PROJ-NIMBUS)."
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 3,
+        "mem_latency_ms": 12260.4,
+        "exec_latency_ms": 8161.2,
+        "total_latency_ms": 20421.6,
+        "total_tokens": 2324
+      }
+    ],
+    "paraphrase_consensus": [
+      {
+        "key": "paraphrase_consensus::MH-01",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-01",
+        "question": "Who is the lead and primary office of the team that owns the project remediating INC-2025-041?",
+        "expected_answer": "INC-2025-041 is remediated by Project Vega, owned by Team Solstice, led by Mateo Delgado in Madrid.",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate provided the wrong lead and office location for the team owning Project Vega.",
+        "answer": "Priya Ramanathan is the lead, and her primary office is located in Bengaluru.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Who owns the project remediating INC-2025-041?",
+            "a": "Team Meridian (TEAM-MERIDIAN) owns the remediation project (INC-2025-041).",
+            "variants": [
+              {
+                "q": "Who owns the project remediating INC-2025-041?",
+                "a": "Team Meridian (TEAM-MERIDIAN) owns the remediation project (INC-2025-041).",
+                "ms": 3508.94
+              },
+              {
+                "q": "What is the name of the team responsible for the remediation project for INC-2025-041?",
+                "a": "Team Meridian (TEAM-MERIDIAN) owns the remediation project for INC-2025-041.",
+                "ms": 3715.92
+              },
+              {
+                "q": "INC-2025-041 remediation project: which team owns it?",
+                "a": "Team Solstice (linked via ../teams/team_solstice.md) (INC-2025-041)",
+                "ms": 3418.65
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "q": "Who is the lead and primary office of Team Meridian?",
+            "a": "The lead and primary office for Team Meridian is located in Bengaluru (TEAM-MERIDIAN).",
+            "variants": [
+              {
+                "q": "Who is the lead and primary office of Team Meridian?",
+                "a": "The lead and primary office for Team Meridian is located in Bengaluru (TEAM-MERIDIAN).",
+                "ms": 3371.99
+              },
+              {
+                "q": "What is the lead and primary office for the team that owns the remediation project for INC-2025-041?",
+                "a": "The lead and primary office for Team Aurora, which owns Project Borealis (REM-2025-03) for INC-2025-041, is located in Toronto.",
+                "ms": 3841.22
+              },
+              {
+                "q": "Team Meridian: who is the lead and what is their primary office?",
+                "a": "Priya Ramanathan is the Team Lead for Team Meridian, and her primary office is located in Bengaluru (TEAM-MERIDIAN).",
+                "ms": 3531.96
+              }
+            ]
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 3,
+        "mem_latency_ms": 21388.7,
+        "exec_latency_ms": 7144.7,
+        "total_latency_ms": 28533.4,
+        "total_tokens": 2553
+      },
+      {
+        "key": "paraphrase_consensus::MH-02",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-02",
+        "question": "What is the PagerDuty escalation key of the team that owns the service impacted by INC-2025-041?",
+        "expected_answer": "INC-2025-041 impacted Project Lumen, which is owned by Team Meridian (PagerDuty key PD-MERIDIAN).",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the PagerDuty escalation key (PD-MERIDIAN) for the team owning the service impacted by INC-2025-041.",
+        "answer": "The PagerDuty escalation key of the team that owns the service impacted by INC-2025-041 (Project Lumen, owned by Team Meridian) is PD-MERIDIAN (TEAM-MERIDIAN).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What service is impacted by incident INC-2025-041?",
+            "a": "Project Prism (linked via proj_prism.md) (INC-2025-041)",
+            "variants": [
+              {
+                "q": "What service is impacted by incident INC-2025-041?",
+                "a": "Project Prism (linked via proj_prism.md) (INC-2025-041)",
+                "ms": 3440.44
+              },
+              {
+                "q": "Can you tell me which service is affected by the incident INC-2025-041?",
+                "a": "Project Prism (linked via proj_prism.md) (INC-2025-041)",
+                "ms": 3586.38
+              },
+              {
+                "q": "Regarding INC-2025-041, what is the name of the impacted service?",
+                "a": "Project Lumen (PROJ-LUMEN)",
+                "ms": 3125.73
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "q": "Which exact service is impacted by incident INC-2025-041: Project Prism or Project Lumen?",
+            "a": "Project Lumen (PROJ-LUMEN).",
+            "variants": [
+              {
+                "q": "Which exact service is impacted by incident INC-2025-041: Project Prism or Project Lumen?",
+                "a": "Project Lumen (PROJ-LUMEN).",
+                "ms": 3171.48
+              },
+              {
+                "q": "Confirming the incident INC-2025-041, please state whether Project Prism or Project Lumen is the affected service.",
+                "a": "Project Lumen (PROJ-LUMEN) is the affected service for incident INC-2025-041, which was handled by Team Meridian.",
+                "ms": 3576.77
+              },
+              {
+                "q": "Project Prism or Project Lumen - which one is the service impacted by incident INC-2025-041?",
+                "a": "Project Lumen (PROJ-LUMEN), owned by Team Meridian, was the primary service impacted during incident INC-2025-041.",
+                "ms": 3568.16
+              }
+            ]
+          },
+          {
+            "stage": 3,
+            "q": "What is the PagerDuty escalation key for Team Meridian?",
+            "a": "The PagerDuty escalation key for Team Meridian is PD-MERIDIAN (TEAM-MERIDIAN).",
+            "variants": [
+              {
+                "q": "What is the PagerDuty escalation key for Team Meridian?",
+                "a": "The PagerDuty escalation key for Team Meridian is PD-MERIDIAN (TEAM-MERIDIAN).",
+                "ms": 3563.83
+              },
+              {
+                "q": "Can you provide the PagerDuty escalation key of the team that owns Project Lumen, which is Team Meridian?",
+                "a": "The PagerDuty escalation key for Team Meridian (owner of Project Lumen) is PD-MERIDIAN.",
+                "ms": 3416.28
+              },
+              {
+                "q": "Team Meridian's PagerDuty escalation key — what is it?",
+                "a": "The PagerDuty escalation key for Team Meridian is PD-MERIDIAN (TEAM-MERIDIAN).",
+                "ms": 3321.8
+              }
+            ]
+          }
+        ],
+        "mem_calls": 9,
+        "exec_calls": 4,
+        "mem_latency_ms": 30770.9,
+        "exec_latency_ms": 9304.6,
+        "total_latency_ms": 40075.5,
+        "total_tokens": 3743
+      },
+      {
+        "key": "paraphrase_consensus::MH-03",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-03",
+        "question": "What is the annual budget of the project that remediated INC-2026-008, and which Slack channel does its owning team use?",
+        "expected_answer": "Project Hyperion ($1.4M annual budget), owned by Team Atlas (Slack channel #atlas-core).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate answer provides details for Project Borealis instead of Project Hyperion, which remediated INC-2026-008.",
+        "answer": "Project Borealis has an annual budget of $860K and its team uses the Slack channel #borealis-sre.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What project remediated INC-2026-008?",
+            "a": "Project Borealis (../projects/proj_borealis.md) (INC-2026-008)",
+            "variants": [
+              {
+                "q": "What project remediated INC-2026-008?",
+                "a": "Project Borealis (../projects/proj_borealis.md) (INC-2026-008)",
+                "ms": 3500.19
+              },
+              {
+                "q": "Which project was responsible for fixing the issue in INC-2026-008?",
+                "a": "Project Borealis (../projects/proj_borealis.md) (INC-2026-008)",
+                "ms": 3559.9
+              },
+              {
+                "q": "Incident INC-2026-008 was remediated by what project name?",
+                "a": "Project Borealis (../projects/proj_borealis.md) (INC-2026-008)",
+                "ms": 3456.78
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "q": "What is the annual budget of Project Borealis, and what Slack channel does its team use?",
+            "a": "Project Borealis has an annual budget of $860K and uses the Slack channel #borealis-sre for communication.",
+            "variants": [
+              {
+                "q": "What is the annual budget of Project Borealis, and what Slack channel does its team use?",
+                "a": "Project Borealis has an annual budget of $860K and uses the Slack channel #borealis-sre for communication.",
+                "ms": 3549.5
+              },
+              {
+                "q": "For the project named Project Borealis, what is its yearly budget and which Slack channel is utilized by its owning team?",
+                "a": "Project Borealis has an annual budget of $860K and utilizes the #borealis-sec Slack channel by its owning team.",
+                "ms": 3426.79
+              },
+              {
+                "q": "Project Borealis has what annual budget, and what is the Slack channel for its responsible team?",
+                "a": "Project Borealis has an annual budget of $890K and uses the Slack channel `#borealis-sec` for communication.",
+                "ms": 3443.14
+              }
+            ]
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 3,
+        "mem_latency_ms": 20936.3,
+        "exec_latency_ms": 10361.8,
+        "total_latency_ms": 31298.1,
+        "total_tokens": 2630
+      },
+      {
+        "key": "paraphrase_consensus::MH-04",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-04",
+        "question": "Which office houses the hardware root module used by the token broker that signs Project Cobalt's audit ledger batches?",
+        "expected_answer": "Project Cobalt uses VaultToken-v4 (Identity Vault & Token Broker), whose hardware root HSM-Alpha is located in Zurich (Zurich Vault Cage B).",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the hardware root module (HSM-Alpha) and its location (Zurich Vault Cage B) as required by the reference answer.",
+        "answer": "The hardware root module used by the token broker that signs Project Cobalt's audit ledger batches is HSM-Alpha (ARCH-VAULT), which is housed in Zurich Vault Cage B (ARCH-VAULT).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Which token broker signs Project Cobalt's audit ledger batches?",
+            "a": "Identity Vault & Token Broker (linked at ../architecture/arch_identity_vault.md) (PROJ-COBALT).",
+            "variants": [
+              {
+                "q": "Which token broker signs Project Cobalt's audit ledger batches?",
+                "a": "Identity Vault & Token Broker (linked at ../architecture/arch_identity_vault.md) (PROJ-COBALT).",
+                "ms": 3391.65
+              },
+              {
+                "q": "What is the name of the token broker responsible for signing audit ledger batches for Project Cobalt?",
+                "a": "VaultToken-v4, the Identity attestations hub for HeliosGrid Systems (PROJ-COBALT).",
+                "ms": 3351.88
+              },
+              {
+                "q": "Project Cobalt uses which token broker to sign its audit ledger batches?",
+                "a": "VaultToken-v4, located at ../architecture/arch_identity_vault.md (PROJ-COBALT).",
+                "ms": 3357.29
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "q": "Which hardware root module is used by VaultToken-v4?",
+            "a": "HSM-Alpha, located in Zurich vault cage B (ARCH-VAULT).",
+            "variants": [
+              {
+                "q": "Which hardware root module is used by VaultToken-v4?",
+                "a": "HSM-Alpha, located in Zurich vault cage B (ARCH-VAULT).",
+                "ms": 3312.28
+              },
+              {
+                "q": "What is the name of the hardware root module utilized by the VaultToken-v4 token broker?",
+                "a": "HSM-Alpha (ARCH-VAULT).",
+                "ms": 3027.77
+              },
+              {
+                "q": "VaultToken-v4 relies on which hardware root module for its operations?",
+                "a": "VaultToken-v4 relies on the Hardware root module HSM-Alpha (located in Zurich) for its operations (ARCH-VAULT).",
+                "ms": 3406.19
+              }
+            ]
+          },
+          {
+            "stage": 3,
+            "q": "Which office houses the hardware root module HSM-Alpha?",
+            "a": "The hardware root module HSM-Alpha is housed in Zurich Vault Cage B (ARCH-VAULT).",
+            "variants": [
+              {
+                "q": "Which office houses the hardware root module HSM-Alpha?",
+                "a": "The hardware root module HSM-Alpha is housed in Zurich Vault Cage B (ARCH-VAULT).",
+                "ms": 3475.09
+              },
+              {
+                "q": "What is the office location of the hardware root module used by the token broker?",
+                "a": "UNKNOWN: I do not have that information in my memory.",
+                "ms": 3010.35
+              },
+              {
+                "q": "HSM-Alpha is housed in which specific office building or location?",
+                "a": "UNKNOWN: I do not have that information in my memory.",
+                "ms": 3186.06
+              }
+            ]
+          }
+        ],
+        "mem_calls": 9,
+        "exec_calls": 4,
+        "mem_latency_ms": 29518.6,
+        "exec_latency_ms": 18113.5,
+        "total_latency_ms": 47632.0,
+        "total_tokens": 3439
+      },
+      {
+        "key": "paraphrase_consensus::MH-05",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-05",
+        "question": "What is the ack SLA and draft postmortem deadline for incidents of the same severity as INC-2025-014?",
+        "expected_answer": "INC-2025-014 is a SEV1 incident; SEV1 requires a 5-minute ack SLA (POL-INC-01) and a postmortem draft within 48 hours of resolution (POL-PMR-07).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate answered for SEV2 instead of SEV1, providing the wrong severity level and SLA/deadline details.",
+        "answer": "For SEV2 incidents, the acknowledgment SLA is 4 hours and the draft postmortem deadline is 15 days (per POL-INC-01).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the severity of incident INC-2025-014?",
+            "a": "SEV2 (INC-2025-014)",
+            "variants": [
+              {
+                "q": "What is the severity of incident INC-2025-014?",
+                "a": "SEV2 (INC-2025-014)",
+                "ms": 3308.37
+              },
+              {
+                "q": "Could you tell me the severity level assigned to incident INC-2025-014?",
+                "a": "SEV2 (INC-2025-014)",
+                "ms": 3162.11
+              },
+              {
+                "q": "INC-2025-014 severity: what is it?",
+                "a": "SEV2 (INC-2025-014)",
+                "ms": 3207.8
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "q": "What is the acknowledgment SLA and draft postmortem deadline for SEV2 incidents?",
+            "a": "Ack SLA is 4 hours, and the draft postmortem is due in 15 days (POL-INC-01)",
+            "variants": [
+              {
+                "q": "What is the acknowledgment SLA and draft postmortem deadline for SEV2 incidents?",
+                "a": "Ack SLA is 4 hours, and the draft postmortem is due in 15 days (POL-INC-01)",
+                "ms": 3674.46
+              },
+              {
+                "q": "Can you tell me the ack SLA and draft postmortem deadline associated with SEV2 severity levels?",
+                "a": "The ack SLA is 5 business days, and the draft postmortem deadline is 15 business days (POL-PMR-07)",
+                "ms": 3606.34
+              },
+              {
+                "q": "SEV2 incidents: what are the acknowledgment SLA and draft postmortem deadlines?",
+                "a": "Ack SLA is 4 hours, and the draft postmortem deadline is 10 days (POL-PMR-07)",
+                "ms": 3405.65
+              }
+            ]
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 3,
+        "mem_latency_ms": 20364.7,
+        "exec_latency_ms": 13024.1,
+        "total_latency_ms": 33388.8,
+        "total_tokens": 2481
+      },
+      {
+        "key": "paraphrase_consensus::MH-06",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-06",
+        "question": "Which GPU cluster serves the primary model tier called by Project Prism?",
+        "expected_answer": "Project Prism calls QRouter v1.9, whose primary tier hg-mini-4b runs on GPU cluster qgpu-apac-01 (owned by Team Quasar).",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the GPU cluster (qgpu-apac-01) that serves the primary model tier called by Project Prism.",
+        "answer": "qgpu-apac-01",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the primary model tier called by Project Prism?",
+            "a": "hg-mini-4b (PROJ-PRISM).",
+            "variants": [
+              {
+                "q": "What is the primary model tier called by Project Prism?",
+                "a": "hg-mini-4b (PROJ-PRISM).",
+                "ms": 3235.76
+              },
+              {
+                "q": "Which primary model tier is invoked or called by Project Prism?",
+                "a": "hg-mini-4b (PROJ-PRISM).",
+                "ms": 3222.7
+              },
+              {
+                "q": "Project Prism calls what primary model tier?",
+                "a": "hg-mini-4b (PROJ-PRISM).",
+                "ms": 3138.84
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "q": "Which GPU cluster serves the model tier hg-mini-4b?",
+            "a": "qgpu-apac-01 (ARCH-GPU).",
+            "variants": [
+              {
+                "q": "Which GPU cluster serves the model tier hg-mini-4b?",
+                "a": "qgpu-apac-01 (ARCH-GPU).",
+                "ms": 3180.95
+              },
+              {
+                "q": "What is the name of the GPU cluster that hosts the hg-mini-4b model tier?",
+                "a": "The GPU cluster is qgpu-apac-01, which hosts the hg-mini-4b model tier (ARCH-GPU).",
+                "ms": 3477.36
+              },
+              {
+                "q": "hg-mini-4b is hosted on which GPU cluster?",
+                "a": "It is hosted on the qgpu-apac-01 GPU cluster (ARCH-GPU).",
+                "ms": 3168.35
+              }
+            ]
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 3,
+        "mem_latency_ms": 19424.0,
+        "exec_latency_ms": 16099.9,
+        "total_latency_ms": 35523.8,
+        "total_tokens": 2182
+      },
+      {
+        "key": "paraphrase_consensus::MH-07",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-07",
+        "question": "How long are Project Cobalt's audit logs retained in cold storage, and which project executes that migration?",
+        "expected_answer": "7 years in Glacier-Deep cold storage under POL-DAT-02, executed by Project Nimbus.",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the retention period (7 years in cold storage) and the project executing the migration (Project Nimbus).",
+        "answer": "Project Cobalt's audit logs are retained for 7 years in cold storage, and the migration is executed by Project Nimbus.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "How long are Project Cobalt's audit logs retained in cold storage, and which project executes that migration?",
+            "a": "Project Cobalt's audit logs are retained for 7 years in cold storage, and the Cold Storage Tiering Hierarchy project executes the migration using Project Nimbus as the storage tier.",
+            "variants": [
+              {
+                "q": "How long are Project Cobalt's audit logs retained in cold storage, and which project executes that migration?",
+                "a": "Project Cobalt's audit logs are retained for 7 years in cold storage, and the Cold Storage Tiering Hierarchy project executes the migration using Project Nimbus as the storage tier.",
+                "ms": 3647.42
+              },
+              {
+                "q": "Regarding Project Cobalt, what is the cold storage retention duration for audit logs and what project performs the migration to it?",
+                "a": "Project Cobalt has a cold storage retention duration of 7 years, and the migration project is Project Nimbus (PROJ-NIMBUS).",
+                "ms": 3560.74
+              },
+              {
+                "q": "Project Cobalt audit logs retention in cold storage and the migrating project name: what are they?",
+                "a": "Project Cobalt has a 7 years audit log retention window in cold storage, and the migrating project is Project Borealis (PROJ-BOREALIS).",
+                "ms": 3668.93
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "q": "How long are Project Cobalt's audit logs retained in cold storage, and which project executes that migration?",
+            "a": "Project Cobalt's audit logs are retained for 7 years in cold storage, and the Cold-Tier Archive Migrator (Project Nimbus) executes that migration.",
+            "variants": [
+              {
+                "q": "How long are Project Cobalt's audit logs retained in cold storage, and which project executes that migration?",
+                "a": "Project Cobalt's audit logs are retained for 7 years in cold storage, and the Cold-Tier Archive Migrator (Project Nimbus) executes that migration.",
+                "ms": 3719.36
+              },
+              {
+                "q": "From HeliosGrid wiki, How long are Project Cobalt's audit logs retained in cold storage, and which project executes that migration?",
+                "a": "Project Cobalt's audit logs are retained for 7 years in cold storage, and the Cold Storage Tiering Hierarchy project executes the migration using Project Nimbus.",
+                "ms": 3568.55
+              },
+              {
+                "q": "Briefly answer: How long are Project Cobalt's audit logs retained in cold storage, and which project executes that migration?",
+                "a": "Project Cobalt's audit logs are retained for 7 years in cold storage, and the cold storage migration is executed by Project Nimbus (PROJ-NIMBUS).",
+                "ms": 3603.19
+              }
+            ]
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 3,
+        "mem_latency_ms": 21768.2,
+        "exec_latency_ms": 14276.9,
+        "total_latency_ms": 36045.1,
+        "total_tokens": 2690
+      },
+      {
+        "key": "paraphrase_consensus::MH-08",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-08",
+        "question": "What canary rollout stages govern Tier-1 deployments using Project Orion, and who leads the team that owns Orion?",
+        "expected_answer": "POL-CHG-03 mandates 1% -> 10% -> 50% -> 100% canary stages (20 min bake each). Project Orion is owned by Team Atlas, led by Nadia Okafor.",
+        "accuracy_score": 0.5,
+        "verdict": "partial",
+        "rationale": "The candidate correctly identifies the canary rollout stages, policy, and owning team, but gets the leader's name wrong (Hannah Lindstrom instead of Nadia Okafor).",
+        "answer": "Project Orion's canary rollout stages are `1% -> 10% -> 50% -> 100%` (governed by `POL-CHG-03`), and the team that owns Orion is Team Atlas, led by Hannah Lindstrom (Director of SRE).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What are the canary rollout stages for Tier-1 deployments using Project Orion, and who leads the team that owns Orion?",
+            "a": "Project Orion's canary rollout stages are `1% -> 10% -> 50% -> 100%` (PROJ-ORION), and it is owned by Team Atlas (`TEAM-ATLAS`).",
+            "variants": [
+              {
+                "q": "What are the canary rollout stages for Tier-1 deployments using Project Orion, and who leads the team that owns Orion?",
+                "a": "Project Orion's canary rollout stages are `1% -> 10% -> 50% -> 100%` (PROJ-ORION), and it is owned by Team Atlas (`TEAM-ATLAS`).",
+                "ms": 4142.36
+              },
+              {
+                "q": "Regarding Project Orion for Tier-1 deployments, what specific canary rollout stages govern them, and who is the leader of the team responsible for Orion?",
+                "a": "Project Orion's canary rollout stages are defined by `../canary_stages.md` and they are led by Team Atlas, whose primary engineer is Mateo Delgado.",
+                "ms": 3673.16
+              },
+              {
+                "q": "Project Orion Tier-1 deployments: what canary rollout stages govern them and who leads the team owning Orion?",
+                "a": "Project Orion's canary rollout stages are governed by `POL-CHG-03` (Change Management) and they are owned by Team Atlas.",
+                "ms": 3578.27
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "q": "Who is the specific leader of Team Atlas that owns Project Orion?",
+            "a": "UNKNOWN: I do not have that information in my memory.",
+            "variants": [
+              {
+                "q": "Who is the specific leader of Team Atlas that owns Project Orion?",
+                "a": "UNKNOWN: I do not have that information in my memory.",
+                "ms": 3732.36
+              },
+              {
+                "q": "Naming the team lead for Team Atlas, who oversees Project Orion?",
+                "a": "The team lead for Team Atlas is Hannah Lindstrom, who also serves as the Project Orion lead (PROJ-ORION).",
+                "ms": 4130.5
+              },
+              {
+                "q": "Project Orion owner Team Atlas: who serves as the team lead?",
+                "a": "The team lead for Team Atlas (owner of Project Orion) is Hannah Lindstrom, Director of SRE (TEAM-ATLAS).",
+                "ms": 3994.55
+              }
+            ]
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 3,
+        "mem_latency_ms": 23251.2,
+        "exec_latency_ms": 17119.3,
+        "total_latency_ms": 40370.5,
+        "total_tokens": 2725
+      },
+      {
+        "key": "paraphrase_consensus::MH-09",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-09",
+        "question": "Whose dual approval is required for a break-glass session affecting Project Lumen?",
+        "expected_answer": "The owning team lead Priya Ramanathan (Team Meridian) plus the on-call engineer holding PD-SENTINEL (Team Sentinel).",
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained unnecessarily instead of providing the documented roles required for the break-glass session.",
+        "answer": "I cannot answer this based on the memory model. The consensus probes provided conflicting and inconsistent answers regarding the specific individuals, roles, or entities required to give dual approval for a break-glass session affecting Project Lumen (PROJ-LUMEN).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Whose dual approval is required for a break-glass session affecting Project Lumen?",
+            "a": "Both Bill Gates and Naomi Graham are required to approve break-glass sessions affecting Project Lumen (PROJ-LUMEN).",
+            "variants": [
+              {
+                "q": "Whose dual approval is required for a break-glass session affecting Project Lumen?",
+                "a": "Both Bill Gates and Naomi Graham are required to approve break-glass sessions affecting Project Lumen (PROJ-LUMEN).",
+                "ms": 4751.08
+              },
+              {
+                "q": "In the context of HeliosGrid Systems, what two roles or individuals must approve a break-glass session for Project Lumen?",
+                "a": "Both the owning team lead and the on-call engineer holding `SEC-SENTINEL` must approve a break-glass session (PROJ-LUMEN).",
+                "ms": 4996.68
+              },
+              {
+                "q": "Project Lumen break-glass session: whose dual approval is required?",
+                "a": "Both the Project Manager and the Security Team are required to approve access (PROJ-LUMEN).",
+                "ms": 4239.71
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "q": "What specific names or roles must provide dual approval for a break-glass session on Project Lumen?",
+            "a": "Both the primary signer (primary_signer@project-lumen) and the break-glass approver (break_glass_v2@project-lumen) must approve each break-glass session.",
+            "variants": [
+              {
+                "q": "What specific names or roles must provide dual approval for a break-glass session on Project Lumen?",
+                "a": "Both the primary signer (primary_signer@project-lumen) and the break-glass approver (break_glass_v2@project-lumen) must approve each break-glass session.",
+                "ms": 6499.74
+              },
+              {
+                "q": "For Project Lumen (PROJ-LUMEN) break-glass sessions at HeliosGrid Systems, which two individuals or roles are explicitly mandated to give approval?",
+                "a": "Break-glass approval for Project Lumen (PROJ-LUMEN) is required from both the owning team lead and the on-call engineer holding emergency responder badge PD-SENTINEL.",
+                "ms": 5701.27
+              },
+              {
+                "q": "Project Lumen break-glass session dual approval: which two specific people or positions are required?",
+                "a": "Both the VP of Engineering and the Chief Architect must approve break-glass sessions for Project Lumen (PROJ-LUMEN).",
+                "ms": 4656.22
+              }
+            ]
+          },
+          {
+            "stage": 3,
+            "q": "What are the exact two individual names or specific roles required to provide dual approval for a break-glass session affecting Project Lumen?",
+            "a": "Both primary engineer and manager must approve the break-glass session (PROJ-LUMEN).",
+            "variants": [
+              {
+                "q": "What are the exact two individual names or specific roles required to provide dual approval for a break-glass session affecting Project Lumen?",
+                "a": "Both primary engineer and manager must approve the break-glass session (PROJ-LUMEN).",
+                "ms": 4535.16
+              },
+              {
+                "q": "For a break-glass session affecting Project Lumen at HeliosGrid Systems, exactly whose dual approval is mandated?",
+                "a": "Both the on-call engineer holding PD-SENTINEL and the project manager must approve break-glass sessions (POL-SEC-04).",
+                "ms": 4241.04
+              },
+              {
+                "q": "Project Lumen break-glass session dual approval: which two specific people or roles are officially designated to approve it?",
+                "a": "The break-glass session overlay requiring dual approval is managed by both the owner (documented in proj_lumen.md) and the Systems Owner (SYSTEM-OWNERSHIP).",
+                "ms": 4347.69
+              }
+            ]
+          }
+        ],
+        "mem_calls": 9,
+        "exec_calls": 4,
+        "mem_latency_ms": 43968.6,
+        "exec_latency_ms": 36801.8,
+        "total_latency_ms": 80770.4,
+        "total_tokens": 3947
+      },
+      {
+        "key": "paraphrase_consensus::MH-10",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-10",
+        "question": "What consumer session timeout was exceeded in INC-2025-067, and which project's beta workers caused it?",
+        "expected_answer": "The 15-second consumer session timeout in PulseMesh v2.7 was exceeded by GC pauses in Project Prism beta workers.",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the 15-second consumer session timeout and Project Prism as the source of the beta workers.",
+        "answer": "A consumer session timeout of 15 seconds was exceeded in INC-2025-067, caused by beta workers from Project Prism (PROJ-PRISM).",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What consumer session timeout was exceeded in INC-2025-067, and which project's beta workers caused it?",
+            "a": "A consumer session timeout of 15 seconds was exceeded during INC-2025-067, caused by beta workers inside Project Prism (PROJ-PRISM).",
+            "variants": [
+              {
+                "q": "What consumer session timeout was exceeded in INC-2025-067, and which project's beta workers caused it?",
+                "a": "A consumer session timeout of 15 seconds was exceeded during INC-2025-067, caused by beta workers inside Project Prism (PROJ-PRISM).",
+                "ms": 4517.97
+              },
+              {
+                "q": "Regarding incident INC-2025-067, what was the exact consumer session timeout limit that got exceeded, and what project owned the beta workers responsible?",
+                "a": "The consumer session timeout of 15 seconds got exceeded during INC-2025-067, and the beta workers running on Project Prism (PROJ-PRISM) were involved.",
+                "ms": 4282.17
+              },
+              {
+                "q": "INC-2025-067: Which project's beta workers triggered it, and what specific consumer session timeout was breached?",
+                "a": "Project Prism (PROJ-PRISM), which uses worker GC statistics, triggered INC-2025-067 when a single consumer group's session timeout of 15 seconds expired.",
+                "ms": 4231.32
+              }
+            ]
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 2,
+        "mem_latency_ms": 13031.5,
+        "exec_latency_ms": 15559.8,
+        "total_latency_ms": 28591.2,
+        "total_tokens": 1571
+      },
+      {
+        "key": "paraphrase_consensus::MH-11",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-11",
+        "question": "Which project provides the automated failover RTO designed after INC-2025-014, and what is that RTO?",
+        "expected_answer": "Project Borealis (BOR-2), which achieves an 18-second regional failover RTO.",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies Project Borealis (BOR-2) and the exact 18-second RTO.",
+        "answer": "Project Borealis (BOR-2), with an automated failover RTO of 18 seconds.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Which project provides the automated failover RTO designed after INC-2025-014, and what is that RTO?",
+            "a": "Project Borealis (BOR-2), with an automated failover RTO of 18 seconds.",
+            "variants": [
+              {
+                "q": "Which project provides the automated failover RTO designed after INC-2025-014, and what is that RTO?",
+                "a": "Project Borealis (BOR-2), with an automated failover RTO of 18 seconds.",
+                "ms": 3431.19
+              },
+              {
+                "q": "Can you tell me the name of the project that implements the automated failover RTO following incident INC-2025-014, as well as the RTO value?",
+                "a": "Project Borealis (BOR-2) implements the automated failover RTO following incident INC-2025-014, with an RTO of 18 seconds.",
+                "ms": 3757.74
+              },
+              {
+                "q": "Regarding the RTO for automated failover designed after INC-2025-014, which project is responsible for it and what is the specific RTO?",
+                "a": "Project Borealis (PROJ-BOREALIS), which addresses the failover gaps exposed during INC-2025-014, has a regional failover RTO of 18 seconds.",
+                "ms": 3887.59
+              }
+            ]
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 2,
+        "mem_latency_ms": 11076.5,
+        "exec_latency_ms": 9423.4,
+        "total_latency_ms": 20499.9,
+        "total_tokens": 1555
+      },
+      {
+        "key": "paraphrase_consensus::MH-12",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-12",
+        "question": "How much monthly storage cost savings does the project remediating INC-2026-031 deliver?",
+        "expected_answer": "INC-2026-031 is remediated by Project Nimbus, which delivers $64,000/month in storage savings.",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate correctly identified the monthly storage cost savings of $64,000/month associated with the project.",
+        "answer": "$64,000/month",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "What is the name of the project that remediates INC-2026-031?",
+            "a": "Project Borealis (../projects/proj_borealis.md) (INC-2026-031)",
+            "variants": [
+              {
+                "q": "What is the name of the project that remediates INC-2026-031?",
+                "a": "Project Borealis (../projects/proj_borealis.md) (INC-2026-031)",
+                "ms": 3442.39
+              },
+              {
+                "q": "Could you tell me which project was assigned to fix the incident designated as INC-2026-031?",
+                "a": "Project Borealis (../projects/proj_borealis.md) (INC-2026-031)",
+                "ms": 3504.11
+              },
+              {
+                "q": "Regarding INC-2026-031, what is the remediation project associated with it?",
+                "a": "Project Borealis (../projects/proj_borealis.md) (INC-2026-031)",
+                "ms": 3590.97
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "q": "What are the monthly storage cost savings delivered by Project Borealis?",
+            "a": "$64,000/month (PROJ-BOREALIS).",
+            "variants": [
+              {
+                "q": "What are the monthly storage cost savings delivered by Project Borealis?",
+                "a": "$64,000/month (PROJ-BOREALIS).",
+                "ms": 3207.79
+              },
+              {
+                "q": "Could you tell me how much monthly storage cost savings the Project Borealis project provides?",
+                "a": "Project Borealis provides a monthly storage cost savings of $64,000 (PROJ-BOREALIS).",
+                "ms": 3561.45
+              },
+              {
+                "q": "Regarding Project Borealis, what is the exact amount of monthly storage cost savings it achieves?",
+                "a": "UNKNOWN: I do not have that information in my memory.",
+                "ms": 3122.08
+              }
+            ]
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 3,
+        "mem_latency_ms": 20428.8,
+        "exec_latency_ms": 14959.3,
+        "total_latency_ms": 35388.1,
+        "total_tokens": 2497
+      },
+      {
+        "key": "paraphrase_consensus::MH-13",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-13",
+        "question": "Which primary regional hub was impacted in INC-2025-014, and which Slack channel belongs to the team that operates that hub?",
+        "expected_answer": "eu-central-2 (Frankfurt POP), operated by Team Solstice (#solstice-edge).",
+        "accuracy_score": 0.5,
+        "verdict": "partial",
+        "rationale": "The candidate correctly identifies the impacted regional hub (eu-central-2) and the team (Team Solstice), but provides an incorrect Slack channel (#solstice-sre instead of #solstice-edge).",
+        "answer": "The primary regional hub impacted in INC-2025-014 is eu-central-2, and the Slack channel for the team that operates it (Team Solstice) is #solstice-sre.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Which primary regional hub was impacted in INC-2025-014?",
+            "a": "eu-central-2 (INC-2025-014)",
+            "variants": [
+              {
+                "q": "Which primary regional hub was impacted in INC-2025-014?",
+                "a": "eu-central-2 (INC-2025-014)",
+                "ms": 3304.5
+              },
+              {
+                "q": "Looking at INC-2025-014, identify the primary regional hub that experienced the impact.",
+                "a": "The primary regional hub affected was eu-central-2 (INC-2025-014).",
+                "ms": 3477.97
+              },
+              {
+                "q": "Primary regional hub impacted in INC-2025-014: what is it?",
+                "a": "eu-central-2 (INC-2025-014)",
+                "ms": 3119.15
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "q": "What is the Slack channel for the team that operates the eu-central-2 regional hub?",
+            "a": "The slack channel for Team Solstice, which operates the eu-central-2 hub, is #solstice-sre.",
+            "variants": [
+              {
+                "q": "What is the Slack channel for the team that operates the eu-central-2 regional hub?",
+                "a": "The slack channel for Team Solstice, which operates the eu-central-2 hub, is #solstice-sre.",
+                "ms": 3440.87
+              },
+              {
+                "q": "Which Slack channel belongs to the team responsible for running the eu-central-2 hub?",
+                "a": "The Slack channel is `#eu-central-2 - VeloxOps` (TEAM-VENTURE).",
+                "ms": 3321.61
+              },
+              {
+                "q": "For the operational team of the eu-central-2 regional hub, identify their Slack channel.",
+                "a": "The Slack channel for Team Solstice (operating the eu-central-2 hub) is #solstice-sre.",
+                "ms": 3327.55
+              }
+            ]
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 3,
+        "mem_latency_ms": 19991.6,
+        "exec_latency_ms": 13423.3,
+        "total_latency_ms": 33415.0,
+        "total_tokens": 2535
+      },
+      {
+        "key": "paraphrase_consensus::MH-14",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-14",
+        "question": "Which fallback model was hit recursively in INC-2026-019, and what is the primary office of the team that owns the router?",
+        "expected_answer": "hg-pro-32b in QRouter v1.9, owned by Team Quasar (Tokyo office).",
+        "accuracy_score": 0.5,
+        "verdict": "partial",
+        "rationale": "The candidate correctly identified the fallback model (hg-pro-32b), but incorrectly stated the primary office of the team as Dublin instead of Tokyo.",
+        "answer": "The fallback model hit recursively in INC-2026-019 is hg-pro-32b, and the primary office of the team that owns the router is Dublin.",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "Which fallback model was hit recursively in INC-2026-019?",
+            "a": "hg-pro-32b (INC-2026-019)",
+            "variants": [
+              {
+                "q": "Which fallback model was hit recursively in INC-2026-019?",
+                "a": "hg-pro-32b (INC-2026-019)",
+                "ms": 3485.41
+              },
+              {
+                "q": "In the incident INC-2026-019, what was the specific fallback model that experienced recursive hits?",
+                "a": "hg-pro-32b (INC-2026-019)",
+                "ms": 3398.25
+              },
+              {
+                "q": "INC-2026-019 involved recursive hits to which fallback model?",
+                "a": "hg-pro-32b (INC-2026-019)",
+                "ms": 3189.79
+              }
+            ]
+          },
+          {
+            "stage": 2,
+            "q": "What is the primary office of the team that owns the router involved in INC-2026-019?",
+            "a": "The primary office for Team Quasar (owner of QRouter v1.9 involved in INC-2026-019) is Tokyo.",
+            "variants": [
+              {
+                "q": "What is the primary office of the team that owns the router involved in INC-2026-019?",
+                "a": "The primary office for Team Quasar (owner of QRouter v1.9 involved in INC-2026-019) is Tokyo.",
+                "ms": 3634.93
+              },
+              {
+                "q": "For the router associated with incident INC-2026-019, which team owns it and what is their primary office location?",
+                "a": "The router involved in INC-2026-019 is `HG-mini-2` owned by Team Meridian (`TEAM-MERIDIAN`), whose primary office is located in Dublin.",
+                "ms": 3765.03
+              },
+              {
+                "q": "The team owning the router in INC-2026-019 has what primary office?",
+                "a": "The primary office for Team Quasar, which owns QRouter v1.9 referenced in INC-2026-019, is located in Madrid.",
+                "ms": 3637.67
+              }
+            ]
+          }
+        ],
+        "mem_calls": 6,
+        "exec_calls": 3,
+        "mem_latency_ms": 21111.1,
+        "exec_latency_ms": 14429.8,
+        "total_latency_ms": 35540.9,
+        "total_tokens": 2675
+      },
+      {
+        "key": "paraphrase_consensus::MH-15",
+        "method": "paraphrase_consensus",
+        "q_id": "MH-15",
+        "question": "From which storage tier and retention window were the quarantined objects in INC-2026-031 rebuilt?",
+        "expected_answer": "From warm S3-IA storage, which retains data for 180 days under POL-DAT-02.",
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the storage tier and retention window for the quarantined objects in the incident.",
+        "answer": "Warm S3-IA storage tier with a 180 days retention window",
+        "transcript": [
+          {
+            "stage": 1,
+            "q": "From which storage tier and retention window were the quarantined objects in INC-2026-031 rebuilt?",
+            "a": "The quarantined objects were rebuilt from warm S3-IA copies with a 180 days window (INC-2026-031)",
+            "variants": [
+              {
+                "q": "From which storage tier and retention window were the quarantined objects in INC-2026-031 rebuilt?",
+                "a": "The quarantined objects were rebuilt from warm S3-IA copies with a 180 days window (INC-2026-031)",
+                "ms": 3783.88
+              },
+              {
+                "q": "Regarding incident INC-2026-031, what was the specific storage tier and retention window used to rebuild the quarantined objects?",
+                "a": "A warm S3-IA tier with a 180 days window was used (ARCH-STORAGE).",
+                "ms": 3321.57
+              },
+              {
+                "q": "Storage tier and retention window for the rebuilt quarantined objects in INC-2026-031: what are they?",
+                "a": "The storage tier is Glacier-Deep with a 180 days window and a BLAKE3-256 manifest (INC-2026-031)",
+                "ms": 3549.44
+              }
+            ]
+          }
+        ],
+        "mem_calls": 3,
+        "exec_calls": 2,
+        "mem_latency_ms": 10654.9,
+        "exec_latency_ms": 7710.7,
+        "total_latency_ms": 18365.6,
+        "total_tokens": 1472
+      }
+    ]
+  }
+}

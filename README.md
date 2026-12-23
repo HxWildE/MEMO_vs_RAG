@@ -50,6 +50,21 @@ flowchart LR
 > [!NOTE]
 > **4 Standout Takeaways:** (1) Scaling **`1.5B → 3B`** (zero new data, 5 epochs, `100%` RTX 2050 GPU) drove massive gains on static recall (`+20%` single-hop, `+20%` abstention, `+6.7%` multi-hop) and **fixed `MH-04`'s hallucinated middle bridge** (`Identity Vault & Token Broker → HSM-Alpha in Zurich` in 2 turns instead of inventing `PulseMesh` / `ARCH-MESH-PLAT`). (2) **Freshness (`0%` strict) & provenance (`0%`) stayed flat**, confirming those are *structural* RAG advantages. (3) Token F1 (`37.1%–38.0%`) hid massive accuracy differences because RAG's inline citations penalize precision. (4) Both MeMo sizes achieved `99–100%` faithfulness — proving errors originated in the parametric weights, not the Executive LLM.
 
+### Bonus Experiment — No-Retrain Multi-Hop Ablation (`MeMo-3B` on `MH-01..MH-15`)
+
+Testing 4 inference-time strategies **without retraining** (saved in [ablation_memo_mh.json](evaluation/results/ablation_memo_mh.json), script: [ablation_memo_mh.py](evaluation/ablation_memo_mh.py)):
+
+| Method | **MH Acc %** | Full (`1.0`) | Partial (`0.5`) | Wrong (`0.0`) | Mem Calls | Exec Calls | Mean Latency | Tokens |
+| :--- | ---: | :---: | :---: | :---: | :---: | :---: | ---: | ---: |
+| `rag_single_pass` (`top_k=5`, ref) | `50.0%` | `6` | `3` | `6` | `0.0` | `1.0` | **`5.1s`** | **`1,378`** |
+| `memo_3b_baseline` | `40.0%` | `4` | `4` | `7` | `2.4` | `3.4` | `29.0s` | `2,342` |
+| `title_anchor` | `43.3%` | `5` | `3` | `7` | `2.4` | `3.4` | `23.4s` | `2,319` |
+| `reverse_verify` | `33.3%` | `4` | `2` | `9` | `5.1` | `3.5` | `28.0s` | `2,868` |
+| `combined_4stage` | `33.3%` | `4` | `2` | `9` | `4.8` | `3.9` | `28.2s` | `3,312` |
+| **`paraphrase_consensus` 🏆** | **`63.3%`** | **`8`** | `3` | **`4`** | `6.0` | `3.0` | `36.4s` | `2,580` |
+
+**Why `paraphrase_consensus` BEAT single-pass RAG by `+13.3%` (and `MeMo-3B` baseline by `+23.3%`!):** Probing local `memo-model-3b` with **3 paraphrased phrasings (`temp=0.35`)** broke greedy-decoding mode collapse (`Project Borealis` default guesses!) while using *fewer* Executive API calls (`3.0` vs `3.4`). Conversely, `reverse_verify` hurt (`33.3%`) because noisy 3B reverse checks caused false contradictions that talked the Executive out of correct answers!
+
 ---
 
 ## Quick Start (From Scratch)
