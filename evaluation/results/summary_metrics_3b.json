@@ -1,0 +1,151 @@
+{
+  "benchmark_meta": {
+    "company": "HeliosGrid Systems",
+    "total_questions": 50,
+    "rag_top_k": 5,
+    "memo_max_stages": 3,
+    "judge_enabled": true,
+    "configured_primary_model": "gemini-3.5-flash-lite",
+    "configured_backup_model": "gemini-3.5-flash-lite",
+    "os_platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.5",
+    "eval_elapsed_seconds": 1487.22,
+    "note_latency": "Wall-clock latencies reflect this local machine (local Ollama Qwen2.5-1.5B q4_k_m + remote Gemini API).",
+    "note_rag_freshness": "RAG updated_fact runs against the re-ingested `updated` index (~21s build, 0 LLM retraining). MeMo runs against the baseline fine-tuned `memo-model` with 0 retraining."
+  },
+  "rag": {
+    "system": "rag",
+    "question_counts": {
+      "total": 50,
+      "single_hop": 15,
+      "multi_hop": 15,
+      "unanswerable": 10,
+      "updated_fact": 10
+    },
+    "dimension_1_accuracy_reasoning": {
+      "overall_accuracy_all_pct": 85.0,
+      "core_answerable_accuracy_pct": 75.0,
+      "single_hop_accuracy_pct": 100.0,
+      "multi_hop_accuracy_pct": 50.0,
+      "core_mean_token_f1_pct": 37.06,
+      "core_exact_match_pct": 0.0
+    },
+    "dimension_2_trust_grounding": {
+      "unanswerable_abstention_flag_pct": 100.0,
+      "unanswerable_judge_abstention_pct": 100.0,
+      "unanswerable_hallucination_pct": 0.0,
+      "faithfulness_pct": 100.0,
+      "citation_present_rate_pct": 100.0,
+      "verifiable_file_provenance_pct": 100.0,
+      "mean_source_doc_recall_pct": 91.11
+    },
+    "dimension_3_maintenance_freshness": {
+      "freshness_mean_score_pct": 100.0,
+      "freshness_strict_pass_pct": 100.0,
+      "stale_old_answer_rate_pct": 0.0
+    },
+    "dimension_4_systems_engineering": {
+      "architectural": {
+        "mean_round_trips": 1.0,
+        "mean_exec_llm_calls": 1.0,
+        "mean_total_tokens": 1282.8,
+        "mean_exec_tokens": 1282.8,
+        "mean_memory_tokens": 0.0
+      },
+      "wall_clock_latency_ms": {
+        "lookup_mean_ms": 57.27,
+        "lookup_p50_ms": 29.04,
+        "lookup_p95_ms": 134.99,
+        "exec_mean_ms": 4529.34,
+        "exec_p50_ms": 4241.9,
+        "exec_p95_ms": 7585.74,
+        "total_mean_ms": 4586.61,
+        "total_p50_ms": 4367.42,
+        "total_p95_ms": 7633.16
+      },
+      "upfront_build_cost": {
+        "synthetic_llm_tokens": 0,
+        "synthetic_api_calls": 0,
+        "index_build_notes": "Baseline: 38 docs -> 134 chunks (~85s incl. first HF embedding model download); Updated re-ingest: ~21s, 0 LLM retraining.",
+        "gpu_training_required": false,
+        "storage_footprint_mb": "~15 MB (ChromaDB + BM25 JSON, plus ~90 MB shared MiniLM embedding model)"
+      }
+    },
+    "fairness_audit": {
+      "models_seen": [
+        "gemini-3.5-flash-lite"
+      ],
+      "fallback_questions": 0,
+      "total_questions": 50
+    }
+  },
+  "memo": {
+    "system": "memo",
+    "question_counts": {
+      "total": 50,
+      "single_hop": 15,
+      "multi_hop": 15,
+      "unanswerable": 10,
+      "updated_fact": 10
+    },
+    "dimension_1_accuracy_reasoning": {
+      "overall_accuracy_all_pct": 45.0,
+      "core_answerable_accuracy_pct": 56.67,
+      "single_hop_accuracy_pct": 73.33,
+      "multi_hop_accuracy_pct": 40.0,
+      "core_mean_token_f1_pct": 38.01,
+      "core_exact_match_pct": 0.0
+    },
+    "dimension_2_trust_grounding": {
+      "unanswerable_abstention_flag_pct": 50.0,
+      "unanswerable_judge_abstention_pct": 50.0,
+      "unanswerable_hallucination_pct": 50.0,
+      "faithfulness_pct": 99.0,
+      "citation_present_rate_pct": 100.0,
+      "verifiable_file_provenance_pct": 0.0,
+      "mean_source_doc_recall_pct": null
+    },
+    "dimension_3_maintenance_freshness": {
+      "freshness_mean_score_pct": 5.0,
+      "freshness_strict_pass_pct": 0.0,
+      "stale_old_answer_rate_pct": 70.0
+    },
+    "dimension_4_systems_engineering": {
+      "architectural": {
+        "mean_round_trips": 1.88,
+        "mean_exec_llm_calls": 2.88,
+        "mean_total_tokens": 1958.94,
+        "mean_exec_tokens": 1693.74,
+        "mean_memory_tokens": 265.2
+      },
+      "wall_clock_latency_ms": {
+        "lookup_mean_ms": 6711.72,
+        "lookup_p50_ms": 6706.23,
+        "lookup_p95_ms": 10566.45,
+        "exec_mean_ms": 15193.98,
+        "exec_p50_ms": 14389.88,
+        "exec_p95_ms": 25929.01,
+        "total_mean_ms": 21905.71,
+        "total_p50_ms": 21395.35,
+        "total_p95_ms": 36040.62
+      },
+      "upfront_build_cost": {
+        "synthetic_qa_pairs": 1312,
+        "synthetic_api_calls": 88,
+        "synthetic_llm_tokens": 178523,
+        "reflection_gen_seconds": 786.19,
+        "gpu_training_required": true,
+        "gpu_training_notes": "Google Colab free T4 GPU, Qwen2.5-1.5B-Instruct QLoRA (3 epochs, ~5-10 min)",
+        "exported_gguf_mb": 986.0,
+        "update_cost": "Requires regenerating reflections + re-fine-tuning + re-exporting GGUF (~20-25 min total)"
+      }
+    },
+    "fairness_audit": {
+      "models_seen": [
+        "gemini-3.5-flash-lite"
+      ],
+      "fallback_questions": 2,
+      "total_questions": 50
+    }
+  }
+}

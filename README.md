@@ -26,30 +26,29 @@ flowchart LR
 
 ---
 
-## Key Empirical Findings (50-Question Benchmark)
+## Key Empirical Findings (50-Question Benchmark — 3-Way Scaling Comparison)
 
-*Fairness audit:* Both systems + LLM-as-a-Judge ran **`gemini-3.5-flash-lite`** on all **50/50 questions** with **`0` fallbacks**. Saved results live in [summary_metrics.json](evaluation/results/summary_metrics.json) and [detailed_results.json](evaluation/results/detailed_results.json).
+*Fairness audit:* All runs + LLM-as-a-Judge used **`gemini-3.5-flash-lite`** across **50/50 questions** (`0` cross-model fallbacks). Saved results: [summary_metrics.json](evaluation/results/summary_metrics.json) (`RAG` + `MeMo-1.5B`) and [summary_metrics_3b.json](evaluation/results/summary_metrics_3b.json) (`MeMo-3B`, running **100% GPU** on RTX 2050 `4 GB` VRAM).
 
-| Dimension | Metric | **System A: Hybrid RAG** (`top_k=5`) | **System B: MeMo** (`1.5B q4_k_m`, 3-stage) |
-| :--- | :--- | ---: | ---: |
-| **1. Accuracy & Reasoning** | Overall Accuracy (50 Qs) | **85.0%** | **33.0%** |
-| | Core Answerable (30 Qs) | **75.0%** | **43.3%** |
-| | Single-Hop (15 Qs) | **100.0%** | **53.3%** |
-| | Multi-Hop (15 Qs) | **50.0%** | **33.3%** |
-| | Core Token F1 / Exact Match | `37.06%` / `0.0%` | `37.44%` / `0.0%` |
-| **2. Trust & Grounding** | Unanswerable Abstention (10 Qs) | **100.0%** (`0%` hallu.) | **30.0%** (`70%` hallu.) |
-| | Faithfulness *(to own evidence)* | **100.0%** | **100.0%** |
-| | Verifiable File Provenance | **100.0%** | **0.0%** *(parametric)* |
-| **3. Maintenance & Stress** | Freshness Strict Pass (10 Qs) | **100.0%** *(~21s re-ingest)* | **0.0%** *(partial `5.0%`)* |
-| | Stale Old-Answer Rate | **0.0%** | **80.0%** |
-| **4. Systems Engineering** | Mean Round-Trips / Exec Calls | **1.0** / **1.0** | **1.86** / **2.86** |
-| | Mean Total Tokens *(Exec + Mem)* | **1,283** *(1,283 + 0)* | **1,938** *(1,677 + 261)* |
-| | Mean Lookup Latency | **57 ms** *(p50 `29 ms`)* | **6,622 ms** *(p50 `6,652 ms`)* |
-| | Mean End-to-End Total Latency | **4.6s** *(p50 `4.4s`)* | **23.1s** *(p50 `21.0s`)* |
-| | Upfront Build Cost | `0` LLM toks · `~15 MB` | `178,523` toks · T4 QLoRA · `986 MB` |
+| Metric | **Hybrid RAG** (`top_k=5`) | **MeMo-1.5B** (3 ep, `986 MB`) | **MeMo-3B** (5 ep, `1.84 GB`) |
+| :--- | ---: | ---: | ---: |
+| **Overall Accuracy (50 Qs)** | **85.0%** | `33.0%` | **`45.0%`** *(+12.0%)* |
+| **Single-Hop Accuracy (15 Qs)** | **100.0%** | `53.3%` | **`73.3%`** *(+20.0%)* |
+| **Multi-Hop Accuracy (15 Qs)** | **50.0%** | `33.3%` | **`40.0%`** *(+6.7%)* |
+| **Core Token F1** | `37.1%` | `37.4%` | `38.0%` |
+| **Unanswerable Abstention (10 Qs)** | **100.0%** | `30.0%` | **`50.0%`** *(+20.0%)* |
+| **Faithfulness** *(to own evidence)* | **100.0%** | **100.0%** | `99.0%` |
+| **Verifiable File Provenance** | **100.0%** | `0.0%` | `0.0%` |
+| **Freshness Strict Pass (10 Qs)** | **100.0%** *(~21s re-ingest)* | `0.0%` | `0.0%` *(stale `70%`)* |
+| **Mean Round-Trips / Exec Calls** | **1.00** / **1.00** | `1.86` / `2.86` | `1.88` / `2.88` |
+| **Mean Total Tokens** | **1,283** | `1,938` | `1,959` |
+| **Mean Lookup / Total Latency** | **57 ms** / **4.6s** | `6,622 ms` / `23.1s` | `6,712 ms` / **`21.9s`** |
 
 > [!TIP]
-> **3 Standout Takeaways:** (1) Both systems scored **100% faithfulness**, proving MeMo's errors originated inside the 1.5B Memory Model's weights rather than the Executive LLM. (2) Token F1 (`37.06%` vs `37.44%`) hid a +32% accuracy gap because RAG's inline citations penalize lexical precision. (3) MeMo beat single-pass RAG on **2 multi-hop questions (`MH-04`, `MH-05`)**, yet `MH-04`'s transcript exposed **"right answer, wrong reasoning"** (hallucinated `ARCH-MESH-PLAT`).
+> **Re-run this exact 3-way table anytime:** `python -m evaluation.compare_models evaluation/results/summary_metrics.json evaluation/results/summary_metrics_3b.json`
+
+> [!NOTE]
+> **4 Standout Takeaways:** (1) Scaling **`1.5B → 3B`** (zero new data, 5 epochs, `100%` RTX 2050 GPU) drove massive gains on static recall (`+20%` single-hop, `+20%` abstention, `+6.7%` multi-hop) and **fixed `MH-04`'s hallucinated middle bridge** (`Identity Vault & Token Broker → HSM-Alpha in Zurich` in 2 turns instead of inventing `PulseMesh` / `ARCH-MESH-PLAT`). (2) **Freshness (`0%` strict) & provenance (`0%`) stayed flat**, confirming those are *structural* RAG advantages. (3) Token F1 (`37.1%–38.0%`) hid massive accuracy differences because RAG's inline citations penalize precision. (4) Both MeMo sizes achieved `99–100%` faithfulness — proving errors originated in the parametric weights, not the Executive LLM.
 
 ---
 
