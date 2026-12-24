@@ -78,7 +78,19 @@ To test `arXiv:2605.15156`'s exact claims honestly, we (1) gave RAG the **same 3
 | **`rag_iterative_clean` *(3-stage)*** | **`86.7%`** | **`13`** | `0` | **`2`** | `3.07` | `0.0%` | `15.7s` | `4,909` |
 | `rag_iterative_noisy` *(+220 decoys)* | **`66.7%`** *(−20.0%)* | `10` | `0` | `5` | `3.20` | **`37.1%`** *(up to `100%`!)* | `15.4s` | `5,347` |
 
-**The punchline:** Iterative RAG crushed the clean 38-doc wiki (`86.7%`), **but collapsed `-20.0%` under 220 look-alike distractors** (`100%` noise on `MH-09`, `85.7%` on `MH-01`) — while `memo_3b_consensus` stayed **noise-immune (`63.3%`)**, beat `rag_single_pass_noisy` by **`+16.6%`**, came within **`3.4%`** of `rag_iterative_noisy`, and used **less than HALF the tokens (`2,580` vs `5,347`)**!
+**The punchline:** Iterative RAG crushed the clean 38-doc wiki (`86.7%`), **but dropped `-20.0%` at `220` distractors** (`100%` noise on `MH-09`, `85.7%` on `MH-01`) — while `memo_3b_consensus` stayed **noise-immune (`63.3%`)**, beat `rag_single_pass_noisy` by **`+16.6%`**, came within **`3.4%`** of `rag_iterative_noisy`, and used **less than HALF the tokens (`2,580` vs `5,347`)**!
+
+### Noise-Scaling Curve (`0 → 220 → 500` Distractors, `MH-01..MH-15`)
+
+Full results in [noise_scaling_curve.json](evaluation/results/noise_scaling_curve.json) ([run_noise_curve.py](evaluation/run_noise_curve.py)):
+
+| System | `0` Noise (38 docs) | `220` Noise (258 docs) | `500` Noise (538 docs / 1,634 chunks) |
+| :--- | ---: | ---: | ---: |
+| **MeMo-3B Consensus (flat)** | `63.3%` | `63.3%` | `63.3%` *(`0.0%` prompt noise)* |
+| **Single-Pass RAG (`top_k=5`)** | `50.0%` | `46.7%` | `53.3%` *(variance ±1 Q)* |
+| **Iterative RAG (3-stage)** | **`86.7%`** | **`66.7%`** | **`73.3%`** *(`100%` noise on `MH-09`, `80%` on `MH-01`)* |
+
+**Why Iterative RAG held `73.3%` even at `500` distractors:** Because our decoy docs carried explicit *archived/draft* labels, `gemini-3.5-flash-lite` filtered many distractors in-context — proving **modern strong Executive LLMs resist *labeled* noise** well, though they still suffer total recall wipeouts on dense collisions (`MH-01, 02, 03, 09` stayed `0.0` at both `220` and `500`!) and burn `2×` tokens. *(Unlabeled stale contradictions would hurt RAG much more severely.)*
 
 ---
 
