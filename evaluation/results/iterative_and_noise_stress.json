@@ -1,0 +1,2018 @@
+{
+  "noise_docs_added": 220,
+  "total_noisy_corpus_docs": 258,
+  "summary": [
+    {
+      "method": "rag_single_pass_clean",
+      "mh_accuracy_pct": 50.0,
+      "full_1_0": 6,
+      "partial_0_5": 3,
+      "wrong_0_0": 6,
+      "mean_exec_calls": 1.0,
+      "mean_lookup_ms": 33.1,
+      "mean_total_s": 5.13,
+      "mean_tokens": 1378.0
+    },
+    {
+      "method": "memo_3b_baseline (noise-immune)",
+      "mh_accuracy_pct": 40.0,
+      "full_1_0": 4,
+      "partial_0_5": 4,
+      "wrong_0_0": 7,
+      "mean_exec_calls": 3.4,
+      "mean_lookup_ms": 8136.3,
+      "mean_total_s": 28.98,
+      "mean_tokens": 2342.0
+    },
+    {
+      "method": "memo_3b_consensus (noise-immune)",
+      "mh_accuracy_pct": 63.33,
+      "full_1_0": 8,
+      "partial_0_5": 3,
+      "wrong_0_0": 4,
+      "mean_exec_calls": 3.0,
+      "mean_lookup_ms": 21845.7,
+      "mean_total_s": 36.36,
+      "mean_tokens": 2580.0
+    },
+    {
+      "method": "rag_iterative_clean",
+      "mh_accuracy_pct": 86.67,
+      "full_1_0": 13,
+      "partial_0_5": 0,
+      "wrong_0_0": 2,
+      "mean_exec_calls": 3.07,
+      "mean_lookup_ms": 174.0,
+      "mean_total_s": 15.73,
+      "mean_tokens": 4909.0,
+      "mean_noise_ratio_pct": 0.0
+    },
+    {
+      "method": "rag_single_pass_noisy",
+      "mh_accuracy_pct": 46.67,
+      "full_1_0": 6,
+      "partial_0_5": 2,
+      "wrong_0_0": 7,
+      "mean_exec_calls": 1.0,
+      "mean_lookup_ms": 118.2,
+      "mean_total_s": 5.78,
+      "mean_tokens": 1415.0,
+      "mean_noise_ratio_pct": 25.3
+    },
+    {
+      "method": "rag_iterative_noisy",
+      "mh_accuracy_pct": 66.67,
+      "full_1_0": 10,
+      "partial_0_5": 0,
+      "wrong_0_0": 5,
+      "mean_exec_calls": 3.2,
+      "mean_lookup_ms": 159.4,
+      "mean_total_s": 15.42,
+      "mean_tokens": 5347.0,
+      "mean_noise_ratio_pct": 37.1
+    }
+  ],
+  "details": {
+    "rag_iterative_clean": [
+      {
+        "key": "rag_iterative_clean::MH-01",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-01",
+        "question": "Who is the lead and primary office of the team that owns the project remediating INC-2025-041?",
+        "expected_answer": "INC-2025-041 is remediated by Project Vega, owned by Team Solstice, led by Mateo Delgado in Madrid.",
+        "answer": "Based on the provided documents:\n\n* **INC-2025-041** was remediated by **Project Vega** [PROJ-VEGA | projects/proj_vega.md]. \n* Project Vega was chartered after INC-2025-041, which had **Team Solstice** as its primary responder team [INC-2025-041 | incidents/inc_2025_041_cache_stampede.md]. Furthermore, Team Solstice owns Project Borealis [PROJ-BOREALIS | projects/proj_borealis.md] and edge compute/routing responsibilities.\n* The team lead and primary office for Team Solstice are:\n  * **Team Lead:** Mateo Delgado (Senior Staff Engineer) [TEAM-SOLSTICE | teams/team_solstice.md]\n  * **Primary Office:** Madrid [TEAM-SOLSTICE | teams/team_solstice.md]",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate correctly identifies the project, team, lead, and primary office matching the reference answer.",
+        "exec_calls": 4,
+        "round_trips": 3,
+        "retrieval_latency_ms": 831.9,
+        "total_latency_ms": 34623.97,
+        "total_tokens": 8189,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 13,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for INC-2025-041 to find the project remediating this incident.",
+            "search_query": "INC-2025-041",
+            "retrieval_latency_ms": 504.81,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2025-041",
+              "INC-2025-053",
+              "INC-2025-014",
+              "INC-2025-067",
+              "INC-2025-053"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Need to find details about Team Solstice to identify its lead and primary office.",
+            "search_query": "Team Solstice team_solstice.md",
+            "retrieval_latency_ms": 253.49,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "TEAM-SOLSTICE",
+              "TEAM-SOLSTICE",
+              "TEAM-SOLSTICE",
+              "TEAM-AURORA",
+              "PROJ-BOREALIS"
+            ]
+          },
+          {
+            "stage": "answer_seeking",
+            "stage_label": "Stage 3: Answer Seeking Search",
+            "reasoning": "Need to check the remediation/follow-up section of incident INC-2025-041 to find the project remediating it.",
+            "search_query": "INC-2025-041 remediation",
+            "retrieval_latency_ms": 73.6,
+            "new_chunks_added": 3,
+            "doc_ids_returned": [
+              "PROJ-VEGA",
+              "INC-2025-041",
+              "TEAM-SENTINEL",
+              "INC-2025-053",
+              "PROJ-BOREALIS"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-02",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-02",
+        "question": "What is the PagerDuty escalation key of the team that owns the service impacted by INC-2025-041?",
+        "expected_answer": "INC-2025-041 impacted Project Lumen, which is owned by Team Meridian (PagerDuty key PD-MERIDIAN).",
+        "answer": "The PagerDuty escalation key of the team that owns the service impacted by INC-2025-041 (Team Solstice) is `PD-SOLSTICE` [TEAM-SOLSTICE | teams/team_solstice.md].",
+        "abstained": false,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate provided incorrect team and PagerDuty key information instead of the correct team (Team Meridian) and key (PD-MERIDIAN).",
+        "exec_calls": 3,
+        "round_trips": 2,
+        "retrieval_latency_ms": 277.18,
+        "total_latency_ms": 15261.82,
+        "total_tokens": 5063,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 10,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for INC-2025-041 to find the service impacted and the team that owns it.",
+            "search_query": "INC-2025-041",
+            "retrieval_latency_ms": 229.98,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2025-041",
+              "INC-2025-053",
+              "INC-2025-014",
+              "INC-2025-067",
+              "INC-2025-053"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "INC-2025-041 lists Team Solstice as the primary responder team, so we need to find Team Solstice's PagerDuty escalation key.",
+            "search_query": "Team Solstice PagerDuty escalation key",
+            "retrieval_latency_ms": 47.2,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "TEAM-SOLSTICE",
+              "TEAM-ATLAS",
+              "TEAM-MERIDIAN",
+              "TEAM-SENTINEL",
+              "TEAM-AURORA"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-03",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-03",
+        "question": "What is the annual budget of the project that remediated INC-2026-008, and which Slack channel does its owning team use?",
+        "expected_answer": "Project Hyperion ($1.4M annual budget), owned by Team Atlas (Slack channel #atlas-core).",
+        "answer": "Based on the provided documents:\n\n- The incident `INC-2026-008` was remediated by Project Hyperion (`PROJ-HYPERION`), which updated its cgroup telemetry parser and raised the memory headroom reserve [PROJ-HYPERION | projects/proj_hyperion.md].\n- Project Hyperion has an annual budget of `$1.4M` [PROJ-HYPERION | projects/proj_hyperion.md].\n- Project Hyperion is owned by Team Atlas (`TEAM-ATLAS`) [PROJ-HYPERION | projects/proj_hyperion.md], which uses the Slack channel `#atlas-core` [TEAM-ATLAS | teams/team_atlas.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer accurately provides both the annual budget of Project Hyperion ($1.4M) and the team's Slack channel (#atlas-core).",
+        "exec_calls": 4,
+        "round_trips": 3,
+        "retrieval_latency_ms": 150.46,
+        "total_latency_ms": 19771.75,
+        "total_tokens": 7528,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 14,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for INC-2026-008 to find the remediating project and team.",
+            "search_query": "INC-2026-008 remediation project team",
+            "retrieval_latency_ms": 57.31,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2026-008",
+              "PROJ-HYPERION",
+              "TEAM-SENTINEL",
+              "INC-2026-031",
+              "PROJ-VEGA"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "We found Project Hyperion remediated INC-2026-008, but we need the project's details (such as annual budget) and its owning team's Slack channel.",
+            "search_query": "PROJ-HYPERION team budget",
+            "retrieval_latency_ms": 44.27,
+            "new_chunks_added": 4,
+            "doc_ids_returned": [
+              "PROJ-HYPERION",
+              "PROJ-HYPERION",
+              "PROJ-HYPERION",
+              "PROJ-HYPERION",
+              "ARCH-SCHEDULER"
+            ]
+          },
+          {
+            "stage": "answer_seeking",
+            "stage_label": "Stage 3: Answer Seeking Search",
+            "reasoning": "We know Project Hyperion remediated INC-2026-008 and its owner team is Team Atlas. Now we need Team Atlas's Slack channel.",
+            "search_query": "Team Atlas Slack channel",
+            "retrieval_latency_ms": 48.88,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "TEAM-ATLAS",
+              "TEAM-SENTINEL",
+              "TEAM-ATLAS",
+              "TEAM-ATLAS",
+              "TEAM-SOLSTICE"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-04",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-04",
+        "question": "Which office houses the hardware root module used by the token broker that signs Project Cobalt's audit ledger batches?",
+        "expected_answer": "Project Cobalt uses VaultToken-v4 (Identity Vault & Token Broker), whose hardware root HSM-Alpha is located in Zurich (Zurich Vault Cage B).",
+        "answer": "The hardware root module used by the token broker (VaultToken-v4) is HSM-Alpha, which is located in Zurich Vault Cage B [ARCH-VAULT | architecture/arch_identity_vault.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the office and location (Zurich Vault Cage B / HSM-Alpha) of the hardware root module used by Project Cobalt's token broker.",
+        "exec_calls": 3,
+        "round_trips": 2,
+        "retrieval_latency_ms": 168.56,
+        "total_latency_ms": 17734.36,
+        "total_tokens": 4118,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 9,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for Project Cobalt to find the token broker and its audit ledger batch signing mechanism.",
+            "search_query": "Project Cobalt audit ledger token broker",
+            "retrieval_latency_ms": 57.39,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "PROJ-COBALT",
+              "PROJ-COBALT",
+              "ARCH-VAULT",
+              "PROJ-COBALT",
+              "PROJ-COBALT"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Need to examine the Identity Vault and Token Broker architecture document to find where the hardware root module is housed.",
+            "search_query": "VaultToken-v4 hardware root module architecture",
+            "retrieval_latency_ms": 111.17,
+            "new_chunks_added": 4,
+            "doc_ids_returned": [
+              "ARCH-VAULT",
+              "ARCH-VAULT",
+              "ARCH-VAULT",
+              "POL-SEC-04",
+              "PROJ-KESTREL"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-05",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-05",
+        "question": "What is the ack SLA and draft postmortem deadline for incidents of the same severity as INC-2025-014?",
+        "expected_answer": "INC-2025-014 is a SEV1 incident; SEV1 requires a 5-minute ack SLA (POL-INC-01) and a postmortem draft within 48 hours of resolution (POL-PMR-07).",
+        "answer": "Based on the retrieved documents, **INC-2025-014** has a severity level of `SEV1` [INC-2025-014 | incidents/inc_2025_014_dns_flap.md]. \n\nFor SEV1 incidents:\n- **Ack SLA:** `5 minutes` [POL-INC-01 | policies/pol_incident_severity.md]\n- **Initial Postmortem Draft Due:** Within `48 hours` of resolution [POL-PMR-07 | policies/pol_postmortem_standards.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the severity of INC-2025-014 and accurately provides both the 5-minute ack SLA and the 48-hour draft postmortem deadline with proper citations.",
+        "exec_calls": 4,
+        "round_trips": 3,
+        "retrieval_latency_ms": 418.55,
+        "total_latency_ms": 19882.09,
+        "total_tokens": 7874,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 12,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Need to find INC-2025-014 to determine its incident severity.",
+            "search_query": "INC-2025-014",
+            "retrieval_latency_ms": 67.4,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2025-014",
+              "INC-2025-041",
+              "INC-2025-053",
+              "TEAM-SENTINEL",
+              "INC-2025-053"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "INC-2025-014 has severity SEV1 governed by POL-INC-01, so we need to retrieve POL-INC-01 to find the ack SLA and draft postmortem deadline.",
+            "search_query": "POL-INC-01 incident severity policy",
+            "retrieval_latency_ms": 239.55,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "POL-INC-01",
+              "POL-INC-01",
+              "POL-INC-01",
+              "POL-INC-01",
+              "POL-PMR-07"
+            ]
+          },
+          {
+            "stage": "answer_seeking",
+            "stage_label": "Stage 3: Answer Seeking Search",
+            "reasoning": "Need to find the specific draft postmortem deadline for SEV1 incidents governed by POL-INC-01 or POL-PMR-07.",
+            "search_query": "POL-PMR-07 postmortem deadline draft SEV1",
+            "retrieval_latency_ms": 111.6,
+            "new_chunks_added": 2,
+            "doc_ids_returned": [
+              "POL-PMR-07",
+              "POL-PMR-07",
+              "POL-PMR-07",
+              "POL-INC-01",
+              "POL-INC-01"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-06",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-06",
+        "question": "Which GPU cluster serves the primary model tier called by Project Prism?",
+        "expected_answer": "Project Prism calls QRouter v1.9, whose primary tier hg-mini-4b runs on GPU cluster qgpu-apac-01 (owned by Team Quasar).",
+        "answer": "The primary model tier (`hg-mini-4b`) called by Project Prism via the Multi-Tier Inference Router is served by the on-prem GPU cluster `qgpu-apac-01` [ARCH-MODELROUTER | architecture/arch_model_router.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the primary model tier (hg-mini-4b) called by Project Prism and its GPU cluster (qgpu-apac-01).",
+        "exec_calls": 2,
+        "round_trips": 1,
+        "retrieval_latency_ms": 22.56,
+        "total_latency_ms": 7713.03,
+        "total_tokens": 2058,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Searching for Project Prism to find the primary model tier and associated GPU cluster.",
+            "search_query": "Project Prism model tier GPU cluster",
+            "retrieval_latency_ms": 22.56,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "ARCH-MODELROUTER",
+              "PROJ-PRISM",
+              "TEAM-MERIDIAN",
+              "ARCH-SCHEDULER",
+              "PROJ-PRISM"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-07",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-07",
+        "question": "How long are Project Cobalt's audit logs retained in cold storage, and which project executes that migration?",
+        "expected_answer": "7 years in Glacier-Deep cold storage under POL-DAT-02, executed by Project Nimbus.",
+        "answer": "Project Cobalt's audit logs are retained in cold storage for `7 years`, and the migration is executed by **Project Nimbus** [PROJ-COBALT | projects/proj_cobalt.md; PROJ-NIMBUS | projects/proj_nimbus.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the retention period (7 years) and the migrating project (Project Nimbus).",
+        "exec_calls": 2,
+        "round_trips": 1,
+        "retrieval_latency_ms": 29.17,
+        "total_latency_ms": 6227.13,
+        "total_tokens": 2092,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for Project Cobalt to find audit log retention and migration details.",
+            "search_query": "Project Cobalt audit logs cold storage migration",
+            "retrieval_latency_ms": 29.17,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "PROJ-COBALT",
+              "PROJ-NIMBUS",
+              "POL-DAT-02",
+              "PROJ-COBALT",
+              "ARCH-STORAGE"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-08",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-08",
+        "question": "What canary rollout stages govern Tier-1 deployments using Project Orion, and who leads the team that owns Orion?",
+        "expected_answer": "POL-CHG-03 mandates 1% -> 10% -> 50% -> 100% canary stages (20 min bake each). Project Orion is owned by Team Atlas, led by Nadia Okafor.",
+        "answer": "Tier-1 deployments using Project Orion are governed by the canary rollout stages `1% -> 10% -> 50% -> 100%` [PROJ-ORION | projects/proj_orion.md]. Project Orion is owned by Team Atlas [PROJ-ORION | projects/proj_orion.md], which is led by Nadia Okafor [TEAM-ATLAS | teams/team_atlas.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer accurately provides both the canary rollout stages and the leader of the team owning Project Orion as specified in the reference answer.",
+        "exec_calls": 3,
+        "round_trips": 2,
+        "retrieval_latency_ms": 38.74,
+        "total_latency_ms": 8796.94,
+        "total_tokens": 4379,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 10,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for Project Orion to find the owning team and deployment rollout stages.",
+            "search_query": "Project Orion",
+            "retrieval_latency_ms": 15.32,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "PROJ-ORION",
+              "PROJ-ORION",
+              "PROJ-ORION",
+              "POL-CHG-03",
+              "TEAM-MERIDIAN"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Need to find the team lead for Team Atlas, which owns Project Orion.",
+            "search_query": "Team Atlas lead",
+            "retrieval_latency_ms": 23.42,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "TEAM-ATLAS",
+              "TEAM-ATLAS",
+              "TEAM-ATLAS",
+              "TEAM-MERIDIAN",
+              "TEAM-AURORA"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-09",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-09",
+        "question": "Whose dual approval is required for a break-glass session affecting Project Lumen?",
+        "expected_answer": "The owning team lead Priya Ramanathan (Team Meridian) plus the on-call engineer holding PD-SENTINEL (Team Sentinel).",
+        "answer": "The dual approval required for a break-glass session affecting Project Lumen must come from the Team Meridian team lead (Priya Ramanathan) and the on-call engineer holding `PD-SENTINEL` [POL-SEC-04 | policies/pol_access_control.md, PROJ-LUMEN | projects/proj_lumen.md, TEAM-MERIDIAN | teams/team_meridian.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate correctly identifies both required approvers for Project Lumen: Priya Ramanathan (Team Meridian lead) and the on-call engineer holding PD-SENTINEL.",
+        "exec_calls": 3,
+        "round_trips": 2,
+        "retrieval_latency_ms": 31.84,
+        "total_latency_ms": 10519.02,
+        "total_tokens": 4308,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 10,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for Project Lumen to find the policy or procedure governing its break-glass sessions.",
+            "search_query": "Project Lumen break-glass dual approval",
+            "retrieval_latency_ms": 16.41,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "POL-SEC-04",
+              "TEAM-SENTINEL",
+              "PROJ-LUMEN",
+              "PROJ-LUMEN",
+              "PROJ-LUMEN"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Need to find the team lead for Team Meridian which owns Project Lumen.",
+            "search_query": "Team Meridian",
+            "retrieval_latency_ms": 15.43,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "TEAM-MERIDIAN",
+              "TEAM-MERIDIAN",
+              "TEAM-MERIDIAN",
+              "POL-DAT-02",
+              "TEAM-SENTINEL"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-10",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-10",
+        "question": "What consumer session timeout was exceeded in INC-2025-067, and which project's beta workers caused it?",
+        "expected_answer": "The 15-second consumer session timeout in PulseMesh v2.7 was exceeded by GC pauses in Project Prism beta workers.",
+        "answer": "In INC-2025-067, the exceeded consumer session timeout was `15 seconds` [INC-2025-067 | incidents/inc_2025_067_event_bus_backlog.md], and it was caused by early beta workers from Project Prism [INC-2025-067 | incidents/inc_2025_067_event_bus_backlog.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies both the 15-second timeout and Project Prism as the source of the beta workers.",
+        "exec_calls": 2,
+        "round_trips": 1,
+        "retrieval_latency_ms": 21.78,
+        "total_latency_ms": 11366.56,
+        "total_tokens": 2089,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Searching for incident INC-2025-067 to identify the consumer session timeout and the associated project's beta workers.",
+            "search_query": "INC-2025-067 consumer session timeout beta workers",
+            "retrieval_latency_ms": 21.78,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2025-067",
+              "ARCH-EVENTBUS",
+              "INC-2025-067",
+              "PROJ-PRISM",
+              "ARCH-EVENTBUS"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-11",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-11",
+        "question": "Which project provides the automated failover RTO designed after INC-2025-014, and what is that RTO?",
+        "expected_answer": "Project Borealis (BOR-2), which achieves an 18-second regional failover RTO.",
+        "answer": "The project that provides the automated failover RTO designed after INC-2025-014 is Project Borealis (`BOR-2`), and its regional failover Recovery Time Objective (RTO) is 18 seconds [INC-2025-014 | incidents/inc_2025_014_dns_flap.md, PROJ-BOREALIS | projects/proj_borealis.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies Project Borealis (BOR-2) and the exact 18-second RTO.",
+        "exec_calls": 3,
+        "round_trips": 2,
+        "retrieval_latency_ms": 83.17,
+        "total_latency_ms": 15704.45,
+        "total_tokens": 5176,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 10,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for INC-2025-014 to identify the project and automated failover RTO.",
+            "search_query": "INC-2025-014",
+            "retrieval_latency_ms": 37.62,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2025-014",
+              "INC-2025-041",
+              "INC-2025-053",
+              "TEAM-SENTINEL",
+              "INC-2025-053"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Need to examine INC-2025-014 details to see what project or follow-up action was designed after the incident.",
+            "search_query": "INC-2025-014 failover RTO",
+            "retrieval_latency_ms": 45.55,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2025-014",
+              "PROJ-BOREALIS",
+              "PROJ-BOREALIS",
+              "TEAM-SOLSTICE",
+              "INC-2025-067"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-12",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-12",
+        "question": "How much monthly storage cost savings does the project remediating INC-2026-031 deliver?",
+        "expected_answer": "INC-2026-031 is remediated by Project Nimbus, which delivers $64,000/month in storage savings.",
+        "answer": "The project remediating INC-2026-031 (Project Nimbus) delivers monthly storage cost savings of $64,000/month [PROJ-NIMBUS | projects/proj_nimbus.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate correctly identifies Project Nimbus and the exact monthly storage cost savings of $64,000/month.",
+        "exec_calls": 3,
+        "round_trips": 2,
+        "retrieval_latency_ms": 86.09,
+        "total_latency_ms": 17249.01,
+        "total_tokens": 4778,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 10,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for INC-2026-031 to identify the project and storage cost savings.",
+            "search_query": "INC-2026-031",
+            "retrieval_latency_ms": 45.24,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2026-031",
+              "INC-2026-008",
+              "TEAM-SENTINEL",
+              "INC-2025-041",
+              "INC-2026-031"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "INC-2026-031 points to Project Nimbus and Team Meridian; search for Project Nimbus details to find remediation projects and storage cost savings.",
+            "search_query": "Project Nimbus storage cost savings remediation",
+            "retrieval_latency_ms": 40.85,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "PROJ-NIMBUS",
+              "ARCH-STORAGE",
+              "PROJ-NIMBUS",
+              "PROJ-NIMBUS",
+              "PROJ-NIMBUS"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-13",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-13",
+        "question": "Which primary regional hub was impacted in INC-2025-014, and which Slack channel belongs to the team that operates that hub?",
+        "expected_answer": "eu-central-2 (Frankfurt POP), operated by Team Solstice (#solstice-edge).",
+        "answer": "In incident INC-2025-014, the impacted primary regional hub was `eu-central-2` (Frankfurt POP) [INC-2025-014 | incidents/inc_2025_014_dns_flap.md]. This hub is operated by Team Solstice, whose Slack channel is `#solstice-edge` [TEAM-SOLSTICE | teams/team_solstice.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies both the impacted regional hub (eu-central-2 / Frankfurt POP) and the corresponding Slack channel (#solstice-edge).",
+        "exec_calls": 3,
+        "round_trips": 2,
+        "retrieval_latency_ms": 212.34,
+        "total_latency_ms": 15127.05,
+        "total_tokens": 4970,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 10,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Searching for incident INC-2025-014 to identify the impacted primary regional hub and the responsible team.",
+            "search_query": "INC-2025-014",
+            "retrieval_latency_ms": 172.85,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2025-014",
+              "INC-2025-041",
+              "INC-2025-053",
+              "TEAM-SENTINEL",
+              "INC-2025-053"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "We need to find Team Solstice's Slack channel details from team_solstice.md.",
+            "search_query": "Team Solstice slack channel",
+            "retrieval_latency_ms": 39.49,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "TEAM-SOLSTICE",
+              "TEAM-ATLAS",
+              "TEAM-SOLSTICE",
+              "TEAM-SOLSTICE",
+              "TEAM-MERIDIAN"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-14",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-14",
+        "question": "Which fallback model was hit recursively in INC-2026-019, and what is the primary office of the team that owns the router?",
+        "expected_answer": "hg-pro-32b in QRouter v1.9, owned by Team Quasar (Tokyo office).",
+        "answer": "In incident INC-2026-019, the fallback model hit recursively was `hg-pro-32b` [INC-2026-019 | incidents/inc_2026_019_router_timeout.md, ARCH-MODELROUTER | architecture/arch_model_router.md]. The inference router (QRouter v1.9) is owned by Team Quasar [ARCH-MODELROUTER | architecture/arch_model_router.md, TEAM-QUASAR | teams/team_quasar.md], whose primary office is Tokyo [TEAM-QUASAR | teams/team_quasar.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the fallback model, the router's owner, and the team's primary office.",
+        "exec_calls": 3,
+        "round_trips": 2,
+        "retrieval_latency_ms": 94.56,
+        "total_latency_ms": 16167.06,
+        "total_tokens": 4809,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 10,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Stage 1: Search for the incident INC-2026-019 to identify the fallback model and the router team.",
+            "search_query": "INC-2026-019 fallback model router",
+            "retrieval_latency_ms": 50.67,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2026-019",
+              "ARCH-MODELROUTER",
+              "INC-2026-019",
+              "INC-2026-019",
+              "ARCH-MODELROUTER"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Need to find Team Quasar's primary office to answer the second part of the user's question.",
+            "search_query": "Team Quasar office location",
+            "retrieval_latency_ms": 43.89,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "TEAM-QUASAR",
+              "TEAM-QUASAR",
+              "TEAM-QUASAR",
+              "TEAM-QUASAR",
+              "TEAM-ATLAS"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_clean::MH-15",
+        "method": "rag_iterative_clean",
+        "q_id": "MH-15",
+        "question": "From which storage tier and retention window were the quarantined objects in INC-2026-031 rebuilt?",
+        "expected_answer": "From warm S3-IA storage, which retains data for 180 days under POL-DAT-02.",
+        "answer": "I cannot answer this based on the provided documents. \n\nThe retrieved chunks mention incident `INC-2026-031` (which involved 3,410 quarantined objects due to cold-tier manifest checksum drift in Project Nimbus) [INC-2026-031 | incidents/inc_2026_031_archive_checksum.md, INC-2026-031 | incidents/inc_2026_031_archive_checksum.md, PROJ-NIMBUS | projects/proj_nimbus.md] and the general storage tier specifications (including the Cold tier backing media `Glacier-Deep` and its 7-year audit log retention window) [ARCH-STORAGE | architecture/arch_storage_tiering.md], but they do not state *from which storage tier and retention window the quarantined objects were rebuilt*.",
+        "abstained": true,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained unnecessarily, whereas the reference answer was directly available in the documents.",
+        "exec_calls": 4,
+        "round_trips": 3,
+        "retrieval_latency_ms": 142.41,
+        "total_latency_ms": 19734.56,
+        "total_tokens": 6206,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 8,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for incident INC-2026-031 to find the storage tier and retention window details.",
+            "search_query": "INC-2026-031",
+            "retrieval_latency_ms": 55.89,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2026-031",
+              "INC-2026-008",
+              "TEAM-SENTINEL",
+              "INC-2025-041",
+              "INC-2026-031"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Need to examine the full incident document for INC-2026-031 to find storage tier and retention window details for the rebuilt objects.",
+            "search_query": "INC-2026-031",
+            "retrieval_latency_ms": 43.66,
+            "new_chunks_added": 0,
+            "doc_ids_returned": [
+              "INC-2026-031",
+              "INC-2026-008",
+              "TEAM-SENTINEL",
+              "INC-2025-041",
+              "INC-2026-031"
+            ]
+          },
+          {
+            "stage": "answer_seeking",
+            "stage_label": "Stage 3: Answer Seeking Search",
+            "reasoning": "Need to check the full details of INC-2026-031 to find the storage tier and retention window from which the quarantined objects were rebuilt.",
+            "search_query": "INC-2026-031 quarantined objects storage tier retention window",
+            "retrieval_latency_ms": 42.86,
+            "new_chunks_added": 3,
+            "doc_ids_returned": [
+              "ARCH-STORAGE",
+              "PROJ-NIMBUS",
+              "ARCH-STORAGE",
+              "INC-2026-031",
+              "INC-2026-031"
+            ]
+          }
+        ]
+      }
+    ],
+    "rag_single_pass_noisy": [
+      {
+        "key": "rag_single_pass_noisy::MH-01",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-01",
+        "question": "Who is the lead and primary office of the team that owns the project remediating INC-2025-041?",
+        "expected_answer": "INC-2025-041 is remediated by Project Vega, owned by Team Solstice, led by Mateo Delgado in Madrid.",
+        "answer": "I cannot answer this based on the provided documents. \n\nThe retrieved chunks mention that Team Solstice built Project Vega directly in response to INC-2025-041 (`[TEAM-SOLSTICE | teams/team_solstice.md]`), but the provided documents do not state who the lead and primary office of Team Solstice are.",
+        "abstained": true,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained unnecessarily, whereas the reference answer contains the required facts available in the system.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 286.98,
+        "total_latency_ms": 4505.38,
+        "total_tokens": 1489,
+        "noise_chunks_in_context": 3,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 60.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-02",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-02",
+        "question": "What is the PagerDuty escalation key of the team that owns the service impacted by INC-2025-041?",
+        "expected_answer": "INC-2025-041 impacted Project Lumen, which is owned by Team Meridian (PagerDuty key PD-MERIDIAN).",
+        "answer": "I cannot answer this based on the provided documents. \n\nThe retrieved chunks do not specify the PagerDuty escalation key for Team Solstice (the primary responder team for INC-2025-041).",
+        "abstained": true,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate unnecessarily abstained and gave an incorrect team name, whereas the information was answerable.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 66.27,
+        "total_latency_ms": 4571.79,
+        "total_tokens": 1442,
+        "noise_chunks_in_context": 1,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 20.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-03",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-03",
+        "question": "What is the annual budget of the project that remediated INC-2026-008, and which Slack channel does its owning team use?",
+        "expected_answer": "Project Hyperion ($1.4M annual budget), owned by Team Atlas (Slack channel #atlas-core).",
+        "answer": "I cannot answer this based on the provided documents. \n\nWhile the documents state that Team Atlas investigated and remediated INC-2026-008 by tuning memory headroom reserves inside Project Hyperion [TEAM-ATLAS | teams/team_atlas.md], the provided chunks do not contain information about the annual budget of Project Hyperion or the Slack channel used by its owning team.",
+        "abstained": true,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate correctly identified that the requested budget and Slack channel details are not present in the provided documents.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 276.84,
+        "total_latency_ms": 4889.93,
+        "total_tokens": 1515,
+        "noise_chunks_in_context": 3,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 60.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-04",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-04",
+        "question": "Which office houses the hardware root module used by the token broker that signs Project Cobalt's audit ledger batches?",
+        "expected_answer": "Project Cobalt uses VaultToken-v4 (Identity Vault & Token Broker), whose hardware root HSM-Alpha is located in Zurich (Zurich Vault Cage B).",
+        "answer": "I cannot answer this based on the provided documents. The retrieved context mentions that Project Cobalt's audit ledger batches are signed by workload keys obtained from the Identity Vault & Token Broker (`VaultToken-v4`) [PROJ-COBALT | projects/proj_cobalt.md, ARCH-VAULT | architecture/arch_identity_vault.md], but the documents do not state which office houses the hardware root module used by the token broker.",
+        "abstained": true,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained from answering, but the information was present in the provided documents (Zurich Vault Cage B), making it an answerable question.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 67.8,
+        "total_latency_ms": 4542.62,
+        "total_tokens": 1296,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-05",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-05",
+        "question": "What is the ack SLA and draft postmortem deadline for incidents of the same severity as INC-2025-014?",
+        "expected_answer": "INC-2025-014 is a SEV1 incident; SEV1 requires a 5-minute ack SLA (POL-INC-01) and a postmortem draft within 48 hours of resolution (POL-PMR-07).",
+        "answer": "I cannot answer this based on the provided documents. The retrieved chunks mention `INC-2025-014` only as titles of historical or dryrun rehearsal simulation records (`INC-2025-014-DRYRUN-052` and `INC-2025-014-REHEARSAL-012`), but they do not state the severity level of `INC-2025-014` nor the specific ack SLA and draft postmortem deadlines associated with it.",
+        "abstained": true,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained unnecessarily instead of performing the multi-hop reasoning to determine the severity and SLAs.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 89.88,
+        "total_latency_ms": 5445.6,
+        "total_tokens": 1524,
+        "noise_chunks_in_context": 4,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 80.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-06",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-06",
+        "question": "Which GPU cluster serves the primary model tier called by Project Prism?",
+        "expected_answer": "Project Prism calls QRouter v1.9, whose primary tier hg-mini-4b runs on GPU cluster qgpu-apac-01 (owned by Team Quasar).",
+        "answer": "Project Prism invokes the Multi-Tier Inference Router (`QRouter v1.9`) [ARCH-MODELROUTER | architecture/arch_model_router.md, PROJ-PRISM | projects/proj_prism.md, TEAM-MERIDIAN | teams/team_meridian.md], which uses the primary model tier `hg-mini-4b` served on the on-prem GPU cluster `qgpu-apac-01` [ARCH-MODELROUTER | architecture/arch_model_router.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the GPU cluster qgpu-apac-01 serving the primary model tier for Project Prism's router.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 79.3,
+        "total_latency_ms": 5407.51,
+        "total_tokens": 1409,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-07",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-07",
+        "question": "How long are Project Cobalt's audit logs retained in cold storage, and which project executes that migration?",
+        "expected_answer": "7 years in Glacier-Deep cold storage under POL-DAT-02, executed by Project Nimbus.",
+        "answer": "Project Cobalt's audit logs are retained in cold storage for `7 years` [PROJ-COBALT | projects/proj_cobalt.md], [PROJ-NIMBUS | projects/proj_nimbus.md], [POL-DAT-02 | policies/pol_data_retention.md], and this migration is executed by Project Nimbus [PROJ-COBALT | projects/proj_cobalt.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate correctly identifies the 7-year retention period and Project Nimbus as the executing project.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 68.93,
+        "total_latency_ms": 4119.35,
+        "total_tokens": 1278,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-08",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-08",
+        "question": "What canary rollout stages govern Tier-1 deployments using Project Orion, and who leads the team that owns Orion?",
+        "expected_answer": "POL-CHG-03 mandates 1% -> 10% -> 50% -> 100% canary stages (20 min bake each). Project Orion is owned by Team Atlas, led by Nadia Okafor.",
+        "answer": "Tier-1 service deployments gated by Project Orion must follow the canary rollout stages: `1% -> 10% -> 50% -> 100%` [PROJ-ORION | projects/proj_orion.md]. \n\nProject Orion (`ORI-3`) is maintained and owned by Team Atlas [POL-CHG-03 | policies/pol_change_management.md, TEAM-ATLAS | teams/team_atlas.md].",
+        "abstained": false,
+        "accuracy_score": 0.5,
+        "verdict": "partial",
+        "rationale": "The candidate answer correctly identifies the canary rollout stages and the owning team (Team Atlas), but fails to mention Nadia Okafor who leads the team.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 130.01,
+        "total_latency_ms": 6861.73,
+        "total_tokens": 1244,
+        "noise_chunks_in_context": 1,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 20.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-09",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-09",
+        "question": "Whose dual approval is required for a break-glass session affecting Project Lumen?",
+        "expected_answer": "The owning team lead Priya Ramanathan (Team Meridian) plus the on-call engineer holding PD-SENTINEL (Team Sentinel).",
+        "answer": "I cannot answer this based on the provided documents. The retrieved documents mention that break-glass activation requires dual approval from both the owning team lead (or affected team lead) and the on-call engineer holding `PD-SENTINEL` [POL-SEC-04 | policies/pol_access_control.md, TEAM-SENTINEL | teams/team_sentinel.md], but they do not specify which team lead owns Project Lumen or whose specific approval is required for that project.",
+        "abstained": true,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained unnecessarily, whereas the reference answer successfully identified Priya Ramanathan and the PD-SENTINEL on-call engineer using the available documents.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 78.59,
+        "total_latency_ms": 4259.46,
+        "total_tokens": 1271,
+        "noise_chunks_in_context": 3,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 60.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-10",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-10",
+        "question": "What consumer session timeout was exceeded in INC-2025-067, and which project's beta workers caused it?",
+        "expected_answer": "The 15-second consumer session timeout in PulseMesh v2.7 was exceeded by GC pauses in Project Prism beta workers.",
+        "answer": "In INC-2025-067, `PulseMesh v2.7`'s consumer session timeout of `15 seconds` was exceeded [INC-2025-067 | incidents/inc_2025_067_event_bus_backlog.md]. This was caused by stop-the-world garbage-collection pauses in early beta workers of Project Prism [INC-2025-067 | incidents/inc_2025_067_event_bus_backlog.md, PROJ-PRISM | projects/proj_prism.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the 15-second consumer session timeout in PulseMesh v2.7 and links it to Project Prism beta workers as requested.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 58.19,
+        "total_latency_ms": 6534.94,
+        "total_tokens": 1375,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-11",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-11",
+        "question": "Which project provides the automated failover RTO designed after INC-2025-014, and what is that RTO?",
+        "expected_answer": "Project Borealis (BOR-2), which achieves an 18-second regional failover RTO.",
+        "answer": "Project Borealis (`BOR-2`) provides the automated regional failover RTO designed after INC-2025-014 [INC-2025-014 | incidents/inc_2025_014_dns_flap.md, PROJ-BOREALIS | projects/proj_borealis.md]. The regional failover Recovery Time Objective (RTO) is 18 seconds [INC-2025-014 | incidents/inc_2025_014_dns_flap.md, PROJ-BOREALIS | projects/proj_borealis.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies Project Borealis and the 18-second regional failover RTO.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 58.23,
+        "total_latency_ms": 8321.2,
+        "total_tokens": 1390,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-12",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-12",
+        "question": "How much monthly storage cost savings does the project remediating INC-2026-031 deliver?",
+        "expected_answer": "INC-2026-031 is remediated by Project Nimbus, which delivers $64,000/month in storage savings.",
+        "answer": "I cannot answer this based on the provided documents. \n\nThe provided chunks mention various rehearsals for INC-2026-031 involving projects like Cobalt, Kestrel, Orion, Lumen, Prism, and VeloxCache [INC-2026-031-CLONE-132 | noise/incidents/inc_noise_132_clone.md, INC-2026-031-SHADOW-164 | noise/incidents/inc_noise_164_shadow.md, INC-2026-031-LEGACY-016 | noise/incidents/inc_noise_016_legacy.md], but they do not contain any information regarding the monthly storage cost savings delivered by the project remediating INC-2026-031. (The only project with a listed monthly storage cost savings metric is Project Nimbus, which is not associated with INC-2026-031 in the text) [PROJ-NIMBUS | projects/proj_nimbus.md].",
+        "abstained": true,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate incorrectly abstained, whereas the reference answer shows that INC-2026-031 is indeed remediated by Project Nimbus, which delivers $64,000/month in storage savings.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 83.28,
+        "total_latency_ms": 5378.12,
+        "total_tokens": 1653,
+        "noise_chunks_in_context": 4,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 80.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-13",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-13",
+        "question": "Which primary regional hub was impacted in INC-2025-014, and which Slack channel belongs to the team that operates that hub?",
+        "expected_answer": "eu-central-2 (Frankfurt POP), operated by Team Solstice (#solstice-edge).",
+        "answer": "The primary regional hub impacted in INC-2025-014 was `eu-central-2` (Frankfurt) [INC-2025-014 | incidents/inc_2025_014_dns_flap.md, TEAM-SOLSTICE | teams/team_solstice.md]. The team that operates this hub (Team Solstice) uses the Slack channel `#solstice-edge` [TEAM-SOLSTICE | teams/team_solstice.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the impacted hub (eu-central-2 / Frankfurt) and the correct Slack channel (#solstice-edge) for Team Solstice.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 72.54,
+        "total_latency_ms": 6539.88,
+        "total_tokens": 1377,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-14",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-14",
+        "question": "Which fallback model was hit recursively in INC-2026-019, and what is the primary office of the team that owns the router?",
+        "expected_answer": "hg-pro-32b in QRouter v1.9, owned by Team Quasar (Tokyo office).",
+        "answer": "I cannot answer this based on the provided documents. \n\nThe retrieved context mentions that the fallback model hit recursively was `hg-pro-32b` [INC-2026-019 | incidents/inc_2026_019_router_timeout.md] and that the router is owned by Team Quasar [ARCH-MODELROUTER | architecture/arch_model_router.md], but the provided documents do not contain information about the primary office of Team Quasar.",
+        "abstained": true,
+        "accuracy_score": 0.5,
+        "verdict": "partial",
+        "rationale": "The candidate correctly identified the fallback model and the owning team, but failed to provide the primary office of Team Quasar.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 171.19,
+        "total_latency_ms": 6915.0,
+        "total_tokens": 1500,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": []
+      },
+      {
+        "key": "rag_single_pass_noisy::MH-15",
+        "method": "rag_single_pass_noisy",
+        "q_id": "MH-15",
+        "question": "From which storage tier and retention window were the quarantined objects in INC-2026-031 rebuilt?",
+        "expected_answer": "From warm S3-IA storage, which retains data for 180 days under POL-DAT-02.",
+        "answer": "I cannot answer this based on the provided documents. The retrieved context mentions that incident INC-2026-031 resulted in 3,410 quarantined objects [INC-2026-031 | incidents/inc_2026_031_archive_checksum.md], but it does not state which storage tier or retention window these objects were rebuilt from.",
+        "abstained": true,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate incorrectly abstained from answering a question that is answerable based on the provided documents.",
+        "exec_calls": 1,
+        "round_trips": 1,
+        "retrieval_latency_ms": 184.43,
+        "total_latency_ms": 8380.52,
+        "total_tokens": 1464,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": []
+      }
+    ],
+    "rag_iterative_noisy": [
+      {
+        "key": "rag_iterative_noisy::MH-01",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-01",
+        "question": "Who is the lead and primary office of the team that owns the project remediating INC-2025-041?",
+        "expected_answer": "INC-2025-041 is remediated by Project Vega, owned by Team Solstice, led by Mateo Delgado in Madrid.",
+        "answer": "I cannot answer this based on the provided documents. \n\nThe retrieved chunks mention that incident `INC-2025-041` impacted Project Lumen (`LUM-2`) and was handled by primary responder team Team Solstice [INC-2025-041 | incidents/inc_2025_041_cache_stampede.md], but the provided context does not state the team lead or primary/satellite office for Team Solstice.",
+        "abstained": true,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained unnecessarily instead of retrieving the correct details from the documents.",
+        "exec_calls": 4,
+        "round_trips": 3,
+        "retrieval_latency_ms": 129.36,
+        "total_latency_ms": 25459.05,
+        "total_tokens": 8369,
+        "noise_chunks_in_context": 12,
+        "total_chunks_in_context": 14,
+        "noise_ratio_pct": 85.7,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for INC-2025-041 to find the project and team remediating it.",
+            "search_query": "INC-2025-041",
+            "retrieval_latency_ms": 54.59,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2025-041",
+              "INC-2025-041-MIRROR-172",
+              "TEAM-SENTINEL",
+              "INC-2025-041-DRYRUN-096",
+              "INC-2025-053-CLONE-044"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Search for Project Lumen to find the project remediating INC-2025-041 and its owning team.",
+            "search_query": "Project Lumen proj_lumen",
+            "retrieval_latency_ms": 36.22,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "PROJ-LUMEN-CLONE-109",
+              "PROJ-LUMEN-REHEARSAL-105",
+              "PROJ-LUMEN-DRYRUN-021",
+              "PROJ-LUMEN-CLONE-133",
+              "PROJ-LUMEN-LEGACY-181"
+            ]
+          },
+          {
+            "stage": "answer_seeking",
+            "stage_label": "Stage 3: Answer Seeking Search",
+            "reasoning": "We need to find the active production documentation for Project Lumen to identify its owning team, lead, and primary office.",
+            "search_query": "Project Lumen production team lead office",
+            "retrieval_latency_ms": 38.55,
+            "new_chunks_added": 4,
+            "doc_ids_returned": [
+              "PROJ-LUMEN-CLONE-109",
+              "PROJ-LUMEN-REHEARSAL-105",
+              "PROJ-LUMEN-DRYRUN-021",
+              "PROJ-LUMEN-CLONE-133",
+              "PROJ-LUMEN-REHEARSAL-105"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-02",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-02",
+        "question": "What is the PagerDuty escalation key of the team that owns the service impacted by INC-2025-041?",
+        "expected_answer": "INC-2025-041 impacted Project Lumen, which is owned by Team Meridian (PagerDuty key PD-MERIDIAN).",
+        "answer": "The PagerDuty escalation key of the team that owns the service impacted by INC-2025-041 is `PD-SOLSTICE` (Team Solstice) [TEAM-SOLSTICE | teams/team_solstice.md].",
+        "abstained": false,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate provided the wrong PagerDuty escalation key and team name compared to the reference answer.",
+        "exec_calls": 3,
+        "round_trips": 2,
+        "retrieval_latency_ms": 104.86,
+        "total_latency_ms": 12571.45,
+        "total_tokens": 5068,
+        "noise_chunks_in_context": 5,
+        "total_chunks_in_context": 10,
+        "noise_ratio_pct": 50.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for INC-2025-041 to find the service impacted and the team that owns it.",
+            "search_query": "INC-2025-041",
+            "retrieval_latency_ms": 49.46,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2025-041",
+              "INC-2025-041-MIRROR-172",
+              "TEAM-SENTINEL",
+              "INC-2025-041-DRYRUN-096",
+              "INC-2025-053-CLONE-044"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "We need the PagerDuty escalation key for Team Solstice, which is the primary responder team for INC-2025-041.",
+            "search_query": "Team Solstice team_solstice.md",
+            "retrieval_latency_ms": 55.4,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "TEAM-SOLSTICE",
+              "TEAM-SOLSTICE",
+              "TEAM-SOLSTICE",
+              "INC-2026-008-DRYRUN-100",
+              "INC-2025-041-STAGING-060"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-03",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-03",
+        "question": "What is the annual budget of the project that remediated INC-2026-008, and which Slack channel does its owning team use?",
+        "expected_answer": "Project Hyperion ($1.4M annual budget), owned by Team Atlas (Slack channel #atlas-core).",
+        "answer": "I cannot answer this based on the provided documents. \n\nWhile the documents state that INC-2026-008 is an incident titled \"False Memory Pressure Evictions\" handled by Team Atlas [INC-2026-008 | incidents/inc_2026_008_scheduler_eviction.md], the retrieved chunks do not contain the annual budget of the project that remediated INC-2026-008 or the Slack channel used by its owning team.",
+        "abstained": true,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained unnecessarily while the reference information was available in the knowledge base.",
+        "exec_calls": 4,
+        "round_trips": 3,
+        "retrieval_latency_ms": 337.58,
+        "total_latency_ms": 21357.84,
+        "total_tokens": 8433,
+        "noise_chunks_in_context": 8,
+        "total_chunks_in_context": 12,
+        "noise_ratio_pct": 66.7,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for INC-2026-008 to find the project and team that remediated the incident.",
+            "search_query": "INC-2026-008 remediation project team",
+            "retrieval_latency_ms": 238.93,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2026-008-STAGING-024",
+              "INC-2026-008-DRYRUN-100",
+              "INC-2026-008-CLONE-200",
+              "INC-2025-041-STAGING-060",
+              "INC-2026-008-REHEARSAL-076"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Need to find the official production incident document for INC-2026-008 to identify the actual remediating project and its budget.",
+            "search_query": "INC-2026-008",
+            "retrieval_latency_ms": 43.06,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "PROJ-LUMEN",
+              "INC-2026-008",
+              "TEAM-SENTINEL",
+              "INC-2026-008-REHEARSAL-076",
+              "INC-2025-041"
+            ]
+          },
+          {
+            "stage": "answer_seeking",
+            "stage_label": "Stage 3: Answer Seeking Search",
+            "reasoning": "We need the official production incident document for INC-2026-008 to find the remediating project and its budget/team, as current noise documents are drafts/rehearsals.",
+            "search_query": "INC-2026-008 remediation project",
+            "retrieval_latency_ms": 55.59,
+            "new_chunks_added": 2,
+            "doc_ids_returned": [
+              "INC-2026-008-STAGING-024",
+              "INC-2026-008-CLONE-200",
+              "INC-2026-008-LEGACY-068",
+              "INC-2026-019-CLONE-156",
+              "INC-2026-008-REHEARSAL-076"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-04",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-04",
+        "question": "Which office houses the hardware root module used by the token broker that signs Project Cobalt's audit ledger batches?",
+        "expected_answer": "Project Cobalt uses VaultToken-v4 (Identity Vault & Token Broker), whose hardware root HSM-Alpha is located in Zurich (Zurich Vault Cage B).",
+        "answer": "The hardware root module (`HSM-Alpha`) used by the token broker signing Project Cobalt's audit ledger batches is housed in Zurich Vault Cage B [ARCH-VAULT | architecture/arch_identity_vault.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate correctly identifies the hardware root module and the specific office location (Zurich Vault Cage B).",
+        "exec_calls": 3,
+        "round_trips": 2,
+        "retrieval_latency_ms": 94.26,
+        "total_latency_ms": 17258.37,
+        "total_tokens": 4109,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 9,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for Project Cobalt to find related components like the token broker and audit ledger batches.",
+            "search_query": "Project Cobalt audit ledger batches token broker",
+            "retrieval_latency_ms": 49.98,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "PROJ-COBALT",
+              "ARCH-VAULT",
+              "PROJ-COBALT",
+              "INC-2025-029",
+              "PROJ-COBALT"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Need to find the hardware root module used by the Identity Vault & Token Broker (VaultToken-v4) and which office houses it.",
+            "search_query": "Identity Vault hardware root module VaultToken-v4 office",
+            "retrieval_latency_ms": 44.28,
+            "new_chunks_added": 4,
+            "doc_ids_returned": [
+              "ARCH-VAULT",
+              "ARCH-VAULT",
+              "ARCH-VAULT",
+              "PROJ-KESTREL",
+              "INC-2025-053"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-05",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-05",
+        "question": "What is the ack SLA and draft postmortem deadline for incidents of the same severity as INC-2025-014?",
+        "expected_answer": "INC-2025-014 is a SEV1 incident; SEV1 requires a 5-minute ack SLA (POL-INC-01) and a postmortem draft within 48 hours of resolution (POL-PMR-07).",
+        "answer": "Based on the provided documents, incident `INC-2025-014` is classified with a severity of **SEV1** [INC-2025-014 | incidents/inc_2025_014_dns_flap.md]. \n\nFor SEV1 incidents, the requirements are:\n- **Acknowledgement SLA:** `5 minutes` [POL-INC-01 | policies/pol_incident_severity.md]\n- **Initial Postmortem Draft Deadline:** Within `48 hours` of resolution [POL-PMR-07 | policies/pol_postmortem_standards.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the severity of INC-2025-014 and accurately states both the ack SLA (5 minutes) and the draft postmortem deadline (48 hours).",
+        "exec_calls": 4,
+        "round_trips": 3,
+        "retrieval_latency_ms": 156.81,
+        "total_latency_ms": 20646.15,
+        "total_tokens": 8039,
+        "noise_chunks_in_context": 3,
+        "total_chunks_in_context": 13,
+        "noise_ratio_pct": 23.1,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for INC-2025-014 to determine its severity level.",
+            "search_query": "INC-2025-014",
+            "retrieval_latency_ms": 53.34,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2025-014",
+              "TEAM-SENTINEL",
+              "INC-2025-014-REHEARSAL-012",
+              "INC-2025-041",
+              "INC-2025-014-DRYRUN-052"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Need to retrieve the incident severity policy POL-INC-01 to find the ack SLA and draft postmortem deadline for SEV1 incidents.",
+            "search_query": "POL-INC-01 incident severity policy",
+            "retrieval_latency_ms": 56.89,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "POL-INC-01",
+              "POL-INC-01",
+              "POL-INC-01",
+              "POL-INC-01",
+              "POL-PMR-07"
+            ]
+          },
+          {
+            "stage": "answer_seeking",
+            "stage_label": "Stage 3: Answer Seeking Search",
+            "reasoning": "Need to find the draft postmortem deadline for SEV1 incidents from POL-PMR-07.",
+            "search_query": "draft postmortem deadline SEV1 POL-PMR-07",
+            "retrieval_latency_ms": 46.58,
+            "new_chunks_added": 3,
+            "doc_ids_returned": [
+              "POL-PMR-07",
+              "POL-PMR-07",
+              "POL-PMR-07",
+              "POL-INC-01",
+              "POL-MIRROR-075"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-06",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-06",
+        "question": "Which GPU cluster serves the primary model tier called by Project Prism?",
+        "expected_answer": "Project Prism calls QRouter v1.9, whose primary tier hg-mini-4b runs on GPU cluster qgpu-apac-01 (owned by Team Quasar).",
+        "answer": "The GPU cluster serving the primary model tier (`hg-mini-4b`) called by Project Prism is `qgpu-apac-01` [ARCH-MODELROUTER | architecture/arch_model_router.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the GPU cluster 'qgpu-apac-01' serving the primary model tier for Project Prism.",
+        "exec_calls": 2,
+        "round_trips": 1,
+        "retrieval_latency_ms": 56.85,
+        "total_latency_ms": 9278.33,
+        "total_tokens": 2032,
+        "noise_chunks_in_context": 1,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 20.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Searching for Project Prism to find the primary model tier and its GPU cluster.",
+            "search_query": "Project Prism model tier GPU cluster",
+            "retrieval_latency_ms": 56.85,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "ARCH-MODELROUTER",
+              "PROJ-PRISM",
+              "TEAM-MERIDIAN",
+              "ARCH-SCHEDULER",
+              "PROJ-PRISM-SHADOW-213"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-07",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-07",
+        "question": "How long are Project Cobalt's audit logs retained in cold storage, and which project executes that migration?",
+        "expected_answer": "7 years in Glacier-Deep cold storage under POL-DAT-02, executed by Project Nimbus.",
+        "answer": "Project Cobalt's audit logs are retained in cold storage for `7 years` [PROJ-COBALT | projects/proj_cobalt.md], and that migration is executed by **Project Nimbus** [PROJ-COBALT | projects/proj_cobalt.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies both the retention duration (7 years) and the project responsible for the migration (Project Nimbus).",
+        "exec_calls": 2,
+        "round_trips": 1,
+        "retrieval_latency_ms": 52.27,
+        "total_latency_ms": 11312.13,
+        "total_tokens": 2094,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for Project Cobalt to find audit log retention and migration project details.",
+            "search_query": "Project Cobalt audit logs cold storage migration",
+            "retrieval_latency_ms": 52.27,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "PROJ-COBALT",
+              "PROJ-NIMBUS",
+              "PROJ-COBALT",
+              "ARCH-STORAGE",
+              "POL-DAT-02"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-08",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-08",
+        "question": "What canary rollout stages govern Tier-1 deployments using Project Orion, and who leads the team that owns Orion?",
+        "expected_answer": "POL-CHG-03 mandates 1% -> 10% -> 50% -> 100% canary stages (20 min bake each). Project Orion is owned by Team Atlas, led by Nadia Okafor.",
+        "answer": "Tier-1 deployments using Project Orion are governed by the canary rollout stages `1% -> 10% -> 50% -> 100%` [PROJ-ORION | projects/proj_orion.md, POL-CHG-03 | policies/pol_change_management.md]. Project Orion is maintained by Team Atlas [POL-CHG-03 | policies/pol_change_management.md], which is led by Nadia Okafor [TEAM-ATLAS | teams/team_atlas.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer accurately provides both the rollout stages and the leader of the team owning Project Orion.",
+        "exec_calls": 3,
+        "round_trips": 2,
+        "retrieval_latency_ms": 110.28,
+        "total_latency_ms": 14335.57,
+        "total_tokens": 4475,
+        "noise_chunks_in_context": 3,
+        "total_chunks_in_context": 10,
+        "noise_ratio_pct": 30.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for Project Orion to find its rollout stages, team ownership, and leadership details.",
+            "search_query": "Project Orion Tier-1 deployments canary rollout stages team lead",
+            "retrieval_latency_ms": 60.1,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "PROJ-ORION",
+              "POL-CHG-03",
+              "POL-CHG-03",
+              "TEAM-SOLSTICE",
+              "PROJ-ORION-CLONE-149"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Need to find the lead of Team Atlas which owns Project Orion.",
+            "search_query": "Team Atlas lead manager",
+            "retrieval_latency_ms": 50.18,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "TEAM-ATLAS",
+              "TEAM-ATLAS",
+              "TEAM-ATLAS",
+              "PROJ-LUMEN-REHEARSAL-105",
+              "PROJ-COBALT-MIRROR-209"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-09",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-09",
+        "question": "Whose dual approval is required for a break-glass session affecting Project Lumen?",
+        "expected_answer": "The owning team lead Priya Ramanathan (Team Meridian) plus the on-call engineer holding PD-SENTINEL (Team Sentinel).",
+        "answer": "I cannot answer this based on the provided documents. \n\nThe retrieved documents only contain notices about archived, deprecated, sandbox, or superseded proposals for Project Lumen (such as Proposal #109, #21, #181, #133, #105, and #61) [PROJ-LUMEN-CLONE-109 | noise/projects/proj_noise_109_lumen.md, PROJ-LUMEN-DRYRUN-021 | noise/projects/proj_noise_021_lumen.md, PROJ-LUMEN-LEGACY-181 | noise/projects/proj_noise_181_lumen.md, PROJ-LUMEN-CLONE-133 | noise/projects/proj_noise_133_lumen.md, PROJ-LUMEN-REHEARSAL-105 | noise/projects/proj_noise_105_lumen.md, PROJ-LUMEN-OLD-NOTES-061 | noise/projects/proj_noise_061_lumen.md]. They do not contain any information regarding break-glass sessions or whose dual approval is required for them.",
+        "abstained": true,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate incorrectly abstained from answering an answerable question.",
+        "exec_calls": 4,
+        "round_trips": 3,
+        "retrieval_latency_ms": 223.76,
+        "total_latency_ms": 15349.38,
+        "total_tokens": 4855,
+        "noise_chunks_in_context": 6,
+        "total_chunks_in_context": 6,
+        "noise_ratio_pct": 100.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for Project Lumen to identify the associated break-glass policy and approval requirements.",
+            "search_query": "Project Lumen break-glass dual approval",
+            "retrieval_latency_ms": 53.97,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "PROJ-LUMEN-CLONE-109",
+              "PROJ-LUMEN-DRYRUN-021",
+              "PROJ-LUMEN-LEGACY-181",
+              "PROJ-LUMEN-CLONE-133",
+              "PROJ-LUMEN-REHEARSAL-105"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Previous searches returned only noise/archived documents for Project Lumen; need to find the active production documentation for Project Lumen.",
+            "search_query": "Project Lumen production documentation break-glass dual approval",
+            "retrieval_latency_ms": 123.64,
+            "new_chunks_added": 1,
+            "doc_ids_returned": [
+              "PROJ-LUMEN-CLONE-109",
+              "PROJ-LUMEN-REHEARSAL-105",
+              "PROJ-LUMEN-DRYRUN-021",
+              "PROJ-LUMEN-OLD-NOTES-061",
+              "PROJ-LUMEN-LEGACY-181"
+            ]
+          },
+          {
+            "stage": "answer_seeking",
+            "stage_label": "Stage 3: Answer Seeking Search",
+            "reasoning": "Previous searches only returned noise/archived documents for Project Lumen; need to find the active production document for Project Lumen.",
+            "search_query": "Project Lumen production documentation break-glass approval",
+            "retrieval_latency_ms": 46.15,
+            "new_chunks_added": 0,
+            "doc_ids_returned": [
+              "PROJ-LUMEN-CLONE-109",
+              "PROJ-LUMEN-REHEARSAL-105",
+              "PROJ-LUMEN-DRYRUN-021",
+              "PROJ-LUMEN-LEGACY-181",
+              "PROJ-LUMEN-OLD-NOTES-061"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-10",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-10",
+        "question": "What consumer session timeout was exceeded in INC-2025-067, and which project's beta workers caused it?",
+        "expected_answer": "The 15-second consumer session timeout in PulseMesh v2.7 was exceeded by GC pauses in Project Prism beta workers.",
+        "answer": "In INC-2025-067, the exceeded consumer session timeout was `15 seconds` (under PulseMesh v2.7), caused by beta workers from Project Prism [INC-2025-067 | incidents/inc_2025_067_event_bus_backlog.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the 15-second consumer session timeout and Project Prism as the source of the beta workers.",
+        "exec_calls": 2,
+        "round_trips": 1,
+        "retrieval_latency_ms": 269.24,
+        "total_latency_ms": 8175.27,
+        "total_tokens": 2060,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Stage 1: Grounding search for INC-2025-067 to identify the consumer session timeout and project's beta workers.",
+            "search_query": "INC-2025-067 consumer session timeout beta workers",
+            "retrieval_latency_ms": 269.24,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2025-067",
+              "ARCH-EVENTBUS",
+              "INC-2025-067",
+              "PROJ-PRISM",
+              "ARCH-EVENTBUS"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-11",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-11",
+        "question": "Which project provides the automated failover RTO designed after INC-2025-014, and what is that RTO?",
+        "expected_answer": "Project Borealis (BOR-2), which achieves an 18-second regional failover RTO.",
+        "answer": "Project Borealis (`PROJ-BOREALIS`) provides the automated failover RTO designed after INC-2025-014, which is 18 seconds [PROJ-BOREALIS | projects/proj_borealis.md, INC-2025-014 | incidents/inc_2025_014_dns_flap.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies Project Borealis and the 18-second RTO.",
+        "exec_calls": 2,
+        "round_trips": 1,
+        "retrieval_latency_ms": 59.23,
+        "total_latency_ms": 9848.22,
+        "total_tokens": 2016,
+        "noise_chunks_in_context": 0,
+        "total_chunks_in_context": 5,
+        "noise_ratio_pct": 0.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for INC-2025-014 to find the incident details and the resulting automated failover project and RTO.",
+            "search_query": "INC-2025-014 automated failover RTO",
+            "retrieval_latency_ms": 59.23,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2025-014",
+              "PROJ-BOREALIS",
+              "PROJ-BOREALIS",
+              "PROJ-BOREALIS",
+              "TEAM-QUASAR"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-12",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-12",
+        "question": "How much monthly storage cost savings does the project remediating INC-2026-031 deliver?",
+        "expected_answer": "INC-2026-031 is remediated by Project Nimbus, which delivers $64,000/month in storage savings.",
+        "answer": "Project Nimbus (PROJ-NIMBUS), which is involved in the root cause of INC-2026-031 [INC-2026-031 | incidents/inc_2026_031_archive_checksum.md], delivers monthly storage cost savings of $64,000/month [PROJ-NIMBUS | projects/proj_nimbus.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies the project (Project Nimbus) and the exact monthly storage cost savings ($64,000/month) associated with INC-2026-031.",
+        "exec_calls": 4,
+        "round_trips": 3,
+        "retrieval_latency_ms": 366.51,
+        "total_latency_ms": 19223.98,
+        "total_tokens": 8462,
+        "noise_chunks_in_context": 7,
+        "total_chunks_in_context": 13,
+        "noise_ratio_pct": 53.8,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for INC-2026-031 to identify the remediation project and associated storage cost savings.",
+            "search_query": "INC-2026-031",
+            "retrieval_latency_ms": 257.12,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "TEAM-SENTINEL",
+              "INC-2026-031",
+              "INC-2025-041",
+              "INC-2026-031-REHEARSAL-152",
+              "PROJ-LUMEN"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Find the project associated with remediating INC-2026-031 by searching for the incident document details or Team Meridian projects.",
+            "search_query": "INC-2026-031 remediation project",
+            "retrieval_latency_ms": 64.51,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2026-031-LEGACY-016",
+              "INC-2026-031-CLONE-132",
+              "INC-2026-031-REHEARSAL-152",
+              "INC-2025-041-STAGING-060",
+              "INC-2026-031-SHADOW-164"
+            ]
+          },
+          {
+            "stage": "answer_seeking",
+            "stage_label": "Stage 3: Answer Seeking Search",
+            "reasoning": "Need to find the official remediation project for incident INC-2026-031.",
+            "search_query": "INC-2026-031 remediation project storage cost savings",
+            "retrieval_latency_ms": 44.88,
+            "new_chunks_added": 3,
+            "doc_ids_returned": [
+              "PROJ-NIMBUS",
+              "INC-2026-031-LEGACY-016",
+              "INC-2026-031-CLONE-132",
+              "INC-2025-041-SHADOW-168",
+              "INC-2026-031"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-13",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-13",
+        "question": "Which primary regional hub was impacted in INC-2025-014, and which Slack channel belongs to the team that operates that hub?",
+        "expected_answer": "eu-central-2 (Frankfurt POP), operated by Team Solstice (#solstice-edge).",
+        "answer": "In INC-2025-014, the impacted primary regional hub was `eu-central-2` [INC-2025-014 | incidents/inc_2025_014_dns_flap.md], and the Slack channel for the operating team (Team Solstice) is `#solstice-edge` [TEAM-SOLSTICE | teams/team_solstice.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate answer correctly identifies both the impacted regional hub (eu-central-2) and the corresponding Slack channel (#solstice-edge) for Team Solstice.",
+        "exec_calls": 3,
+        "round_trips": 2,
+        "retrieval_latency_ms": 100.55,
+        "total_latency_ms": 11986.86,
+        "total_tokens": 4987,
+        "noise_chunks_in_context": 4,
+        "total_chunks_in_context": 10,
+        "noise_ratio_pct": 40.0,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for incident INC-2025-014 to identify the impacted primary regional hub and the responsible team.",
+            "search_query": "INC-2025-014",
+            "retrieval_latency_ms": 59.68,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2025-014",
+              "TEAM-SENTINEL",
+              "INC-2025-014-REHEARSAL-012",
+              "INC-2025-041",
+              "INC-2025-014-DRYRUN-052"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Find Team Solstice wiki document to get their Slack channel.",
+            "search_query": "Team Solstice",
+            "retrieval_latency_ms": 40.87,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "TEAM-SOLSTICE",
+              "TEAM-SOLSTICE",
+              "TEAM-SOLSTICE",
+              "PROJ-KESTREL-LEGACY-205",
+              "PROJ-LUMEN-LEGACY-181"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-14",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-14",
+        "question": "Which fallback model was hit recursively in INC-2026-019, and what is the primary office of the team that owns the router?",
+        "expected_answer": "hg-pro-32b in QRouter v1.9, owned by Team Quasar (Tokyo office).",
+        "answer": "In incident INC-2026-019, the fallback model tier `hg-pro-32b` was hit recursively [INC-2026-019 | incidents/inc_2026_019_router_timeout.md]. \n\nThe inference router (QRouter v1.9) is owned by Team Quasar [ARCH-MODELROUTER | architecture/arch_model_router.md], whose primary office is in Tokyo [TEAM-QUASAR | teams/team_quasar.md].",
+        "abstained": false,
+        "accuracy_score": 1.0,
+        "verdict": "correct",
+        "rationale": "The candidate correctly identifies the fallback model (hg-pro-32b), the router (QRouter v1.9), the owning team (Team Quasar), and their primary office (Tokyo).",
+        "exec_calls": 4,
+        "round_trips": 3,
+        "retrieval_latency_ms": 164.69,
+        "total_latency_ms": 17742.19,
+        "total_tokens": 8505,
+        "noise_chunks_in_context": 6,
+        "total_chunks_in_context": 14,
+        "noise_ratio_pct": 42.9,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for incident INC-2026-019 to find the fallback model and router team details.",
+            "search_query": "INC-2026-019",
+            "retrieval_latency_ms": 60.88,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "INC-2026-019-SHADOW-180",
+              "TEAM-SENTINEL",
+              "INC-2026-019",
+              "INC-2025-041",
+              "INC-2026-019-CLONE-156"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Need to examine the actual INC-2026-019 production incident document to find which fallback model was hit recursively and which team owns the router.",
+            "search_query": "INC-2026-019 fallback model router",
+            "retrieval_latency_ms": 57.97,
+            "new_chunks_added": 4,
+            "doc_ids_returned": [
+              "INC-2026-019",
+              "ARCH-MODELROUTER",
+              "INC-2026-019",
+              "INC-2026-019",
+              "ARCH-MODELROUTER"
+            ]
+          },
+          {
+            "stage": "answer_seeking",
+            "stage_label": "Stage 3: Answer Seeking Search",
+            "reasoning": "Need to find the primary office of Team Quasar, the team that owns the inference router.",
+            "search_query": "Team Quasar office location",
+            "retrieval_latency_ms": 45.84,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "TEAM-QUASAR",
+              "PROJ-ORION-REHEARSAL-017",
+              "PROJ-BOREALIS-STAGING-001",
+              "PROJ-BOREALIS-STAGING-073",
+              "PROJ-NIMBUS-SHADOW-101"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "rag_iterative_noisy::MH-15",
+        "method": "rag_iterative_noisy",
+        "q_id": "MH-15",
+        "question": "From which storage tier and retention window were the quarantined objects in INC-2026-031 rebuilt?",
+        "expected_answer": "From warm S3-IA storage, which retains data for 180 days under POL-DAT-02.",
+        "answer": "I cannot answer this based on the provided documents. The retrieved context mentions that incident `INC-2026-031` resulted in `3,410 objects` being quarantined [INC-2026-031 | incidents/inc_2026_031_archive_checksum.md] and describes the storage tiers (such as Cold/Glacier-Deep with a 7-year retention window) [ARCH-STORAGE | architecture/arch_storage_tiering.md], but it does not state which storage tier or retention window the quarantined objects were *rebuilt* from.",
+        "abstained": true,
+        "accuracy_score": 0.0,
+        "verdict": "incorrect",
+        "rationale": "The candidate abstained from answering even though the information was present in the documents, whereas the reference answer successfully extracted the storage tier and retention window.",
+        "exec_calls": 4,
+        "round_trips": 3,
+        "retrieval_latency_ms": 165.29,
+        "total_latency_ms": 16761.61,
+        "total_tokens": 6704,
+        "noise_chunks_in_context": 4,
+        "total_chunks_in_context": 9,
+        "noise_ratio_pct": 44.4,
+        "search_trace": [
+          {
+            "stage": "grounding",
+            "stage_label": "Stage 1: Grounding Search",
+            "reasoning": "Search for incident INC-2026-031 to find storage tier and retention window details.",
+            "search_query": "INC-2026-031 quarantined objects storage tier retention window",
+            "retrieval_latency_ms": 57.98,
+            "new_chunks_added": 5,
+            "doc_ids_returned": [
+              "ARCH-STORAGE",
+              "ARCH-STORAGE",
+              "PROJ-NIMBUS",
+              "INC-2026-031",
+              "INC-2026-031"
+            ]
+          },
+          {
+            "stage": "entity_id",
+            "stage_label": "Stage 2: Entity ID Search",
+            "reasoning": "Need to find the specific remediation or recovery details in INC-2026-031 to identify the storage tier and retention window from which the quarantined objects were rebuilt.",
+            "search_query": "INC-2026-031 remediation rebuilt storage tier retention",
+            "retrieval_latency_ms": 51.69,
+            "new_chunks_added": 2,
+            "doc_ids_returned": [
+              "ARCH-STORAGE",
+              "ARCH-STORAGE",
+              "INC-2026-031",
+              "INC-2026-031-LEGACY-016",
+              "INC-2026-031-CLONE-132"
+            ]
+          },
+          {
+            "stage": "answer_seeking",
+            "stage_label": "Stage 3: Answer Seeking Search",
+            "reasoning": "Need to check the incident remediation details in INC-2026-031 to find the storage tier and retention window from which the quarantined objects were rebuilt.",
+            "search_query": "INC-2026-031 remediation rebuilt storage tier",
+            "retrieval_latency_ms": 55.62,
+            "new_chunks_added": 2,
+            "doc_ids_returned": [
+              "INC-2026-031-LEGACY-016",
+              "INC-2026-031",
+              "INC-2026-031-CLONE-132",
+              "INC-2026-031-STAGING-128",
+              "INC-2026-031-LEGACY-104"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

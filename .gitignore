@@ -47,9 +47,10 @@ data/checkpoints/
 evaluation/checkpoints/
 memo_pipeline/checkpoints/
 
-# Generated synthetic training reflections (large; regenerate via script)
+# Generated synthetic training reflections & noise docs (regenerate via scripts/)
 data/reflections_qa.jsonl
 data/reflections_checkpoint.jsonl
+data/noise_docs/
 
 # OS & editor files
 .DS_Store

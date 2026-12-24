@@ -152,12 +152,24 @@ def _render_sidebar() -> dict[str, Any]:
         st.markdown("### Live Arena Controls")
         rag_collection = st.radio(
             "RAG Index Snapshot",
-            options=["baseline", "updated"],
+            options=["baseline", "updated", "noisy"],
             index=0,
-            help="`updated` overlays the 10 modified freshness docs (0 LLM retraining).",
+            help="`updated` = freshness docs; `noisy` = 38 real + 220 adversarial distractor docs.",
+        )
+        rag_strategy = st.radio(
+            "RAG Strategy",
+            options=["single_pass", "iterative"],
+            index=0,
+            help="`iterative` gives RAG the same 3-stage loop budget as MeMo!",
         )
         rag_top_k = st.slider("RAG `top_k` chunks", min_value=3, max_value=10, value=5)
         memo_stages = st.slider("MeMo max interview stages", min_value=1, max_value=3, value=3)
+        memo_strategy = st.radio(
+            "MeMo Strategy",
+            options=["standard", "consensus"],
+            index=1,
+            help="`consensus` asks 3 paraphrased probes per stage (`63.3%` MH on 3B without retraining!).",
+        )
 
         exec_model = os.getenv("PRIMARY_MODEL", "gemini-4-hydrogen")
         ollama_host = os.getenv("OLLAMA_HOST", "http://localhost:11434")
@@ -176,8 +188,10 @@ def _render_sidebar() -> dict[str, Any]:
 
     return {
         "rag_collection": rag_collection,
+        "rag_strategy": rag_strategy,
         "rag_top_k": rag_top_k,
         "memo_stages": memo_stages,
+        "memo_strategy": memo_strategy,
         "ollama_host": ollama_host,
         "memo_model": memo_model,
     }
@@ -216,17 +230,30 @@ def _render_live_arena(cfg: dict[str, Any]) -> None:
 
         left_status, right_status = st.columns(2)
         with left_status:
-            with st.spinner(f"Running Hybrid RAG (`{cfg['rag_collection']}`, top_k={cfg['rag_top_k']})..."):
+            with st.spinner(f"Running Hybrid RAG (`{cfg['rag_collection']}`, `{cfg['rag_strategy']}`, top_k={cfg['rag_top_k']})..."):
                 try:
-                    rag_pipe = get_rag_pipeline(cfg["rag_collection"])
-                    rag_res = rag_pipe.query(question.strip(), top_k=cfg["rag_top_k"])
+                    if cfg["rag_strategy"] == "iterative":
+                        from rag_pipeline.query_rag_iterative import IterativeRAGPipeline
+
+                        iter_pipe = IterativeRAGPipeline(
+                            collection=cfg["rag_collection"],
+                            base_rag=get_rag_pipeline(cfg["rag_collection"]),
+                        )
+                        rag_res = iter_pipe.query(question.strip(), top_k=cfg["rag_top_k"], max_stages=cfg["memo_stages"])
+                    else:
+                        rag_pipe = get_rag_pipeline(cfg["rag_collection"])
+                        rag_res = rag_pipe.query(question.strip(), top_k=cfg["rag_top_k"])
                 except Exception as exc:  # noqa: BLE001
                     rag_err = str(exc)
         with right_status:
-            with st.spinner(f"Running MeMo 3-stage loop (Ollama `{cfg['memo_model']}`)..."):
+            with st.spinner(f"Running MeMo `{cfg['memo_strategy']}` (Ollama `{cfg['memo_model']}`)..."):
                 try:
                     memo_pipe = get_memo_pipeline(cfg["ollama_host"], cfg["memo_model"])
-                    memo_res = memo_pipe.query(question.strip(), max_stages=cfg["memo_stages"])
+                    memo_res = memo_pipe.query(
+                        question.strip(),
+                        max_stages=cfg["memo_stages"],
+                        strategy=cfg["memo_strategy"],
+                    )
                 except Exception as exc:  # noqa: BLE001
                     memo_err = str(exc)
 

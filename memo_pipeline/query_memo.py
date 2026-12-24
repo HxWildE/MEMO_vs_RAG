@@ -79,6 +79,22 @@ Return ONLY valid JSON with these keys (no markdown fences):
 If abstaining, start `final_answer` with:
 `I cannot answer this based on the memory model.`"""
 
+EXEC_CONSENSUS_SYSTEM = """You are the Executive LLM for HeliosGrid Systems answering a user question ONLY by interviewing a small local Memory Model (`memo-model-3b`).
+
+You have NO database, NO web search, and NO document access. NEVER answer from your own pretraining knowledge.
+
+STRATEGY — MULTI-PARAPHRASE CONSENSUS:
+On each step, provide 3 slightly different phrasings of the same atomic single-hop question (direct wording, full-context wording, and entity-first wording). We will ask all 3 to the Memory Model at slightly varied temperature so you can spot majority consensus and reject one-off ID hallucinations!
+
+Return ONLY valid JSON (no markdown fences):
+- When you need another consensus lookup:
+  {"action": "ask", "reasoning": "brief 1-sentence reason", "paraphrases": ["phrasing 1", "phrasing 2", "phrasing 3"]}
+- When you already have enough verified facts (or confirmed UNKNOWN):
+  {"action": "answer", "reasoning": "brief 1-sentence reason", "final_answer": "concise final answer"}
+
+If abstaining, start `final_answer` with:
+`I cannot answer this based on the memory model.`"""
+
 EXEC_SYNTH_SYSTEM = """You are the Executive LLM for HeliosGrid Systems. Synthesize the final answer to the user's question strictly and ONLY from the Executive <-> Memory Model interview transcript provided.
 
 Rules:
@@ -240,10 +256,10 @@ class OllamaMemoryClient:
         self.model = model
         self.timeout_seconds = timeout_seconds
 
-    def ask(self, question: str) -> tuple[str, float, int, int]:
+    def ask(self, question: str, temperature: Optional[float] = None) -> tuple[str, float, int, int]:
         """Ask `memo-model` a single plain-text question using the exact training prompt."""
         t0 = time.perf_counter()
-        payload = {
+        payload: dict[str, Any] = {
             "model": self.model,
             "messages": [
                 {"role": "system", "content": MEMORY_MODEL_SYSTEM_PROMPT},
@@ -251,6 +267,8 @@ class OllamaMemoryClient:
             ],
             "stream": False,
         }
+        if temperature is not None:
+            payload["options"] = {"temperature": temperature}
         with httpx.Client(timeout=self.timeout_seconds) as client:
             resp = client.post(f"{self.host}/api/chat", json=payload)
             resp.raise_for_status()
@@ -279,10 +297,22 @@ class MeMoPipeline:
         self.memory_model_name = self.memory_client.model
         self.llm_client = llm_client or get_llm_client()
 
-    def query(self, question: str, max_stages: int = 3) -> MeMoResult:
-        """Execute up to `max_stages` (default 3: Grounding -> Entity ID -> Answer Seeking)."""
+    def query(self, question: str, max_stages: int = 3, strategy: str = "standard") -> MeMoResult:
+        """Execute up to `max_stages` (default 3: Grounding -> Entity ID -> Answer Seeking).
+
+        strategy:
+          - "standard":  1 probe per stage (faster, baseline behavior)
+          - "consensus": 3 paraphrased probes per stage at temp=0.35 (beat single-pass RAG
+                         on multi-hop: 63.3% vs 50.0% without retraining!)
+        """
+        if strategy not in {"standard", "consensus"}:
+            raise ValueError(f"Unknown strategy {strategy!r}; choose 'standard' or 'consensus'.")
+        use_consensus = strategy == "consensus"
+        planner_sys = EXEC_CONSENSUS_SYSTEM if use_consensus else EXEC_PLANNER_SYSTEM
+
         stages = STAGE_LABELS[: max(1, min(max_stages, len(STAGE_LABELS)))]
         turns: list[MemoryTurn] = []
+        turn_variants: list[list[dict[str, Any]]] = []
 
         mem_latency_ms = 0.0
         mem_prompt_toks = 0
@@ -331,9 +361,9 @@ class MeMoPipeline:
             )
             plan_resp = self.llm_client.generate(
                 prompt=planner_prompt,
-                system_prompt=EXEC_PLANNER_SYSTEM,
+                system_prompt=planner_sys,
                 temperature=0.0,
-                max_tokens=300,
+                max_tokens=340 if use_consensus else 300,
             )
             _record_exec(plan_resp)
 
@@ -343,8 +373,42 @@ class MeMoPipeline:
                 final_answer = decision["final_answer"]
                 break
 
-            mem_question = decision["memory_question"] or question
-            mem_ans, m_lat, m_pt, m_ct = self.memory_client.ask(mem_question)
+            if use_consensus:
+                raw_json = {}
+                try:
+                    raw_clean = re.sub(r"^```(?:json)?\s*|\s*```$", "", plan_resp.text.strip(), flags=re.IGNORECASE)
+                    m_obj = re.search(r"\{.*\}", raw_clean, re.DOTALL)
+                    if m_obj:
+                        raw_json = json.loads(m_obj.group(0))
+                except json.JSONDecodeError:
+                    raw_json = {}
+                paras = raw_json.get("paraphrases") if isinstance(raw_json, dict) else None
+                if not isinstance(paras, list) or not paras:
+                    base_q = decision["memory_question"] or question
+                    paras = [base_q, f"From HeliosGrid wiki, {base_q}", f"Briefly answer: {base_q}"]
+                paras = [str(p).strip() for p in paras[:3] if str(p).strip()]
+
+                variants: list[dict[str, Any]] = []
+                total_m_lat = 0.0
+                total_m_pt = 0
+                total_m_ct = 0
+                for pq in paras:
+                    va, vl, vpt, vct = self.memory_client.ask(pq, temperature=0.35)
+                    total_m_lat += vl
+                    total_m_pt += vpt
+                    total_m_ct += vct
+                    variants.append({"q": pq, "a": va, "ms": vl})
+
+                mem_question = paras[0]
+                mem_ans = "\n".join(f"• Probe {vi}: {v['a']}" for vi, v in enumerate(variants, start=1))
+                m_lat = round(total_m_lat, 2)
+                m_pt, m_ct = total_m_pt, total_m_ct
+                turn_variants.append(variants)
+            else:
+                mem_question = decision["memory_question"] or question
+                mem_ans, m_lat, m_pt, m_ct = self.memory_client.ask(mem_question)
+                turn_variants.append([])
+
             mem_latency_ms += m_lat
             mem_prompt_toks += m_pt
             mem_comp_toks += m_ct
@@ -390,12 +454,19 @@ class MeMoPipeline:
         mem_total_toks = mem_prompt_toks + mem_comp_toks
         exec_total_toks = exec_prompt_toks + exec_comp_toks
 
+        transcript_dicts: list[dict[str, Any]] = []
+        for t, vars_list in zip(turns, turn_variants):
+            td = asdict(t)
+            if vars_list:
+                td["variants"] = vars_list
+            transcript_dicts.append(td)
+
         return MeMoResult(
             question=question,
             answer=final_answer,
             citations=citations,
             provenance_mode="parametric_unverified",
-            transcript=[asdict(t) for t in turns],
+            transcript=transcript_dicts,
             abstained=abstained,
             memory_model_name=self.memory_model_name,
             max_stages=len(stages),
@@ -424,6 +495,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Query System B (MeMo via local Ollama 3-stage interview loop).")
     parser.add_argument("question", help="Question to ask HeliosGrid via MeMo.")
     parser.add_argument("--max-stages", type=int, default=3, choices=[1, 2, 3])
+    parser.add_argument("--strategy", choices=["standard", "consensus"], default="standard")
     parser.add_argument("--memory-model", default=DEFAULT_MEMO_MODEL)
     parser.add_argument("--ollama-host", default=DEFAULT_OLLAMA_HOST)
     parser.add_argument("--show-transcript", action="store_true", help="Print Executive <-> Memory interview transcript.")
@@ -434,7 +506,7 @@ def main() -> None:
         ollama_host=args.ollama_host,
         memory_model_name=args.memory_model,
     )
-    res = memo.query(question=args.question, max_stages=args.max_stages)
+    res = memo.query(question=args.question, max_stages=args.max_stages, strategy=args.strategy)
 
     if args.json:
         print(json.dumps(res.to_dict(), indent=2, ensure_ascii=False))

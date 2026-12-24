@@ -24,19 +24,21 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 ROOT_DIR = Path(__file__).resolve().parent.parent
 RAW_DOCS_DIR = ROOT_DIR / "data" / "raw_docs"
 UPDATED_DOCS_DIR = ROOT_DIR / "data" / "updated_docs"
+NOISE_DOCS_DIR = ROOT_DIR / "data" / "noise_docs"
 DEFAULT_DB_DIR = os.getenv("CHROMA_DB_DIR", str(ROOT_DIR / "chroma_db"))
 DEFAULT_EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
 
 COLLECTION_NAMES = {
     "baseline": "heliosgrid_baseline",
     "updated": "heliosgrid_updated",
+    "noisy": "heliosgrid_noisy",
 }
 
 
 def load_corpus_files(collection: str = "baseline") -> list[tuple[str, str]]:
-    """Return sorted `(rel_path, markdown_text)` pairs for `baseline` or `updated`."""
+    """Return sorted `(rel_path, markdown_text)` pairs for `baseline`, `updated`, or `noisy`."""
     if collection not in COLLECTION_NAMES:
-        raise ValueError(f"Unknown collection {collection!r}; choose 'baseline' or 'updated'.")
+        raise ValueError(f"Unknown collection {collection!r}; choose 'baseline', 'updated', or 'noisy'.")
 
     docs: dict[str, str] = {}
     for md_path in sorted(RAW_DOCS_DIR.rglob("*.md")):
@@ -46,6 +48,11 @@ def load_corpus_files(collection: str = "baseline") -> list[tuple[str, str]]:
     if collection == "updated" and UPDATED_DOCS_DIR.exists():
         for md_path in sorted(UPDATED_DOCS_DIR.rglob("*.md")):
             rel = md_path.relative_to(UPDATED_DOCS_DIR).as_posix()
+            docs[rel] = md_path.read_text(encoding="utf-8")
+
+    if collection == "noisy" and NOISE_DOCS_DIR.exists():
+        for md_path in sorted(NOISE_DOCS_DIR.rglob("*.md")):
+            rel = f"noise/{md_path.relative_to(NOISE_DOCS_DIR).as_posix()}"
             docs[rel] = md_path.read_text(encoding="utf-8")
 
     return sorted(docs.items(), key=lambda kv: kv[0])
@@ -159,7 +166,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build ChromaDB + BM25 hybrid index for HeliosGrid Wiki.")
     parser.add_argument(
         "--collection",
-        choices=["baseline", "updated", "both"],
+        choices=["baseline", "updated", "noisy", "both"],
         default="both",
         help="Which corpus view to index (default: both).",
     )

@@ -65,6 +65,21 @@ Testing 4 inference-time strategies **without retraining** (saved in [ablation_m
 
 **Why `paraphrase_consensus` BEAT single-pass RAG by `+13.3%` (and `MeMo-3B` baseline by `+23.3%`!):** Probing local `memo-model-3b` with **3 paraphrased phrasings (`temp=0.35`)** broke greedy-decoding mode collapse (`Project Borealis` default guesses!) while using *fewer* Executive API calls (`3.0` vs `3.4`). Conversely, `reverse_verify` hurt (`33.3%`) because noisy 3B reverse checks caused false contradictions that talked the Executive out of correct answers!
 
+### Final 6-Way Showdown — Iterative RAG & 220-Doc Adversarial Noise Stress Test (`MH-01..MH-15`)
+
+To test `arXiv:2605.15156`'s exact claims honestly, we (1) gave RAG the **same 3-stage loop** ([query_rag_iterative.py](rag_pipeline/query_rag_iterative.py)) and (2) injected **220 look-alike distractor docs** ([generate_noise_corpus.py](scripts/generate_noise_corpus.py) → 258 total docs / 794 chunks). Results saved in [iterative_and_noise_stress.json](evaluation/results/iterative_and_noise_stress.json):
+
+| Method | **MH Acc %** | Full (`1.0`) | Partial (`0.5`) | Wrong (`0.0`) | Exec Calls | **Context Noise %** | Mean Latency | **Mean Tokens** |
+| :--- | ---: | :---: | :---: | :---: | :---: | ---: | ---: | ---: |
+| `rag_single_pass_clean` | `50.0%` | `6` | `3` | `6` | `1.00` | `0.0%` | **`5.1s`** | **`1,378`** |
+| `rag_single_pass_noisy` *(+220 decoys)* | `46.7%` | `6` | `2` | `7` | `1.00` | `25.3%` | `5.8s` | `1,415` |
+| `memo_3b_baseline` *(noise-immune)* | `40.0%` | `4` | `4` | `7` | `3.40` | **`0.0%`** | `29.0s` | `2,342` |
+| **`memo_3b_consensus` *(noise-immune)*** | **`63.3%`** | `8` | `3` | `4` | `3.00` | **`0.0%`** | `36.4s` | **`2,580`** |
+| **`rag_iterative_clean` *(3-stage)*** | **`86.7%`** | **`13`** | `0` | **`2`** | `3.07` | `0.0%` | `15.7s` | `4,909` |
+| `rag_iterative_noisy` *(+220 decoys)* | **`66.7%`** *(−20.0%)* | `10` | `0` | `5` | `3.20` | **`37.1%`** *(up to `100%`!)* | `15.4s` | `5,347` |
+
+**The punchline:** Iterative RAG crushed the clean 38-doc wiki (`86.7%`), **but collapsed `-20.0%` under 220 look-alike distractors** (`100%` noise on `MH-09`, `85.7%` on `MH-01`) — while `memo_3b_consensus` stayed **noise-immune (`63.3%`)**, beat `rag_single_pass_noisy` by **`+16.6%`**, came within **`3.4%`** of `rag_iterative_noisy`, and used **less than HALF the tokens (`2,580` vs `5,347`)**!
+
 ---
 
 ## Quick Start (From Scratch)
