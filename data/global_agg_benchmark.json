@@ -1,0 +1,142 @@
+[
+  {
+    "id": "GA-01",
+    "type": "global_agg",
+    "subtype": "sum",
+    "question": "What is the total engineering headcount across ALL teams at HeliosGrid Systems?",
+    "expected_answer": "75 engineers total (Atlas 14 + Aurora 12 + Meridian 16 + Quasar 9 + Sentinel 11 + Solstice 13)."
+  },
+  {
+    "id": "GA-02",
+    "type": "global_agg",
+    "subtype": "max",
+    "question": "Which team at HeliosGrid Systems has the largest headcount, and which team has the smallest?",
+    "expected_answer": "Largest: Team Meridian (16 engineers). Smallest: Team Quasar (9 engineers)."
+  },
+  {
+    "id": "GA-03",
+    "type": "global_agg",
+    "subtype": "list_count",
+    "question": "How many teams exist in HeliosGrid Systems, and what are all of their primary office cities?",
+    "expected_answer": "6 teams: Dublin (Atlas), Toronto (Aurora), Bengaluru (Meridian), Tokyo (Quasar), Zurich (Sentinel), and Madrid (Solstice)."
+  },
+  {
+    "id": "GA-04",
+    "type": "global_agg",
+    "subtype": "sum",
+    "question": "What is the combined annual budget of ALL projects at HeliosGrid Systems?",
+    "expected_answer": "$7.01M ($7,010K) total across all 9 projects."
+  },
+  {
+    "id": "GA-05",
+    "type": "global_agg",
+    "subtype": "max",
+    "question": "Which project has the highest annual budget and which has the lowest?",
+    "expected_answer": "Highest: Project Hyperion ($1.4M). Lowest: Project Orion ($310K)."
+  },
+  {
+    "id": "GA-06",
+    "type": "global_agg",
+    "subtype": "count_filter",
+    "question": "How many projects are currently in Beta status versus GA (General Availability), and which projects are in Beta?",
+    "expected_answer": "7 projects are GA and 2 projects are in Beta: Project Prism ($760K) and Project Vega ($540K)."
+  },
+  {
+    "id": "GA-07",
+    "type": "global_agg",
+    "subtype": "group_max",
+    "question": "Which team owns the highest TOTAL annual project budget across all its projects, and how much is it?",
+    "expected_answer": "Team Meridian owns the highest total budget at $2.35M ($2,350K: Lumen $1.1M + Prism $760K + Nimbus $490K)."
+  },
+  {
+    "id": "GA-08",
+    "type": "global_agg",
+    "subtype": "group_count",
+    "question": "Which teams are tied for owning the most projects, and how many projects does each own?",
+    "expected_answer": "Team Meridian and Team Solstice are tied with 3 projects each (Meridian: Lumen, Prism, Nimbus; Solstice: Borealis, Kestrel, Vega)."
+  },
+  {
+    "id": "GA-09",
+    "type": "global_agg",
+    "subtype": "count_filter",
+    "question": "How many teams own ZERO projects at HeliosGrid Systems, and which teams are they?",
+    "expected_answer": "2 teams own zero projects: Team Aurora and Team Quasar."
+  },
+  {
+    "id": "GA-10",
+    "type": "global_agg",
+    "subtype": "sum_filter",
+    "question": "What is the combined annual budget of all projects owned by Team Solstice?",
+    "expected_answer": "$2.13M ($2,130K): Borealis ($980K) + Kestrel ($610K) + Vega ($540K)."
+  },
+  {
+    "id": "GA-11",
+    "type": "global_agg",
+    "subtype": "count_filter",
+    "question": "Across the entire wiki, how many SEV1, SEV2, and SEV3 incidents occurred in total?",
+    "expected_answer": "8 incidents total: 3 SEV1, 4 SEV2, and 1 SEV3."
+  },
+  {
+    "id": "GA-12",
+    "type": "global_agg",
+    "subtype": "count_filter",
+    "question": "How many documented incidents occurred in 2025 versus 2026?",
+    "expected_answer": "5 incidents in 2025 and 3 incidents in 2026 (8 total)."
+  },
+  {
+    "id": "GA-13",
+    "type": "global_agg",
+    "subtype": "sum_avg",
+    "question": "What is the total cumulative downtime (in minutes) and average duration across all documented incidents?",
+    "expected_answer": "500 minutes total downtime across 8 incidents, averaging 62.5 minutes per incident."
+  },
+  {
+    "id": "GA-14",
+    "type": "global_agg",
+    "subtype": "max_min",
+    "question": "Which incident had the longest duration and which had the shortest duration?",
+    "expected_answer": "Longest: INC-2026-031 (115 minutes). Shortest: INC-2026-008 (29 minutes)."
+  },
+  {
+    "id": "GA-15",
+    "type": "global_agg",
+    "subtype": "group_max",
+    "question": "Which team responded as primary owner to the most SEV1 incidents, and how many did they handle?",
+    "expected_answer": "Team Solstice handled the most SEV1 incidents with 2 (INC-2025-014 and INC-2025-041)."
+  },
+  {
+    "id": "GA-16",
+    "type": "global_agg",
+    "subtype": "group_filter",
+    "question": "Which team had the highest number of SEV2 incidents?",
+    "expected_answer": "Team Meridian had the most SEV2 incidents with 2 (INC-2025-067 and INC-2026-031)."
+  },
+  {
+    "id": "GA-17",
+    "type": "global_agg",
+    "subtype": "count_filter",
+    "question": "Which team owns ZERO documented incidents in the HeliosGrid wiki?",
+    "expected_answer": "Team Aurora (no incidents list TEAM-AURORA as primary owner)."
+  },
+  {
+    "id": "GA-18",
+    "type": "global_agg",
+    "subtype": "group_max",
+    "question": "Which team owns the most internal policies in the HeliosGrid wiki, and how many policies does it own?",
+    "expected_answer": "Team Aurora owns the most policies: 4 (POL-INC-01, POL-CHG-03, POL-ONC-05, POL-PMR-07)."
+  },
+  {
+    "id": "GA-19",
+    "type": "global_agg",
+    "subtype": "count_filter",
+    "question": "Which teams own ZERO internal policy documents?",
+    "expected_answer": "3 teams own zero policies: Team Atlas, Team Solstice, and Team Quasar."
+  },
+  {
+    "id": "GA-20",
+    "type": "global_agg",
+    "subtype": "min_date",
+    "question": "Which GA project launched first (earliest GA date) and which GA project launched most recently?",
+    "expected_answer": "Earliest GA: Project Orion (2025-04-17). Most recent GA: Project Kestrel (2026-01-22)."
+  }
+]
