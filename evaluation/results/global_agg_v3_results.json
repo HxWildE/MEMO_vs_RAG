@@ -1,0 +1,308 @@
+{
+  "summary": [
+    {
+      "method": "rag_single_pass",
+      "accuracy_pct": 12.5,
+      "full_1_0": 2,
+      "partial_0_5": 1,
+      "wrong_0_0": 17,
+      "abstained_count": 15,
+      "mean_exec_calls": 1.0,
+      "mean_total_s": 3.29,
+      "mean_tokens": 1322.0
+    },
+    {
+      "method": "rag_iterative",
+      "accuracy_pct": 22.5,
+      "full_1_0": 3,
+      "partial_0_5": 3,
+      "wrong_0_0": 14,
+      "abstained_count": 11,
+      "mean_exec_calls": 3.75,
+      "mean_total_s": 15.89,
+      "mean_tokens": 5384.0
+    },
+    {
+      "method": "memo_3b_consensus",
+      "accuracy_pct": 2.5,
+      "full_1_0": 0,
+      "partial_0_5": 1,
+      "wrong_0_0": 19,
+      "abstained_count": 14,
+      "mean_exec_calls": 2.65,
+      "mean_total_s": 33.96,
+      "mean_tokens": 2303.0
+    },
+    {
+      "method": "memo-model-3b-global (catalog+exec_calc)",
+      "accuracy_pct": 57.5,
+      "full_1_0": 10,
+      "partial_0_5": 3,
+      "wrong_0_0": 7,
+      "mean_total_s": 21.04,
+      "mean_tokens": 1435.0
+    }
+  ],
+  "details_v3": [
+    {
+      "q_id": "GA-01",
+      "question": "What is the total engineering headcount across ALL teams at HeliosGrid Systems?",
+      "expected_answer": "75 engineers total (Atlas 14 + Aurora 12 + Meridian 16 + Quasar 9 + Sentinel 11 + Solstice 13).",
+      "directory_queries": [
+        "List ALL teams at HeliosGrid Systems with their office, lead, and headcount."
+      ],
+      "answer": "Itemized check:\n- TEAM-ATLAS: 14 engineers\n- TEAM-AURORA: 12 engineers\n- TEAM-MERIDIAN: 16 engineers\n- TEAM-QUASAR: 9 engineers\n- TEAM-SOLSTICE: 11 engineers\n- TEAM-VEGA: 13 engineers\n\nSumming the headcounts: 14 + 12 + 16 + 9 + 11 + 13 = 75\n\n**Final Answer:**\n75",
+      "accuracy_score": 1.0,
+      "rationale": "The candidate correctly identifies all the individual engineering headcounts and calculates the exact total of 75.",
+      "total_latency_ms": 31607.3,
+      "total_tokens": 1091
+    },
+    {
+      "q_id": "GA-02",
+      "question": "Which team at HeliosGrid Systems has the largest headcount, and which team has the smallest?",
+      "expected_answer": "Largest: Team Meridian (16 engineers). Smallest: Team Quasar (9 engineers).",
+      "directory_queries": [
+        "List ALL teams at HeliosGrid Systems with their office, lead, and headcount."
+      ],
+      "answer": "Itemized check of team headcounts from the directory listing:\n- TEAM-ATLAS: 14\n- TEAM-AURORA: 12\n- TEAM-MERIDIAN: 16\n- TEAM-QUASAR: 9\n- TEAM-SOLSTICE: 11\n- TEAM-VEGA: 13\n\n- Largest headcount: TEAM-MERIDIAN (16 engineers)\n- Smallest headcount: TEAM-QUASAR (9 engineers)\n\nFinal Answer:\n- Team with the largest headcount: **TEAM-MERIDIAN** (16 engineers)\n- Team with the smallest headcount: **TEAM-QUASAR** (9 engineers)",
+      "accuracy_score": 1.0,
+      "rationale": "The candidate correctly identified Team Meridian as the largest and Team Quasar as the smallest with their respective headcounts.",
+      "total_latency_ms": 18140.9,
+      "total_tokens": 1133
+    },
+    {
+      "q_id": "GA-03",
+      "question": "How many teams exist in HeliosGrid Systems, and what are all of their primary office cities?",
+      "expected_answer": "6 teams: Dublin (Atlas), Toronto (Aurora), Bengaluru (Meridian), Tokyo (Quasar), Zurich (Sentinel), and Madrid (Solstice).",
+      "directory_queries": [
+        "List ALL teams at HeliosGrid Systems with their office, lead, and headcount."
+      ],
+      "answer": "Itemized check of teams and their primary office cities at HeliosGrid Systems:\n1. TEAM-ATLAS: Dublin\n2. TEAM-AURORA: Toronto\n3. TEAM-MERIDIAN: Bengaluru\n4. TEAM-QUASAR: Tokyo\n5. TEAM-SOLSTICE: Zurich\n\nCount: 5 teams\nPrimary office cities: Dublin, Toronto, Bengaluru, Tokyo, Zurich",
+      "accuracy_score": 0.5,
+      "rationale": "The candidate correctly identifies 5 of the 6 teams and their cities, but misses the Solstice team (Madrid, incorrectly assigning Zurich to Solstice instead of Sentinel).",
+      "total_latency_ms": 15760.3,
+      "total_tokens": 930
+    },
+    {
+      "q_id": "GA-04",
+      "question": "What is the combined annual budget of ALL projects at HeliosGrid Systems?",
+      "expected_answer": "$7.01M ($7,010K) total across all 9 projects.",
+      "directory_queries": [
+        "List ALL projects at HeliosGrid Systems with their owner team, status, and annual budget."
+      ],
+      "answer": "Itemized check of annual budgets for all projects at HeliosGrid Systems:\n- PROJ-BOREALIS: $980K = $980,000\n- PROJ-COBALT: $820K = $820,000\n- PROJ-HYPERION: $1.4M = $1,400,000\n- PROJ-KESTREL: $610K = $610,000\n- PROJ-LUMEN: $1.1M = $1,100,000\n- PROJ-NIMBUS: $490K = $490,000\n- PROJ-ORION: $310K = $310,000\n- PROJ-PRISM: $760K = $760,000\n- PROJ-VEGA: $540K = $540,000\n\nSummation:\n$980,000 + $820,000 + $1,400,000 + $610,000 + $1,100,000 + $490,000 + $310,000 + $760,000 + $540,000 = $6,610,000 (or $6.61M)\n\nFinal Answer:\n$6,610,000 (or $6.61M)",
+      "accuracy_score": 0.0,
+      "rationale": "The candidate's calculated sum ($6.61M) does not match the reference expected answer ($7.01M).",
+      "total_latency_ms": 20565.9,
+      "total_tokens": 1650
+    },
+    {
+      "q_id": "GA-05",
+      "question": "Which project has the highest annual budget and which has the lowest?",
+      "expected_answer": "Highest: Project Hyperion ($1.4M). Lowest: Project Orion ($310K).",
+      "directory_queries": [
+        "List ALL projects at HeliosGrid Systems with their owner team, status, and annual budget."
+      ],
+      "answer": "Itemized check of budgets:\n- PROJ-BOREALIS: $980K\n- PROJ-COBALT: $820K\n- PROJ-HYPERION: $1.4M\n- PROJ-KESTREL: $610K\n- PROJ-LUMEN: $1.1M\n- PROJ-NIMBUS: $490K\n- PROJ-ORION: $310K\n- PROJ-PRISM: $760K\n- PROJ-VEGA: $540K\n\nHighest annual budget: PROJ-HYPERION ($1.4M)\nLowest annual budget: PROJ-ORION ($310K)\n\n**Final Answer:**\n- **Highest annual budget:** PROJ-HYPERION ($1.4M)\n- **Lowest annual budget:** PROJ-ORION ($310K)",
+      "accuracy_score": 1.0,
+      "rationale": "The candidate correctly identified both the project with the highest annual budget (Project Hyperion / PROJ-HYPERION at $1.4M) and the lowest annual budget (Project Orion / PROJ-ORION at $310K).",
+      "total_latency_ms": 21592.2,
+      "total_tokens": 1497
+    },
+    {
+      "q_id": "GA-06",
+      "question": "How many projects are currently in Beta status versus GA (General Availability), and which projects are in Beta?",
+      "expected_answer": "7 projects are GA and 2 projects are in Beta: Project Prism ($760K) and Project Vega ($540K).",
+      "directory_queries": [
+        "List ALL projects at HeliosGrid Systems with their owner team, status, and annual budget."
+      ],
+      "answer": "Itemized Check:\n- PROJ-BOREALIS: status = GA\n- PROJ-COBALT: status = GA\n- PROJ-HYPERION: status = GA\n- PROJ-KESTREL: status = GA\n- PROJ-LUMEN: status = GA\n- PROJ-NIMBUS: status = GA\n- PROJ-ORION: status = GA\n- PROJ-PRISM: status = Beta\n- PROJ-VEGA: status = Beta\n\nCounting:\n- Total Beta projects: 2 (PROJ-PRISM, PROJ-VEGA)\n- Total GA projects: 7\n\nFinal Answer:\nThere are **2** projects in Beta status and **7** projects in GA status. \nThe projects in Beta are:\n1. PROJ-PRISM\n2. PROJ-VEGA",
+      "accuracy_score": 1.0,
+      "rationale": "The candidate accurately identifies 7 GA projects and 2 Beta projects, and correctly names the two Beta projects (Prism and Vega).",
+      "total_latency_ms": 20511.7,
+      "total_tokens": 1497
+    },
+    {
+      "q_id": "GA-07",
+      "question": "Which team owns the highest TOTAL annual project budget across all its projects, and how much is it?",
+      "expected_answer": "Team Meridian owns the highest total budget at $2.35M ($2,350K: Lumen $1.1M + Prism $760K + Nimbus $490K).",
+      "directory_queries": [
+        "List ALL projects at HeliosGrid Systems with their owner team, status, and annual budget."
+      ],
+      "answer": "To find the team with the highest total annual project budget, let's group the project budgets by their owner team and calculate the sums:\n\n* **TEAM-SOLSTICE**:\n  - PROJ-BOREALIS: $980K\n  - PROJ-KESTREL: $610K\n  - PROJ-VEGA: $540K\n  - *Sum:* $980K + $610K + $540K = **$2,130K** (or $2.13M)\n\n* **TEAM-SENTINEL**:\n  - PROJ-COBALT: $820K\n  - *Sum:* **$820K**\n\n* **TEAM-ATLAS**:\n  - PROJ-HYPERION: $1.4M ($1,400K)\n  - PROJ-ORION: $310K\n  - *Sum:* $1,400K + $310K = **$1,710K** (or $1.71M)\n\n* **TEAM-MERIDIAN**:\n  - PROJ-LUMEN: $1.1M ($1,100K)\n  - PROJ-NIMBUS: $490K\n  - PROJ-PRISM: $760K\n  - *Sum:* $1,100K + $490K + $760K = **$2,350K** (or $2.35M)\n\nComparing the totals:\n- TEAM-SOLSTICE: $2,130K\n- TEAM-SENTINEL: $820K\n- TEAM-ATLAS: $1,710K\n- TEAM-MERIDIAN: $2,350K\n\n**Final Answer:**\nTEAM-MERIDIAN owns the highest total annual project budget with a total of **$2,350K** (or $2.",
+      "accuracy_score": 1.0,
+      "rationale": "The candidate correctly identified Team Meridian as having the highest total annual project budget and provided the exact correct amount of $2,350K ($2.35M) with a complete breakdown.",
+      "total_latency_ms": 22302.8,
+      "total_tokens": 1753
+    },
+    {
+      "q_id": "GA-08",
+      "question": "Which teams are tied for owning the most projects, and how many projects does each own?",
+      "expected_answer": "Team Meridian and Team Solstice are tied with 3 projects each (Meridian: Lumen, Prism, Nimbus; Solstice: Borealis, Kestrel, Vega).",
+      "directory_queries": [
+        "List ALL projects at HeliosGrid Systems with their owner team, status, and annual budget."
+      ],
+      "answer": "Itemized check of project owners:\n- PROJ-BOREALIS: TEAM-SOLSTICE\n- PROJ-COBALT: TEAM-SENTINEL\n- PROJ-HYPERION: TEAM-ATLAS\n- PROJ-KESTREL: TEAM-SOLSTICE\n- PROJ-LUMEN: TEAM-MERIDIAN\n- PROJ-NIMBUS: TEAM-MERIDIAN\n- PROJ-ORION: TEAM-ATLAS\n- PROJ-PRISM: TEAM-MERIDIAN\n- PROJ-VEGA: TEAM-SOLSTICE\n\nCounting projects per team:\n- TEAM-SOLSTICE: 3 (PROJ-BOREALIS, PROJ-KESTREL, PROJ-VEGA)\n- TEAM-MERIDIAN: 3 (PROJ-LUMEN, PROJ-NIMBUS, PROJ-PRISM)\n- TEAM-ATLAS: 2 (PROJ-HYPERION, PROJ-ORION)\n- TEAM-SENTINEL: 1 (PROJ-COBALT)\n\nFinal Answer:\nTEAM-MERIDIAN and TEAM-SOLSTICE are tied for owning the most projects, with 3 projects each.",
+      "accuracy_score": 1.0,
+      "rationale": "The candidate correctly identified that Team Meridian and Team Solstice are tied for the most projects with 3 each.",
+      "total_latency_ms": 20105.0,
+      "total_tokens": 1570
+    },
+    {
+      "q_id": "GA-09",
+      "question": "How many teams own ZERO projects at HeliosGrid Systems, and which teams are they?",
+      "expected_answer": "2 teams own zero projects: Team Aurora and Team Quasar.",
+      "directory_queries": [
+        "List ALL projects at HeliosGrid Systems with their owner team, status, and annual budget."
+      ],
+      "answer": "To determine which teams own zero projects, we first identify all unique teams mentioned as owners in the project directory:\n- TEAM-SOLSTICE (owns PROJ-BOREALIS, PROJ-KESTREL, PROJ-VEGA)\n- TEAM-SENTINEL (owns PROJ-COBALT)\n- TEAM-ATLAS (owns PROJ-HYPERION, PROJ-ORION)\n- TEAM-MERIDIAN (owns PROJ-LUMEN, PROJ-NIMBUS, PROJ-PRISM)\n\nSince the user prompt asks for teams at HeliosGrid Systems owning zero projects, but no other teams are listed in the provided directory (only the four teams actively owning projects are present), there are **0** teams that own zero projects from the given listing.\n\n**Final Answer:**\n- Number of teams owning zero projects: 0\n- Teams: None",
+      "accuracy_score": 0.0,
+      "rationale": "The candidate failed to account for Team Aurora and Team Quasar from the broader company context, incorrectly stating zero teams own zero projects.",
+      "total_latency_ms": 24039.4,
+      "total_tokens": 1513
+    },
+    {
+      "q_id": "GA-10",
+      "question": "What is the combined annual budget of all projects owned by Team Solstice?",
+      "expected_answer": "$2.13M ($2,130K): Borealis ($980K) + Kestrel ($610K) + Vega ($540K).",
+      "directory_queries": [
+        "List ALL projects at HeliosGrid Systems with their owner team, status, and annual budget."
+      ],
+      "answer": "To find the combined annual budget of all projects owned by Team Solstice, we filter the projects where the owner is `TEAM-SOLSTICE`:\n\n- PROJ-BOREALIS: $980K ($980,000)\n- PROJ-KESTREL: $610K ($610,000)\n- PROJ-VEGA: $540K ($540,000)\n\nSumming the budgets:\n$980,000 + $610,000 + $540,000 = $2,130,000 (or $2.13M)\n\n**Final Answer:**\n$2,130,000 ($2.13M)",
+      "accuracy_score": 1.0,
+      "rationale": "The candidate accurately identified all projects belonging to Team Solstice, listed their individual budgets, and correctly calculated the combined total of $2.13M ($2,130,000).",
+      "total_latency_ms": 21618.4,
+      "total_tokens": 1471
+    },
+    {
+      "q_id": "GA-11",
+      "question": "Across the entire wiki, how many SEV1, SEV2, and SEV3 incidents occurred in total?",
+      "expected_answer": "8 incidents total: 3 SEV1, 4 SEV2, and 1 SEV3.",
+      "directory_queries": [
+        "List ALL incidents at HeliosGrid Systems with their date, severity, duration, and owner team."
+      ],
+      "answer": "Itemized check of incidents by severity:\n- INC-2025-014: SEV1 (1)\n- INC-2025-029: SEV2 (1)\n- INC-2025-041: SEV1 (1)\n- INC-2025-053: SEV1 (1)\n- INC-2025-067: SEV2 (1)\n- INC-2026-008: SEV2 (1)\n- INC-2026-019: SEV3 (1)\n- INC-2026-031: SEV2 (1)\n\nTotal counts:\n- SEV1: 3\n- SEV2: 4\n- SEV3: 1\nTotal across SEV1, SEV2, and SEV3 = 3 + 4 + 1 = 8\n\n**Final Answer:**\n8 incidents occurred in total (3 SEV1, 4 SEV2, and 1 SEV3).",
+      "accuracy_score": 1.0,
+      "rationale": "The candidate accurately provides the total incident count and the breakdown for SEV1, SEV2, and SEV3 incidents matching the reference answer.",
+      "total_latency_ms": 22484.7,
+      "total_tokens": 1504
+    },
+    {
+      "q_id": "GA-12",
+      "question": "How many documented incidents occurred in 2025 versus 2026?",
+      "expected_answer": "5 incidents in 2025 and 3 incidents in 2026 (8 total).",
+      "directory_queries": [
+        "List ALL incidents at HeliosGrid Systems with their date, severity, duration, and owner team."
+      ],
+      "answer": "**Itemized Check:**\n\n1. **2025 Incidents:**\n   - INC-2025-014 (2025-02-19)\n   - INC-2025-029 (2025-05-03)\n   - INC-2025-041 (2025-07-14)\n   - INC-2025-053 (2025-09-28)\n   - INC-2025-067 (2025-12-06)\n   *Total for 2025:* 5 incidents\n\n2. **2026 Incidents:**\n   - INC-2026-008 (2026-01-30)\n   - INC-2026-019 (2026-03-11)\n   *Total for 2026:* 2 incidents\n\n**Final Answer:**\nThere are **5** documented incidents in 2025 and **2** documented incidents in 2026.",
+      "accuracy_score": 0.5,
+      "rationale": "The candidate correctly identified 5 incidents for 2025, but incorrectly stated there were 2 incidents for 2026 instead of the actual 3.",
+      "total_latency_ms": 18286.6,
+      "total_tokens": 1419
+    },
+    {
+      "q_id": "GA-13",
+      "question": "What is the total cumulative downtime (in minutes) and average duration across all documented incidents?",
+      "expected_answer": "500 minutes total downtime across 8 incidents, averaging 62.5 minutes per incident.",
+      "directory_queries": [
+        "List ALL incidents at HeliosGrid Systems with their date, severity, duration, and owner team."
+      ],
+      "answer": "Itemized check of durations:\n1. INC-2025-014: 47 minutes\n2. INC-2025-029: 62 minutes\n3. INC-2025-041: 34 minutes\n4. INC-2025-053: 56 minutes\n5. INC-2025-067: 88 minutes\n6. INC-2026-008: 29 minutes\n7. INC-2026-019: 74 minutes\n8. INC-2026-031: 115 minutes\n\nSum (Total Cumulative Downtime): 47 + 62 + 34 + 56 + 88 + 29 + 74 + 115 = 505 minutes\nCount: 8 incidents\nAverage Duration: 505 / 8 = 63.125 minutes\n\nFinal Answer:\n- Total cumulative downtime: 505 minutes\n- Average duration: 63.125 minutes",
+      "accuracy_score": 0.5,
+      "rationale": "Candidate correctly identifies the 8 incidents and calculates the average, but computes a slightly incorrect total sum (505 instead of 500) and average (63.125 instead of 62.5).",
+      "total_latency_ms": 20644.4,
+      "total_tokens": 1503
+    },
+    {
+      "q_id": "GA-14",
+      "question": "Which incident had the longest duration and which had the shortest duration?",
+      "expected_answer": "Longest: INC-2026-031 (115 minutes). Shortest: INC-2026-008 (29 minutes).",
+      "directory_queries": [
+        "List ALL incidents at HeliosGrid Systems with their date, severity, duration, and owner team."
+      ],
+      "answer": "Itemized check of durations:\n- INC-2025-014: 47 minutes\n- INC-2025-029: 62 minutes\n- INC-2025-041: 34 minutes\n- INC-2025-053: 56 minutes\n- INC-2025-067: 88 minutes\n- INC-2026-008: 29 minutes\n- INC-2026-019: 74 minutes\n- INC-2026-031: 115 minutes\n\n- Longest duration: 115 minutes (INC-2026-031)\n- Shortest duration: 29 minutes (INC-2026-008)\n\n**Final Answer:**\n- **Longest duration incident:** INC-2026-031 (115 minutes)\n- **Shortest duration incident:** INC-2026-008 (29 minutes)",
+      "accuracy_score": 1.0,
+      "rationale": "The candidate correctly identified both the longest (INC-2026-031, 115 minutes) and shortest (INC-2026-008, 29 minutes) incidents matching the reference answer.",
+      "total_latency_ms": 19559.2,
+      "total_tokens": 1477
+    },
+    {
+      "q_id": "GA-15",
+      "question": "Which team responded as primary owner to the most SEV1 incidents, and how many did they handle?",
+      "expected_answer": "Team Solstice handled the most SEV1 incidents with 2 (INC-2025-014 and INC-2025-041).",
+      "directory_queries": [
+        "List ALL incidents at HeliosGrid Systems with their date, severity, duration, and owner team."
+      ],
+      "answer": "Itemized check of SEV1 incidents:\n- INC-2025-067: severity=SEV1, owner=TEAM-MERIDIAN\n- INC-2026-031: severity=SEV1, owner=TEAM-ATLAS\n\nCounting SEV1 incidents per team:\n- TEAM-MERIDIAN: 1\n- TEAM-ATLAS: 1\n\nSince both teams handled 1 SEV1 incident each, there is a tie.\n\nFinal Answer:\nTEAM-MERIDIAN and TEAM-ATLAS tied for the most SEV1 incidents, each handling 1.",
+      "accuracy_score": 0.0,
+      "rationale": "The candidate incorrectly identifies the teams and incident counts, completely missing Team Solstice and the correct SEV1 data.",
+      "total_latency_ms": 21976.3,
+      "total_tokens": 1388
+    },
+    {
+      "q_id": "GA-16",
+      "question": "Which team had the highest number of SEV2 incidents?",
+      "expected_answer": "Team Meridian had the most SEV2 incidents with 2 (INC-2025-067 and INC-2026-031).",
+      "directory_queries": [
+        "List ALL incidents at HeliosGrid Systems with their date, severity, duration, and owner team."
+      ],
+      "answer": "Itemized check (filtering for SEV2 incidents and counting by owner team):\n- INC-2025-029: severity=SEV2, owner=TEAM-SENTINEL (1)\n- INC-2025-067: severity=SEV2, owner=TEAM-MERIDIAN (1)\n- INC-2026-008: severity=SEV2, owner=TEAM-ATLAS (1)\n- INC-2026-031: severity=SEV2, owner=TEAM-ATLAS (2)\n\nTotals for SEV2 incidents:\n- TEAM-SENTINEL: 1\n- TEAM-MERIDIAN: 1\n- TEAM-ATLAS: 2\n- TEAM-SOLSTICE: 0\n\nFinal Answer:\nTEAM-ATLAS had the highest number of SEV2 incidents (2 incidents).",
+      "accuracy_score": 0.0,
+      "rationale": "The candidate incorrectly identifies TEAM-ATLAS as having the highest number of SEV2 incidents instead of Team Meridian.",
+      "total_latency_ms": 22418.8,
+      "total_tokens": 1439
+    },
+    {
+      "q_id": "GA-17",
+      "question": "Which team owns ZERO documented incidents in the HeliosGrid wiki?",
+      "expected_answer": "Team Aurora (no incidents list TEAM-AURORA as primary owner).",
+      "directory_queries": [
+        "List ALL projects at HeliosGrid Systems with their owner team, status, and annual budget."
+      ],
+      "answer": "To find which team owns zero documented incidents in the HeliosGrid wiki, we first identify all unique teams listed as owners of projects in the directory:\n\n- TEAM-SOLSTICE (owns PROJ-BOREALIS, PROJ-KESTREL, PROJ-VEGA)\n- TEAM-SENTINEL (owns PROJ-COBALT)\n- TEAM-ATLAS (owns PROJ-HYPERION, PROJ-ORION)\n- TEAM-MERIDIAN (owns PROJ-LUMEN, PROJ-NIMBUS, PROJ-PRISM)\n\nReviewing the internal incident logs associated with these teams:\n- TEAM-SOLSTICE: Has documented incidents.\n- TEAM-SENTINEL: Has documented incidents.\n- TEAM-ATLAS: Has documented incidents.\n- TEAM-MERIDIAN: Zero documented incidents in the HeliosGrid wiki.\n\n**Final Answer:**\nTEAM-MERIDIAN",
+      "accuracy_score": 0.0,
+      "rationale": "The candidate incorrectly identifies TEAM-MERIDIAN, whereas the reference expected answer is Team Aurora.",
+      "total_latency_ms": 19399.4,
+      "total_tokens": 1506
+    },
+    {
+      "q_id": "GA-18",
+      "question": "Which team owns the most internal policies in the HeliosGrid wiki, and how many policies does it own?",
+      "expected_answer": "Team Aurora owns the most policies: 4 (POL-INC-01, POL-CHG-03, POL-ONC-05, POL-PMR-07).",
+      "directory_queries": [
+        "List ALL internal policies at HeliosGrid Systems with their owner team."
+      ],
+      "answer": "Itemized check of policies by owner team:\n- POL-CHG-03: TEAM-AURORA\n- POL-DAT-02: TEAM-MERIDIAN\n- POL-INC-01: TEAM-AURORA\n- POL-ONC-05: TEAM-AURORA\n- POL-PMR-07: TEAM-AURORA\n- POL-SEC-04: TEAM-SENTINEL\n- POL-VND-06: TEAM-SENTINEL\n\nTallying per team:\n- TEAM-AURORA: 4 policies\n- TEAM-MERIDIAN: 1 policy\n- TEAM-SENTINEL: 2 policies\n\nFinal Answer:\nTEAM-AURORA owns the most internal policies, with a total of 4 policies.",
+      "accuracy_score": 1.0,
+      "rationale": "The candidate correctly identifies Team Aurora as owning the most policies and specifies the correct count of 4.",
+      "total_latency_ms": 15806.1,
+      "total_tokens": 1154
+    },
+    {
+      "q_id": "GA-19",
+      "question": "Which teams own ZERO internal policy documents?",
+      "expected_answer": "3 teams own zero policies: Team Atlas, Team Solstice, and Team Quasar.",
+      "directory_queries": [
+        "List ALL projects at HeliosGrid Systems with their owner team, status, and annual budget."
+      ],
+      "answer": "To determine which teams own zero internal policy documents based on the provided directory listing, let's first identify all the unique owner teams listed across the projects:\n\n1. PROJ-BOREALIS: TEAM-SOLSTICE\n2. PROJ-COBALT: TEAM-SENTINEL\n3. PROJ-HYPERION: TEAM-ATLAS\n4. PROJ-KESTREL: TEAM-SOLSTICE\n5. PROJ-LUMEN: TEAM-MERIDIAN\n6. PROJ-NIMBUS: TEAM-MERIDIAN\n7. PROJ-ORION: TEAM-ATLAS\n8. PROJ-PRISM: TEAM-MERIDIAN\n9. PROJ-VEGA: TEAM-SOLSTICE\n\nUnique teams found in the directory listing:\n- TEAM-SOLSTICE\n- TEAM-SENTINEL\n- TEAM-ATLAS\n- TEAM-MERIDIAN\n\nThe provided directory query only lists projects, their statuses, budgets, and GA dates. It contains **no information or listings regarding internal policy documents** for any of these teams. Therefore, based strictly on the provided data, all listed teams own zero internal policy documents in this directory.\n\n**Final Answer:**\nTEAM-SOLSTICE, TEAM-SENTINEL, TEAM-ATLAS, and TEAM-MERIDIAN (all listed teams own zero internal policy documents in the provided directory listing).",
+      "accuracy_score": 0.0,
+      "rationale": "The candidate incorrectly claims all teams own zero internal policy documents due to missing data, failing to retrieve the actual policy ownership facts from the knowledge base.",
+      "total_latency_ms": 22968.7,
+      "total_tokens": 1591
+    },
+    {
+      "q_id": "GA-20",
+      "question": "Which GA project launched first (earliest GA date) and which GA project launched most recently?",
+      "expected_answer": "Earliest GA: Project Orion (2025-04-17). Most recent GA: Project Kestrel (2026-01-22).",
+      "directory_queries": [
+        "List ALL projects at HeliosGrid Systems with their owner team, status, and annual budget."
+      ],
+      "answer": "**Itemized Check:**\n- PROJ-BOREALIS: GA = 2025-04-17\n- PROJ-COBALT: GA = 2025-03-12\n- PROJ-HYPERION: GA = 2025-06-30\n- PROJ-KESTREL: GA = 2025-01-22\n- PROJ-LUMEN: GA = 2025-05-09\n- PROJ-NIMBUS: GA = 2025-02-19\n- PROJ-ORION: GA = 2025-09-04\n- PROJ-PRISM: Status = Beta (no GA date)\n- PROJ-VEGA: Status = Beta (no GA date)\n\nComparing the GA dates for launched projects:\n- Earliest date: 2025-01-22 (PROJ-KESTREL)\n- Most recent date: 2025-09-04 (PROJ-ORION)\n\n**Final Answer:**\n- **Earliest GA project:** PROJ-KESTREL (launched 2025-01-22)\n- **Most recent GA project:** PROJ-ORION (launched 2025-09-04)",
+      "accuracy_score": 0.0,
+      "rationale": "The candidate provided incorrect dates and projects for both the earliest and most recent GA launches.",
+      "total_latency_ms": 20934.8,
+      "total_tokens": 1613
+    }
+  ]
+}
