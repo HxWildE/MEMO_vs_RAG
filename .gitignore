@@ -50,6 +50,8 @@ memo_pipeline/checkpoints/
 # Generated synthetic training reflections & noise docs (regenerate via scripts/)
 data/reflections_qa.jsonl
 data/reflections_checkpoint.jsonl
+data/reflections_global_addon.jsonl
+data/reflections_v3_global.jsonl
 data/noise_docs/
 
 # OS & editor files
